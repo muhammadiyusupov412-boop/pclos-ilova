@@ -102,6 +102,36 @@ class MetricsTest {
     private fun tmp(): java.io.File = java.nio.file.Files.createTempDirectory("pclos").toFile()
 
     @Test
+    fun conflictPointPet() {
+        val dir = tmp()
+        val log = SessionLog(dir, 15)
+        val eng = CountingEngine(emptyList(), log, study = StudySetup())
+        val W = 1000; val H = 1000; val t0 = 1_700_000_000_000L
+        // piyoda x=0.5 da pastdan yuqoriga (0.8 -> 0.3, 0.1/s); mashina y=0.45..0.55 da chapdan o'ngga (0.25/s)
+        for (f in 0 until 80) {
+            val ts = f / 10.0
+            val dets = ArrayList<Detection>()
+            val py = (0.8 - 0.1 * ts).toFloat()
+            if (ts < 5) dets += Detection(Box(480f, py * H - 100, 520f, py * H), Coco.PERSON, 0.9f)
+            if (ts >= 2) {
+                val cx = (0.25 * (ts - 2)).toFloat()
+                dets += Detection(Box(cx * W - 60, 450f, cx * W + 60, 550f), Coco.CAR, 0.9f)
+            }
+            eng.process(dets, f, W, H, t0 + (ts * 1000).toLong(), null)
+        }
+        eng.flush()
+        val m = eng.metrics!!
+        assertEquals("konfliktlar ${m.conflicts.map { it.pet }}", 1, m.conflicts.size)
+        val c = m.conflicts[0]
+        assertTrue("pet ${c.pet}", c.pet in 0.7..1.4)
+        assertEquals("piyoda oldin", c.order)
+        assertTrue("x ${c.x}", c.x in 0.48f..0.52f)
+        assertTrue("y ${c.y}", c.y in 0.51f..0.56f)
+        assertTrue(m.paths.size >= 2)
+        assertTrue(java.io.File(dir, "konfliktlar.csv").readLines().size == 2)
+    }
+
+    @Test
     fun waitingCrossingSpeedAndConflict() {
         val dir = tmp()
         val log = SessionLog(dir, 15)
@@ -133,7 +163,6 @@ class MetricsTest {
         assertTrue("tezlik ${m.walkSpeeds}", m.walkSpeeds[0] in 1.6..2.2)
         assertEquals(1, m.vehSpeeds.size)
         assertTrue("v ${m.vehSpeeds}", m.vehSpeeds[0] in 10.0..14.0) // 20 m / 6 s = 12 km/soat
-        assertTrue("pet ${m.pets}", m.pets.isNotEmpty())
         val sum = Summary.build(listOf("chorraha" to "test"), log, m, 13.0 / 60)
         Summary.write(dir, sum)
         assertTrue(java.io.File(dir, "xulosa.csv").readText().contains("transport_tezligi_85%"))

@@ -38,6 +38,7 @@ class Analyzer(
         if (frame == 0) startMs = nowMs
         lastMs = nowMs
         frame++
+        if (bg == null) captureBackground(bmp)
         val dets = filterDets(detector.detect(bmp))
         val a = if (cfg.mode == RunConfig.MODE_VEH) null else attr
         engine.process(dets, frame, bmp.width, bmp.height, nowMs, a?.let { c -> AttrSource { _, box -> c.classify(bmp, box) } })
@@ -72,15 +73,40 @@ class Analyzer(
             if (m.waits.isNotEmpty()) parts += "kutish %.1f s".format(Locale.US, m.waits.average())
             if (m.walkSpeeds.isNotEmpty()) parts += "piyoda %.2f m/s".format(Locale.US, m.walkSpeeds.average())
             if (m.vehSpeeds.isNotEmpty()) parts += "transport %.0f km/soat".format(Locale.US, m.vehSpeeds.average())
-            if (m.pets.isNotEmpty()) parts += "xavfli holat ${m.pets.size}"
+            if (m.pets.isNotEmpty()) parts += "konflikt ${m.pets.size} (PET<1s: ${m.pets.count { it < 1.0 }})"
             if (parts.isNotEmpty()) out += parts.joinToString(", ")
         }
         return out
     }
 
+    /** Grafik foni uchun chorraha kadri (1280 px gacha kichraytirilgan nusxa). */
+    private var bg: Bitmap? = null
+
+    private fun captureBackground(bmp: Bitmap) {
+        val s = minOf(1f, 1280f / bmp.width)
+        val copy = Bitmap.createScaledBitmap(bmp, (bmp.width * s).toInt(), (bmp.height * s).toInt(), true)
+        bg = if (copy === bmp) bmp.copy(Bitmap.Config.ARGB_8888, false) else copy
+        runCatching {
+            dir.mkdirs()
+            File(dir, "kadr.jpg").outputStream().use { bg!!.compress(Bitmap.CompressFormat.JPEG, 90, it) }
+        }
+    }
+
+    fun writeChart() {
+        val m = engine.metrics ?: return
+        if (cfg.mode == RunConfig.MODE_VEH) return  // faqat transport rejimida piyodalar kuzatilmaydi
+        val range = if (startMs > 0) "${ts.format(Date(startMs))} – ${ts.format(Date(lastMs))}" else ""
+        runCatching {
+            ConflictChart.write(dir, bg, m, setup.visibleZones(), setup.visibleLines(),
+                "Piyoda–transport konflikt nuqtalari", "${cfg.site}   $range")
+        }
+    }
+
     private var lastWrite = 0L
+    private var lastChart = 0L
     fun periodicSave(nowWall: Long) {
         if (nowWall - lastWrite > 30_000) { log.writeIntervals(); engine.metrics?.writeIntervals(); lastWrite = nowWall }
+        if (nowWall - lastChart > 600_000) { if (lastChart > 0) writeChart(); lastChart = nowWall }
     }
 
     fun meta(end: Long?): List<Pair<String, String>> = buildList {
@@ -113,5 +139,7 @@ class Analyzer(
         writeInfo(end)
         val dur = if (startMs > 0) (end - startMs) / 60000.0 else 0.0
         Summary.write(dir, Summary.build(meta(end), log, engine.metrics, dur))
+        writeChart()
+        bg?.recycle(); bg = null
     }
 }
