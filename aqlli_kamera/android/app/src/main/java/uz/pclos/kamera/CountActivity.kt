@@ -137,7 +137,7 @@ class CountActivity : AppCompatActivity() {
                 .also { it.setSurfaceProvider(previewView.surfaceProvider) }
             val analysisSel = ResolutionSelector.Builder()
                 .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
-                .setResolutionStrategy(ResolutionStrategy(android.util.Size(1280, 960),
+                .setResolutionStrategy(ResolutionStrategy(android.util.Size(1920, 1440),
                     ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER)).build()
             val analysis = ImageAnalysis.Builder()
                 .setResolutionSelector(analysisSel)

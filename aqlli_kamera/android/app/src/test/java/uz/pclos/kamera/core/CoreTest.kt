@@ -98,6 +98,32 @@ class CoreTest {
     }
 }
 
+class HeightTest {
+    @Test
+    fun shortPersonIsChild() {
+        val dir = java.nio.file.Files.createTempDirectory("pclos").toFile()
+        val log = SessionLog(dir, 15)
+        val line = CountLine("p", Pt(0.6f, 0.5f), Pt(1f, 0.5f), CountLine.Target.PEDESTRIAN)
+        val eng = CountingEngine(listOf(line), log)
+        val logged = HashMap<Int, String>()
+        eng.onPedestrianLogged = { id, age, _ -> logged[id] = age }
+        val W = 1000; val H = 1000; val t0 = 1_700_000_000_000L
+        for (f in 0 until 120) {
+            val dets = ArrayList<Detection>()
+            // 5 ta katta odam turibdi (bo'yi 100 px, oyog'i y=0.5 atrofida)
+            for (k in 0 until 5) { val x = 60f + k * 100; val fy = 480f + k * 10; dets += Detection(Box(x, fy - 100, x + 40, fy), Coco.PERSON, 0.9f) }
+            if (f >= 40) {  // bola (60 px) chiziqni kesib o'tadi
+                val fy = 460f + (f - 40) * 1f
+                dets += Detection(Box(700f, fy - 60, 725f, fy), Coco.PERSON, 0.9f)
+            }
+            eng.process(dets, f, W, H, t0 + f * 100L, null)
+        }
+        eng.flush()
+        assertEquals(1, log.totals["piyoda:bola"])
+        assertTrue("ratio", logged.values.single() == "bola")
+    }
+}
+
 class MetricsTest {
     private fun tmp(): java.io.File = java.nio.file.Files.createTempDirectory("pclos").toFile()
 

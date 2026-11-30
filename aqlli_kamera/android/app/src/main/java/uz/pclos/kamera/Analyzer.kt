@@ -26,6 +26,37 @@ class Analyzer(
     val engine = CountingEngine(setup.countLines().map { it.copy() }, log,
         maxAgeFrames = maxOf(10, processFps * 3), study = setup.study(cfg))
     private var frame = 0
+    /** Har bir piyodaning eng yirik ko'ringan kesmasi (tekshirish uchun saqlanadi). */
+    private val bestCrop = HashMap<Int, Pair<Float, Bitmap>>()
+    private val cropDir = File(dir, "piyodalar")
+    private val fileTs = SimpleDateFormat("HHmmss", Locale.US)
+
+    init {
+        engine.onPedestrianLogged = { id, age, gender ->
+            bestCrop.remove(id)?.let { (_, b) ->
+                runCatching {
+                    cropDir.mkdirs()
+                    File(cropDir, "${fileTs.format(Date(lastMs))}_id${id}_${age}_${gender}.jpg").outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 90, it) }
+                }
+                b.recycle()
+            }
+        }
+    }
+
+    private fun keepCrop(id: Int, bmp: Bitmap, box: uz.pclos.kamera.core.Box) {
+        val prev = bestCrop[id]
+        if (prev != null && prev.first >= box.h) return
+        val b = box.expand(0.15f)
+        val x1 = b.x1.toInt().coerceIn(0, bmp.width - 1); val y1 = b.y1.toInt().coerceIn(0, bmp.height - 1)
+        val x2 = b.x2.toInt().coerceIn(x1 + 1, bmp.width); val y2 = b.y2.toInt().coerceIn(y1 + 1, bmp.height)
+        val s = minOf(1f, 256f / (y2 - y1))
+        val sub = Bitmap.createBitmap(bmp, x1, y1, x2 - x1, y2 - y1)
+        val sc = Bitmap.createScaledBitmap(sub, maxOf(1, ((x2 - x1) * s).toInt()), maxOf(1, ((y2 - y1) * s).toInt()), true)
+        if (sc !== sub && sub !== bmp) sub.recycle()
+        val keep = if (sc === bmp || sc.config != Bitmap.Config.ARGB_8888) sc.copy(Bitmap.Config.ARGB_8888, false).also { if (sc !== bmp) sc.recycle() } else sc
+        prev?.second?.recycle()
+        bestCrop[id] = box.h to keep
+    }
     var startMs = 0L; private set
     var lastMs = 0L; private set
     private val ts = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
@@ -41,7 +72,13 @@ class Analyzer(
         if (bg == null) captureBackground(bmp)
         val dets = filterDets(detector.detect(bmp))
         val a = if (cfg.mode == RunConfig.MODE_VEH) null else attr
-        engine.process(dets, frame, bmp.width, bmp.height, nowMs, a?.let { c -> AttrSource { _, box -> c.classify(bmp, box) } })
+        engine.process(dets, frame, bmp.width, bmp.height, nowMs, a?.let { c -> AttrSource { id, box ->
+            c.classify(bmp, box).also { if (it != null) runCatching { keepCrop(id, bmp, box) } }
+        } })
+        if (bestCrop.isNotEmpty()) {
+            val alive = engine.tracker.tracks.mapTo(HashSet()) { it.id }
+            bestCrop.keys.filter { it !in alive }.forEach { bestCrop.remove(it)?.second?.recycle() }
+        }
         return engine.tracker.tracks.filter { it.lastFrame == frame && engine.tracker.confirmed(it) }
             .filter { cfg.mode != RunConfig.MODE_PED || it.isPerson }
             .map { t ->
@@ -135,6 +172,7 @@ class Analyzer(
     /** Kuzatuv tugaganda: barcha fayllarni yozadi. */
     fun finish() {
         engine.flush()
+        bestCrop.values.forEach { it.second.recycle() }; bestCrop.clear()
         val end = lastMs
         writeInfo(end)
         val dur = if (startMs > 0) (end - startMs) / 60000.0 else 0.0
