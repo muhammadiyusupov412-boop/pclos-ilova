@@ -75,7 +75,7 @@ class VideoActivity : AppCompatActivity() {
         executor.execute {
             try {
                 detector = Detector(this).also { it.confThreshold = cfg.conf }
-                attr = if (cfg.mode == RunConfig.MODE_VEH) null else AttrClassifier.createOrNull(this)
+                attr = if (cfg.mode == RunConfig.MODE_VEH) null else AttrClassifier.createOrNull(this, accurate = true)
                 if (attr == null && cfg.mode != RunConfig.MODE_VEH) runOnUiThread {
                     Toast.makeText(this, getString(R.string.no_attr_model) + "\n" + (AttrClassifier.lastError ?: ""), Toast.LENGTH_LONG).show()
                 }

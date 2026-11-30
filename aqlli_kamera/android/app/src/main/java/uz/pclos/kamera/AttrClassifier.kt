@@ -16,9 +16,10 @@ import kotlin.math.exp
  * 19 AgeLess18, 20 Age18-60, 21 AgeOver60, 22 Female. (Asl PA-100K tartibidan farq qiladi!)
  * Kirish: 1x3x256x192 RGB, ImageNet normallashtirish.
  */
-class AttrClassifier private constructor(private val session: OrtSession) : AutoCloseable {
+class AttrClassifier private constructor(private val session: OrtSession, val name: String, private val tta: Boolean) : AutoCloseable {
     companion object {
-        const val ASSET = "pa100k_attr.onnx"
+        const val ASSET = "pa100k_attr.onnx"            // PP-Human PP-LCNet_x1_0 (tez)
+        const val ASSET_ACCURATE = "attr_hgnet_tiny.onnx"  // PP-Human PP-HGNet_tiny (aniq, sekinroq)
         private const val H = 256
         private const val W = 192
         private val MEAN = floatArrayOf(0.485f, 0.456f, 0.406f)
@@ -28,13 +29,17 @@ class AttrClassifier private constructor(private val session: OrtSession) : Auto
         @Volatile var lastError: String? = null
 
         /** Model ilovaga qo'shilmagan yoki yuklanmasa null qaytaradi. */
-        fun createOrNull(ctx: Context): AttrClassifier? = try {
-            val bytes = ctx.assets.open(ASSET).use { it.readBytes() }
+        fun createOrNull(ctx: Context, accurate: Boolean = false): AttrClassifier? =
+            (if (accurate) load(ctx, ASSET_ACCURATE, "PP-Human PP-HGNet_tiny atribut modeli (mA 95.2)", false) else null)
+                ?: load(ctx, ASSET, "PP-Human PP-LCNet_x1_0 atribut modeli (mA 94.5) + flip TTA", true)
+
+        private fun load(ctx: Context, asset: String, name: String, tta: Boolean): AttrClassifier? = try {
+            val bytes = ctx.assets.open(asset).use { it.readBytes() }
             val opts = OrtSession.SessionOptions().apply {
                 setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
-                setIntraOpNumThreads(2)
+                setIntraOpNumThreads(if (tta) 2 else 4)
             }
-            AttrClassifier(OrtEnvironment.getEnvironment().createSession(bytes, opts)).also { lastError = null }
+            AttrClassifier(OrtEnvironment.getEnvironment().createSession(bytes, opts), name, tta).also { lastError = null }
         } catch (t: Throwable) {
             lastError = "${t.javaClass.simpleName}: ${t.message}"
             null
@@ -73,8 +78,10 @@ class AttrClassifier private constructor(private val session: OrtSession) : Auto
             arr[i] = r; arr[i + plane] = g; arr[i + 2 * plane] = b
             arr[off + j] = r; arr[off + j + plane] = g; arr[off + j + 2 * plane] = b
         }
-        input.rewind()
-        val outs = OnnxTensor.createTensor(env, input, longArrayOf(2, 3, H.toLong(), W.toLong())).use { t ->
+        input.clear()
+        val n = if (tta) 2L else 1L
+        if (!tta) input.limit(3 * plane)
+        val outs = OnnxTensor.createTensor(env, input, longArrayOf(n, 3, H.toLong(), W.toLong())).use { t ->
             session.run(mapOf(inputName to t)).use { res ->
                 @Suppress("UNCHECKED_CAST")
                 (res[0].value as Array<FloatArray>).map { it.copyOf() }

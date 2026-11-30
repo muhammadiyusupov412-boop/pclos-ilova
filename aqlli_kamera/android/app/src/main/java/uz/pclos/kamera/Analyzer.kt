@@ -158,7 +158,7 @@ class Analyzer(
         cfg.crosswalkLenM?.let { add("otish_joyi_uzunligi_m" to it.toString()) }
         cfg.speedDistM?.let { add("tezlik_chiziqlari_masofasi_m" to it.toString()) }
         cfg.meta.forEach { (k, v) -> if (v.isNotBlank()) add(k to v) }
-        add("yosh_jins_modeli" to if (attr != null) "PaddleClas PULC person_attribute (PA-100K)" else "yo'q")
+        add("yosh_jins_modeli" to (attr?.name ?: "yo'q"))
         add("aniqlash_modeli" to "YOLO11n (COCO), 416 px")
         add("qurilma" to "${Build.MANUFACTURER} ${Build.MODEL}")
     }
