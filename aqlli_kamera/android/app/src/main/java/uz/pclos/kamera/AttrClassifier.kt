@@ -43,7 +43,8 @@ class AttrClassifier private constructor(private val session: OrtSession) : Auto
 
     private val env = OrtEnvironment.getEnvironment()
     private val inputName = session.inputNames.first()
-    private val input = FloatBuffer.allocate(3 * H * W)
+    // 2 ta rasm: asl va oynadek aylantirilgan (flip TTA - natijalar o'rtachalanadi)
+    private val input = FloatBuffer.allocate(2 * 3 * H * W)
     private val pixels = IntArray(H * W)
 
     fun classify(frame: Bitmap, box: Box): Attr? {
@@ -58,24 +59,29 @@ class AttrClassifier private constructor(private val session: OrtSession) : Auto
         val scaled = Bitmap.createScaledBitmap(crop, W, H, true)
         scaled.getPixels(pixels, 0, W, 0, 0, W, H)
         if (scaled !== crop) scaled.recycle()
-        crop.recycle()
+        if (crop !== frame) crop.recycle()
         val plane = H * W
         val arr = input.array()
-        for (i in 0 until plane) {
+        val off = 3 * plane  // ikkinchi (aylantirilgan) rasm
+        for (y in 0 until H) for (x in 0 until W) {
+            val i = y * W + x
+            val j = y * W + (W - 1 - x)
             val c = pixels[i]
-            arr[i] = (((c shr 16) and 0xFF) / 255f - MEAN[0]) / STD[0]
-            arr[i + plane] = (((c shr 8) and 0xFF) / 255f - MEAN[1]) / STD[1]
-            arr[i + 2 * plane] = ((c and 0xFF) / 255f - MEAN[2]) / STD[2]
+            val r = (((c shr 16) and 0xFF) / 255f - MEAN[0]) / STD[0]
+            val g = (((c shr 8) and 0xFF) / 255f - MEAN[1]) / STD[1]
+            val b = ((c and 0xFF) / 255f - MEAN[2]) / STD[2]
+            arr[i] = r; arr[i + plane] = g; arr[i + 2 * plane] = b
+            arr[off + j] = r; arr[off + j + plane] = g; arr[off + j + 2 * plane] = b
         }
         input.rewind()
-        val out = OnnxTensor.createTensor(env, input, longArrayOf(1, 3, H.toLong(), W.toLong())).use { t ->
+        val outs = OnnxTensor.createTensor(env, input, longArrayOf(2, 3, H.toLong(), W.toLong())).use { t ->
             session.run(mapOf(inputName to t)).use { res ->
                 @Suppress("UNCHECKED_CAST")
-                (res[0].value as Array<FloatArray>)[0]
+                (res[0].value as Array<FloatArray>).map { it.copyOf() }
             }
         }
-        val needSigmoid = out.any { it < 0f || it > 1f }
-        fun p(i: Int) = if (needSigmoid) 1f / (1f + exp(-out[i])) else out[i]
+        val needSigmoid = outs.any { o -> o.any { it < 0f || it > 1f } }
+        fun p(i: Int) = outs.map { o -> if (needSigmoid) 1f / (1f + exp(-o[i])) else o[i] }.average().toFloat()
         return Attr(child = p(19), adult = p(20), elderly = p(21), female = p(22))
     }
 
