@@ -218,6 +218,8 @@ class CountActivity : AppCompatActivity() {
         out += "%s  %.1f kadr/s  🔋%d%%  %.0f°C".format(Locale.US, if (running) "● YOZILMOQDA" else "○ tayyor", fpsEma, bat, temp)
         if (running) out += "Davomiyligi: %02d:%02d:%02d".format(dur / 3600, dur / 60 % 60, dur % 60)
         if (an != null) out += an.stats()
+        else if (cfg.mode != RunConfig.MODE_VEH && detector != null)
+            out += if (attr != null) "Yosh/jins modeli: tayyor" else "Yosh/jins modeli YUKLANMADI: ${AttrClassifier.lastError ?: "fayl yo'q"}"
         if (temp >= 45f) out += "⚠ Telefon qizib ketdi: soyaga qo'ying"
         return out
     }

@@ -76,6 +76,9 @@ class VideoActivity : AppCompatActivity() {
             try {
                 detector = Detector(this).also { it.confThreshold = cfg.conf }
                 attr = if (cfg.mode == RunConfig.MODE_VEH) null else AttrClassifier.createOrNull(this)
+                if (attr == null && cfg.mode != RunConfig.MODE_VEH) runOnUiThread {
+                    Toast.makeText(this, getString(R.string.no_attr_model) + "\n" + (AttrClassifier.lastError ?: ""), Toast.LENGTH_LONG).show()
+                }
             } catch (t: Throwable) {
                 runOnUiThread { Toast.makeText(this, "Model yuklanmadi: ${t.message}", Toast.LENGTH_LONG).show() }
             }

@@ -58,7 +58,9 @@ class Analyzer(
         if (cfg.mode != RunConfig.MODE_VEH) {
             val ped = SessionLog.AGE_GROUPS.map { t["piyoda:$it"] ?: 0 }
             out += "Piyoda: ${ped.sum()}  (bola ${ped[0]}, kattalar ${ped[1]}, keksa ${ped[2]}, ? ${ped[3]})"
-            out += "  erkak ${t["jins:erkak"] ?: 0}, ayol ${t["jins:ayol"] ?: 0}"
+            out += "  erkak ${t["jins:erkak"] ?: 0}, ayol ${t["jins:ayol"] ?: 0}, jinsi ? ${t["jins:noaniq"] ?: 0}"
+            out += if (attr == null) "Yosh/jins modeli YUKLANMADI: ${AttrClassifier.lastError ?: "fayl yo'q"}"
+            else "  yosh/jins tahlili: ${engine.attrRuns} marta, juda kichik odam: ${engine.attrSmall}"
         }
         if (cfg.mode != RunConfig.MODE_PED) {
             val veh = SessionLog.VEHICLES.associateWith { t["transport:$it"] ?: 0 }

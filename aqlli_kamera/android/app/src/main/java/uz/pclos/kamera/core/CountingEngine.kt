@@ -16,8 +16,8 @@ class CountingEngine(
     lines: List<CountLine>,
     private val log: SessionLog,
     private val attrSamples: Int = 5,
-    private val minCropHeightPx: Float = 60f,
-    private val maxAttrPerFrame: Int = 2,
+    private val minCropHeightPx: Float = 36f,
+    private val maxAttrPerFrame: Int = 3,
     maxAgeFrames: Int = 30,
     study: StudySetup? = null,
 ) {
@@ -26,6 +26,9 @@ class CountingEngine(
     private val attrs = HashMap<Int, MutableList<Attr>>()
     private val lastSampleFrame = HashMap<Int, Int>()
     private val pending = ArrayList<Pair<CountEvent, Int>>()  // piyoda hodisasi, trek id
+    /** Diagnostika: yosh/jins modeli necha marta ishladi, necha piyoda juda kichik edi. */
+    var attrRuns = 0; private set
+    var attrSmall = 0; private set
     val metrics: StudyMetrics? = study?.let { StudyMetrics(it, log.dir, log::intervalStart) { id -> attrResult(id) } }
 
     var lines: List<CountLine> = lines
@@ -68,10 +71,13 @@ class CountingEngine(
             if (attr != null && t.isPerson && !t.isRider && attrBudget > 0) {
                 val list = attrs.getOrPut(t.id) { ArrayList() }
                 val since = frame - (lastSampleFrame[t.id] ?: -100)
-                if (list.size < attrSamples && t.box.h >= minCropHeightPx && since >= 3) {
-                    attr.classify(t.id, t.box)?.let { list.add(it) }
+                if (list.size < attrSamples && since >= 2) {
                     lastSampleFrame[t.id] = frame
-                    attrBudget--
+                    if (t.box.h < minCropHeightPx) attrSmall++
+                    else {
+                        attr.classify(t.id, t.box)?.let { list.add(it); attrRuns++ }
+                        attrBudget--
+                    }
                 }
             }
             if (t.isRider) continue

@@ -24,15 +24,19 @@ class AttrClassifier private constructor(private val session: OrtSession) : Auto
         private val MEAN = floatArrayOf(0.485f, 0.456f, 0.406f)
         private val STD = floatArrayOf(0.229f, 0.224f, 0.225f)
 
-        /** Model ilovaga qo'shilmagan bo'lsa null qaytaradi. */
+        /** Oxirgi yuklash xatosi (ekranda ko'rsatish uchun). */
+        @Volatile var lastError: String? = null
+
+        /** Model ilovaga qo'shilmagan yoki yuklanmasa null qaytaradi. */
         fun createOrNull(ctx: Context): AttrClassifier? = try {
             val bytes = ctx.assets.open(ASSET).use { it.readBytes() }
             val opts = OrtSession.SessionOptions().apply {
                 setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
                 setIntraOpNumThreads(2)
             }
-            AttrClassifier(OrtEnvironment.getEnvironment().createSession(bytes, opts))
-        } catch (_: Throwable) {
+            AttrClassifier(OrtEnvironment.getEnvironment().createSession(bytes, opts)).also { lastError = null }
+        } catch (t: Throwable) {
+            lastError = "${t.javaClass.simpleName}: ${t.message}"
             null
         }
     }
