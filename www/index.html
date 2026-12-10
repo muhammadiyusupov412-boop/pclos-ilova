@@ -1745,4 +1745,109 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(S
 const _render=render; render=function(){_render.apply(this,arguments); hydratePhotos()}; applyTheme(); render();
 </script>
 
+<script>
+/* ===================== DALA O'LCHAGICHLARI (bosib o'lchash) ===================== */
+(function(){
+const FT={
+ uz:{title:"Dala o‘lchagichlari",intro:"O‘lchovlarni tugmani bosib oling: ilova natijani o‘zi hisoblab, tegishli maydon va indikatorlarga qo‘yadi. Xom ma’lumot obyekt bilan saqlanadi.",
+  sp:"Tezlik (V85)",spHelp:"Yo‘lda ikki belgi (chiziq, ustun) orasidagi masofani kiriting. Avtomobilning old g‘ildiragi 1-belgidan o‘tganda bosing, 2-belgidan o‘tganda yana bosing. Faqat erkin harakatdagi (oldida mashina yo‘q) avtomobillarni o‘lchang.",dist:"Belgilar orasidagi masofa (m)",
+  sp1:"1-belgidan o‘tdi",sp2:"2-belgidan o‘tdi",spCancel:"Bekor",n:"Soni",mean:"O‘rtacha",v85:"V85",need30:"Kamida 30 ta avtomobil tavsiya etiladi",apply:"Qo‘llash",undo:"Oxirgisini o‘chirish",clear:"Tozalash",applied:"Qo‘llandi",
+  sg:"Svetofor sikli (C, g)",sgHelp:"Piyoda svetoforida yashil yonganda va o‘chganda (miltillash tugaganda) bosing. Kamida 3 sikl o‘lchang.",gOn:"Yashil yondi",gOff:"Yashil o‘chdi",cyc:"Sikl C",grn:"Yashil g",
+  ct:"Oqimni sanash",ctHelp:"Taymerni ishga tushiring va har bir avtomobil yoki piyoda o‘tganda tegishli tugmani bosing. Tavsiya: 15 daqiqa.",start:"Boshlash",stop:"To‘xtatish",veh:"+ Avtomobil",turn:"+ Burilgan avtomobil",ped:"+ Piyoda",elapsed:"Vaqt",perH:"soatiga",n15:"15 daqiqada (bir qatorga)",
+  wt:"Piyoda kutish vaqti",wtHelp:"Piyoda yo‘l chetiga kelganda «Keldi», o‘tishni boshlaganda «O‘ta boshladi»ni bosing (navbat tartibida). Yashilda kelib darhol o‘tganlar uchun «Darhol o‘tdi». Qizilda o‘tganlarni alohida belgilang.",arr:"Keldi",go:"O‘ta boshladi",zero:"Darhol o‘tdi",red:"Qizilda o‘tdi",waiting:"Kutayotganlar",median:"Mediana",viol:"Qoidabuzarlar",hcmPred:"HCM bashorati",diff:"Farq",sec:"s",kmh:"km/soat",min:"daq"},
+ en:{title:"Field measurement tools",intro:"Take measurements by tapping: the app computes the result and fills the matching fields and indicators. Raw data is saved with the site.",
+  sp:"Speed (V85)",spHelp:"Enter the distance between two road marks. Tap when a vehicle's front wheel passes mark 1, tap again at mark 2. Measure free-flowing vehicles only.",dist:"Distance between marks (m)",
+  sp1:"Passed mark 1",sp2:"Passed mark 2",spCancel:"Cancel",n:"Count",mean:"Mean",v85:"V85",need30:"At least 30 vehicles recommended",apply:"Apply",undo:"Undo last",clear:"Clear",applied:"Applied",
+  sg:"Signal timing (C, g)",sgHelp:"Tap when the pedestrian green starts and when it ends. Measure at least 3 cycles.",gOn:"Green on",gOff:"Green off",cyc:"Cycle C",grn:"Green g",
+  ct:"Flow counter",ctHelp:"Start the timer and tap for each vehicle or pedestrian. Recommended: 15 minutes.",start:"Start",stop:"Stop",veh:"+ Vehicle",turn:"+ Turning vehicle",ped:"+ Pedestrian",elapsed:"Time",perH:"per hour",n15:"per 15 min (per lane)",
+  wt:"Pedestrian waiting time",wtHelp:"Tap “Arrived” when a pedestrian reaches the curb and “Started” when they step off (first in, first out). Use “No wait” for those crossing at once. Mark red-light crossers separately.",arr:"Arrived",go:"Started",zero:"No wait",red:"Crossed on red",waiting:"Waiting now",median:"Median",viol:"Violators",hcmPred:"HCM prediction",diff:"Difference",sec:"s",kmh:"km/h",min:"min"},
+ ru:{title:"Полевые измерители",intro:"Измеряйте нажатием кнопок: приложение само рассчитает результат и заполнит поля и индикаторы. Исходные данные сохраняются с объектом.",
+  sp:"Скорость (V85)",spHelp:"Введите расстояние между двумя метками на дороге. Нажмите, когда переднее колесо проезжает метку 1, и снова у метки 2. Измеряйте только свободно движущиеся автомобили.",dist:"Расстояние между метками (м)",
+  sp1:"Прошёл метку 1",sp2:"Прошёл метку 2",spCancel:"Отмена",n:"Кол-во",mean:"Среднее",v85:"V85",need30:"Рекомендуется не менее 30 автомобилей",apply:"Применить",undo:"Удалить последнее",clear:"Очистить",applied:"Применено",
+  sg:"Цикл светофора (C, g)",sgHelp:"Нажмите, когда загорается и гаснет пешеходный зелёный. Измерьте не менее 3 циклов.",gOn:"Зелёный включился",gOff:"Зелёный выключился",cyc:"Цикл C",grn:"Зелёный g",
+  ct:"Подсчёт потока",ctHelp:"Запустите таймер и нажимайте на каждый автомобиль или пешехода. Рекомендуется 15 минут.",start:"Старт",stop:"Стоп",veh:"+ Автомобиль",turn:"+ Поворачивающий",ped:"+ Пешеход",elapsed:"Время",perH:"в час",n15:"за 15 мин (на полосу)",
+  wt:"Ожидание пешеходов",wtHelp:"Нажмите «Подошёл», когда пешеход подошёл к краю, и «Начал переход», когда он вышел на проезжую часть (по очереди). «Без ожидания» — для переходящих сразу. Переходящих на красный отмечайте отдельно.",arr:"Подошёл",go:"Начал переход",zero:"Без ожидания",red:"Перешёл на красный",waiting:"Ожидают",median:"Медиана",viol:"Нарушители",hcmPred:"Прогноз HCM",diff:"Разница",sec:"с",kmh:"км/ч",min:"мин"}};
+const ft=k=>(FT[S.lang]||FT.uz)[k]??FT.uz[k];
+const now=()=>Date.now()/1000;
+const live={sp:null,arrivals:[],tick:null,open:{}};
+const op=k=>live.open[k]?"open":"";
+function F(){const d=S.draft; d.field=d.field||{}; const f=d.field; f.dist=f.dist??20; f.speeds=f.speeds||[]; f.gon=f.gon||[]; f.goff=f.goff||[]; f.cnt=f.cnt||{veh:0,turn:0,ped:0,t0:null,secs:0}; f.waits=f.waits||[]; return f}
+function pct(a,p){if(!a.length)return null; const s=[...a].sort((x,y)=>x-y), i=(s.length-1)*p, lo=Math.floor(i), hi=Math.ceil(i); return s[lo]+(s[hi]-s[lo])*(i-lo)}
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function sig(f){const on=f.gon, off=f.goff, cs=[], gs=[];
+  for(let i=1;i<on.length;i++) cs.push(on[i]-on[i-1]);
+  on.forEach(t0=>{const e=off.find(x=>x>t0); if(e!=null&&(on.find(x=>x>t0)??Infinity)>e) gs.push(e-t0)});
+  return {C:mean(cs),g:mean(gs),nc:cs.length,ng:gs.length}}
+function cntSecs(c){return c.secs+(c.t0?now()-c.t0:0)}
+function cntRes(f){const c=f.cnt, s=cntSecs(c); if(s<10) return null; const k=3600/s, lanes=numv(S.draft.lanes)||1;
+  return {s,flow:c.veh*k,turn:c.turn*k,ped:c.ped*k,n15:c.veh*900/s/lanes}}
+const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function boxHTML(){
+  const f=F(), sp=f.speeds, v85=pct(sp,.85), sg=sig(f), cr=cntRes(f), c=f.cnt, w=f.waits.filter(x=>!x.red).map(x=>x.w), wv=f.waits.filter(x=>x.red).length;
+  const h=hcm(S.draft); const pred=h&&h.ok?h.delay:null, mw=mean(w);
+  const kv=(a)=>`<dl class="kv">${a.filter(Boolean).map(([k,v])=>`<dt>${k}</dt><dd><b>${v}</b></dd>`).join("")}</dl>`;
+  return `<p class="small muted" style="margin:0">${ft("intro")}</p>
+  <details class="ftd" data-fts="sp" ${op("sp")}><summary><b>${ft("sp")}</b>${v85!=null?` · V85 = ${fmt(v85,1)} ${ft("kmh")}`:""}</summary>
+   <p class="small muted">${ft("spHelp")}</p>
+   <div class="field"><label class="small" for="ft-dist">${ft("dist")}</label><input type="number" inputmode="decimal" id="ft-dist" value="${esc(f.dist)}"></div>
+   <button class="btn primary" type="button" data-ft="sp" style="margin-top:8px;${live.sp!=null?"background:#c62828;border-color:#c62828":""}">${live.sp!=null?ft("sp2"):ft("sp1")}</button>
+   ${live.sp!=null?`<button class="btn sm ghost" type="button" data-ft="spx">${ft("spCancel")}</button>`:""}
+   ${kv([[ft("n"),sp.length],sp.length?[ft("mean"),fmt(mean(sp),1)+" "+ft("kmh")]:null,v85!=null?[ft("v85"),fmt(v85,1)+" "+ft("kmh")]:null])}
+   ${sp.length?`<div class="small muted">${sp.slice(-12).map(x=>fmt(x,0)).join(" · ")}</div>`:""}
+   ${sp.length&&sp.length<30?`<p class="note" style="margin:4px 0">${ft("need30")}</p>`:""}
+   <div class="row"><button class="btn sm" type="button" data-ft="spapply" ${v85==null?"disabled":""}>${ft("apply")}</button><button class="btn sm ghost" type="button" data-ft="spundo">${ft("undo")}</button><button class="btn sm ghost" type="button" data-ft="spclr">${ft("clear")}</button></div></details>
+  ${isSig(S.draft.control)?`<details class="ftd" data-fts="sg" ${op("sg")}><summary><b>${ft("sg")}</b>${sg.C?` · C = ${fmt(sg.C,0)} ${ft("sec")}`:""}${sg.g?` · g = ${fmt(sg.g,0)} ${ft("sec")}`:""}</summary>
+   <p class="small muted">${ft("sgHelp")}</p>
+   <div class="row"><button class="btn" type="button" data-ft="gon" style="border-color:#2e7d32;color:#2e7d32">${ft("gOn")}</button><button class="btn" type="button" data-ft="goff" style="border-color:#c62828;color:#c62828">${ft("gOff")}</button></div>
+   ${kv([[ft("cyc"),sg.C?fmt(sg.C,1)+" "+ft("sec")+` (n=${sg.nc})`:"—"],[ft("grn"),sg.g?fmt(sg.g,1)+" "+ft("sec")+` (n=${sg.ng})`:"—"]])}
+   <div class="row"><button class="btn sm" type="button" data-ft="sgapply" ${!sg.C||!sg.g?"disabled":""}>${ft("apply")}</button><button class="btn sm ghost" type="button" data-ft="sgclr">${ft("clear")}</button></div></details>`:""}
+  <details class="ftd" data-fts="ct" ${op("ct")}><summary><b>${ft("ct")}</b>${cr?` · ${fmt(cr.flow,0)} ${ft("perH")}`:""}</summary>
+   <p class="small muted">${ft("ctHelp")}</p>
+   <div class="row" style="align-items:center"><button class="btn" type="button" data-ft="ctgo">${c.t0?ft("stop"):ft("start")}</button><span>${ft("elapsed")}: <b id="ft-clock">${mmss(cntSecs(c))}</b></span></div>
+   <div class="grid3"><button class="btn" type="button" data-ft="veh" ${c.t0?"":"disabled"}>${ft("veh")}<br>${c.veh}</button><button class="btn" type="button" data-ft="turn" ${c.t0?"":"disabled"}>${ft("turn")}<br>${c.turn}</button><button class="btn" type="button" data-ft="ped" ${c.t0?"":"disabled"}>${ft("ped")}<br>${c.ped}</button></div>
+   ${cr?kv([[ft("veh").replace("+ ",""),fmt(cr.flow,0)+" / "+ft("perH")],["n15",fmt(cr.n15,0)+" "+ft("n15")],[ft("turn").replace("+ ",""),fmt(cr.turn,0)+" / "+ft("perH")],[ft("ped").replace("+ ",""),fmt(cr.ped,0)+" / "+ft("perH")]]):""}
+   <div class="row"><button class="btn sm" type="button" data-ft="ctapply" ${cr?"":"disabled"}>${ft("apply")}</button><button class="btn sm ghost" type="button" data-ft="ctclr">${ft("clear")}</button></div></details>
+  <details class="ftd" data-fts="wt" ${op("wt")}><summary><b>${ft("wt")}</b>${mw!=null?` · ${fmt(mw,1)} ${ft("sec")}`:""}</summary>
+   <p class="small muted">${ft("wtHelp")}</p>
+   <div class="grid2"><button class="btn" type="button" data-ft="arr">${ft("arr")}</button><button class="btn" type="button" data-ft="go" ${live.arrivals.length?"":"disabled"}>${ft("go")}</button></div>
+   <div class="grid2"><button class="btn sm" type="button" data-ft="zero">${ft("zero")}</button><button class="btn sm danger" type="button" data-ft="red" ${live.arrivals.length?"":"disabled"}>${ft("red")}</button></div>
+   ${kv([[ft("waiting"),live.arrivals.length],[ft("n"),w.length],mw!=null?[ft("mean"),fmt(mw,1)+" "+ft("sec")]:null,w.length?[ft("median"),fmt(pct(w,.5),1)+" "+ft("sec")]:null,[ft("viol"),wv+(f.waits.length?` (${fmt(wv/f.waits.length*100,0)}%)`:"")],pred!=null?[ft("hcmPred"),fmt(pred,1)+" "+ft("sec")]:null,pred!=null&&mw!=null?[ft("diff"),(mw-pred>=0?"+":"")+fmt(mw-pred,1)+" "+ft("sec")+(pred>0?` (${fmt((mw-pred)/pred*100,0)}%)`:"")]:null])}
+   <div class="row"><button class="btn sm ghost" type="button" data-ft="wtundo">${ft("undo")}</button><button class="btn sm ghost" type="button" data-ft="wtclr">${ft("clear")}</button></div></details>`;
+}
+function paint(){const b=document.getElementById("ft-box"); if(b) b.innerHTML=boxHTML()}
+function setField(k,v){S.draft[k]=String(v); const el=document.getElementById("f-"+k)||document.getElementById("h-"+k); if(el) el.value=String(v)}
+function refreshAll(){autoScoreAll(); const hg=document.getElementById("hcm-group"); if(hg) hg.innerHTML=hcmFormHTML(S.draft); const rw=document.getElementById("reqw"); if(rw) rw.innerHTML=reqWHTML(S.draft); updateLive(); paint()}
+const _ra=renderAssess;
+renderAssess=function(app){_ra(app); const m=[...app.querySelectorAll(".group")].find(g=>g.querySelector("#f-speed")); if(!m) return;
+  const g=document.createElement("div"); g.className="group"; g.innerHTML=`<div class="ghead"><h2>⏱ ${ft("title")}</h2></div><div id="ft-box" class="stack" style="gap:10px">${boxHTML()}</div>`; m.parentNode.insertBefore(g,m)};
+const st=document.createElement("style"); st.textContent=".ftd{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.ftd summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.ftd[open] summary{margin-bottom:8px}.ftd .btn{user-select:none;-webkit-user-select:none;touch-action:manipulation}"; document.head.appendChild(st);
+document.addEventListener("toggle",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.fts; if(k) live.open[k]=e.target.open},true);
+document.addEventListener("input",e=>{if(e.target.id==="ft-dist"){F().dist=e.target.value; save()}});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-ft]"); if(!b) return; e.preventDefault(); const f=F(), a=b.dataset.ft, T0=now();
+  if(a==="sp"){ if(live.sp==null) live.sp=T0; else {const dt=T0-live.sp, D=numv(f.dist); live.sp=null; if(D&&dt>0.05){const v=D/dt*3.6; if(v<200) f.speeds.push(+v.toFixed(2))}} }
+  else if(a==="spx") live.sp=null;
+  else if(a==="spundo") f.speeds.pop();
+  else if(a==="spclr") {f.speeds=[]; live.sp=null}
+  else if(a==="spapply"){const v=pct(f.speeds,.85); if(v!=null){const x=+v.toFixed(1); setField("speed",x); S.draft.v85=String(x); refreshAll(); toast(ft("applied")+": V85 = "+fmt(x,1)); return}}
+  else if(a==="gon") f.gon.push(T0);
+  else if(a==="goff") f.goff.push(T0);
+  else if(a==="sgclr"){f.gon=[];f.goff=[]}
+  else if(a==="sgapply"){const r=sig(f); if(r.C&&r.g){setField("cycle",Math.round(r.C)); setField("gwalk",Math.round(r.g)); refreshAll(); toast(ft("applied")); return}}
+  else if(a==="ctgo"){const c=f.cnt; if(c.t0){c.secs+=T0-c.t0; c.t0=null; clearInterval(live.tick)} else {c.t0=T0; live.tick=setInterval(()=>{const el=document.getElementById("ft-clock"); if(el) el.textContent=mmss(cntSecs(F().cnt))},1000)}}
+  else if(a==="veh"||a==="turn"||a==="ped"){if(f.cnt.t0) f.cnt[a]++}
+  else if(a==="ctclr"){clearInterval(live.tick); f.cnt={veh:0,turn:0,ped:0,t0:null,secs:0}}
+  else if(a==="ctapply"){const r=cntRes(f); if(r){ if(isSig(S.draft.control)){setField("n15",Math.round(r.n15)); setField("vturn",Math.round(r.turn))} else setField("flow",Math.round(r.flow)); setField("peds",Math.round(r.ped)); refreshAll(); toast(ft("applied")); return}}
+  else if(a==="arr") live.arrivals.push(T0);
+  else if(a==="go"){const t1=live.arrivals.shift(); if(t1!=null) f.waits.push({w:+(T0-t1).toFixed(1)})}
+  else if(a==="red"){const t1=live.arrivals.shift(); if(t1!=null) f.waits.push({w:+(T0-t1).toFixed(1),red:1})}
+  else if(a==="zero") f.waits.push({w:0});
+  else if(a==="wtundo") f.waits.pop();
+  else if(a==="wtclr"){f.waits=[]; live.arrivals=[]}
+  save(); paint();
+},true);
+if(S.tab==="assess") render();
+})();
+</script>
+
 </body></html>
