@@ -1749,19 +1749,19 @@ const _render=render; render=function(){_render.apply(this,arguments); hydratePh
 /* ===================== DALA O'LCHAGICHLARI (bosib o'lchash) ===================== */
 (function(){
 const FT={
- uz:{lenLbl:"O‘tish uzunligi",widLbl:"Zebra kengligi",noWidth:"zebra kengligi OSM’da yo‘q — 📏 bilan 2 nuqtani bosing",osm:"🗺 Xaritadan to‘ldirish",osmHelp:"GPS nuqtasi atrofidagi (40 m) OpenStreetMap ma’lumotlaridan indikatorlarni dastlabki to‘ldiradi. Faqat bo‘sh indikatorlar to‘ldiriladi; joyida tekshiring.",osmWait:"OpenStreetMap so‘ralmoqda…",osmNone:"Bu nuqta atrofida OSM’da ma’lumot topilmadi",osmFail:"OSM’ga ulanib bo‘lmadi (internet kerak)",osmGot:"OSM’dan to‘ldirildi",osmNeedGps:"Avval GPS koordinatani oling",ruler:"📏 Xaritada o‘lchash",rulerHelp:"Sun’iy yo‘ldosh suratida ikki nuqtani bosing (masalan, zebraning ikki cheti).",toWidth:"Kenglikka qo‘yish",toLen:"O‘tish uzunligiga qo‘yish",close:"Yopish",sat:"Sun’iy yo‘ldosh",scheme:"Sxema",maxspeed:"Belgidagi tezlik",checkNight:"yoritishni kechqurun tekshiring",title:"Dala o‘lchagichlari",intro:"O‘lchovlarni tugmani bosib oling: ilova natijani o‘zi hisoblab, tegishli maydon va indikatorlarga qo‘yadi. Xom ma’lumot obyekt bilan saqlanadi.",
+ uz:{saveM:"Saqlash",rulerHelp2:"Rejimni tanlang (kenglik yoki uzunlik) va suratda ikki nuqtani bosing. Nuqtalarni surib tahrirlang. Zebra kengligi — oq chiziqlarning bir chetidan ikkinchi chetigacha.",pickLoc:"Chorrahani toping (yaqinlashtiring), markazga keltirib «Joylashuvni shu yerga» ni bosing.",setLoc:"Joylashuvni shu yerga",clrLine:"Chiziqni o‘chirish",locSet:"Joylashuv saqlandi",lenLbl:"O‘tish uzunligi",widLbl:"Zebra kengligi",noWidth:"zebra kengligi OSM’da yo‘q — 📏 bilan 2 nuqtani bosing",osm:"🗺 Xaritadan to‘ldirish",osmHelp:"GPS nuqtasi atrofidagi (40 m) OpenStreetMap ma’lumotlaridan indikatorlarni dastlabki to‘ldiradi. Faqat bo‘sh indikatorlar to‘ldiriladi; joyida tekshiring.",osmWait:"OpenStreetMap so‘ralmoqda…",osmNone:"Bu nuqta atrofida OSM’da ma’lumot topilmadi",osmFail:"OSM’ga ulanib bo‘lmadi (internet kerak)",osmGot:"OSM’dan to‘ldirildi",osmNeedGps:"Avval GPS koordinatani oling",ruler:"📏 Xaritada o‘lchash",rulerHelp:"Sun’iy yo‘ldosh suratida ikki nuqtani bosing (masalan, zebraning ikki cheti).",toWidth:"Kenglikka qo‘yish",toLen:"O‘tish uzunligiga qo‘yish",close:"Yopish",sat:"Sun’iy yo‘ldosh",scheme:"Sxema",maxspeed:"Belgidagi tezlik",checkNight:"yoritishni kechqurun tekshiring",title:"Dala o‘lchagichlari",intro:"O‘lchovlarni tugmani bosib oling: ilova natijani o‘zi hisoblab, tegishli maydon va indikatorlarga qo‘yadi. Xom ma’lumot obyekt bilan saqlanadi.",
   sp:"Tezlik (V85)",spHelp:"Yo‘lda ikki belgi (chiziq, ustun) orasidagi masofani kiriting. Avtomobilning old g‘ildiragi 1-belgidan o‘tganda bosing, 2-belgidan o‘tganda yana bosing. Faqat erkin harakatdagi (oldida mashina yo‘q) avtomobillarni o‘lchang.",dist:"Belgilar orasidagi masofa (m)",
   sp1:"1-belgidan o‘tdi",sp2:"2-belgidan o‘tdi",spCancel:"Bekor",n:"Soni",mean:"O‘rtacha",v85:"V85",need30:"Kamida 30 ta avtomobil tavsiya etiladi",apply:"Qo‘llash",undo:"Oxirgisini o‘chirish",clear:"Tozalash",applied:"Qo‘llandi",
   sg:"Svetofor sikli (C, g)",sgHelp:"Piyoda svetoforida yashil yonganda va o‘chganda (miltillash tugaganda) bosing. Kamida 3 sikl o‘lchang.",gOn:"Yashil yondi",gOff:"Yashil o‘chdi",cyc:"Sikl C",grn:"Yashil g",
   ct:"Oqimni sanash",ctHelp:"Taymerni ishga tushiring va har bir avtomobil yoki piyoda o‘tganda tegishli tugmani bosing. Tavsiya: 15 daqiqa.",start:"Boshlash",stop:"To‘xtatish",veh:"+ Avtomobil",turn:"+ Burilgan avtomobil",ped:"+ Piyoda",elapsed:"Vaqt",perH:"soatiga",n15:"15 daqiqada (bir qatorga)",
   wt:"Piyoda kutish vaqti",wtHelp:"Piyoda yo‘l chetiga kelganda «Keldi», o‘tishni boshlaganda «O‘ta boshladi»ni bosing (navbat tartibida). Yashilda kelib darhol o‘tganlar uchun «Darhol o‘tdi». Qizilda o‘tganlarni alohida belgilang.",arr:"Keldi",go:"O‘ta boshladi",zero:"Darhol o‘tdi",red:"Qizilda o‘tdi",waiting:"Kutayotganlar",median:"Mediana",viol:"Qoidabuzarlar",hcmPred:"HCM bashorati",diff:"Farq",sec:"s",kmh:"km/soat",min:"daq"},
- en:{lenLbl:"Crossing length",widLbl:"Crosswalk width",noWidth:"crosswalk width not in OSM — tap 2 points with 📏",osm:"🗺 Prefill from map",osmHelp:"Prefills indicators from OpenStreetMap data within 40 m of the GPS point. Only empty indicators are filled; verify on site.",osmWait:"Querying OpenStreetMap…",osmNone:"No OSM data found around this point",osmFail:"Could not reach OSM (internet needed)",osmGot:"Filled from OSM",osmNeedGps:"Get GPS coordinates first",ruler:"📏 Measure on map",rulerHelp:"Tap two points on the satellite image (e.g. both edges of the crosswalk).",toWidth:"Use as width",toLen:"Use as crossing length",close:"Close",sat:"Satellite",scheme:"Map",maxspeed:"Posted limit",checkNight:"check lighting at night",title:"Field measurement tools",intro:"Take measurements by tapping: the app computes the result and fills the matching fields and indicators. Raw data is saved with the site.",
+ en:{saveM:"Save",rulerHelp2:"Pick a mode (width or length) and tap two points on the image. Drag points to edit. Crosswalk width runs from one edge of the white stripes to the other.",pickLoc:"Find the intersection, centre it and tap “Set location here”.",setLoc:"Set location here",clrLine:"Clear line",locSet:"Location saved",lenLbl:"Crossing length",widLbl:"Crosswalk width",noWidth:"crosswalk width not in OSM — tap 2 points with 📏",osm:"🗺 Prefill from map",osmHelp:"Prefills indicators from OpenStreetMap data within 40 m of the GPS point. Only empty indicators are filled; verify on site.",osmWait:"Querying OpenStreetMap…",osmNone:"No OSM data found around this point",osmFail:"Could not reach OSM (internet needed)",osmGot:"Filled from OSM",osmNeedGps:"Get GPS coordinates first",ruler:"📏 Measure on map",rulerHelp:"Tap two points on the satellite image (e.g. both edges of the crosswalk).",toWidth:"Use as width",toLen:"Use as crossing length",close:"Close",sat:"Satellite",scheme:"Map",maxspeed:"Posted limit",checkNight:"check lighting at night",title:"Field measurement tools",intro:"Take measurements by tapping: the app computes the result and fills the matching fields and indicators. Raw data is saved with the site.",
   sp:"Speed (V85)",spHelp:"Enter the distance between two road marks. Tap when a vehicle's front wheel passes mark 1, tap again at mark 2. Measure free-flowing vehicles only.",dist:"Distance between marks (m)",
   sp1:"Passed mark 1",sp2:"Passed mark 2",spCancel:"Cancel",n:"Count",mean:"Mean",v85:"V85",need30:"At least 30 vehicles recommended",apply:"Apply",undo:"Undo last",clear:"Clear",applied:"Applied",
   sg:"Signal timing (C, g)",sgHelp:"Tap when the pedestrian green starts and when it ends. Measure at least 3 cycles.",gOn:"Green on",gOff:"Green off",cyc:"Cycle C",grn:"Green g",
   ct:"Flow counter",ctHelp:"Start the timer and tap for each vehicle or pedestrian. Recommended: 15 minutes.",start:"Start",stop:"Stop",veh:"+ Vehicle",turn:"+ Turning vehicle",ped:"+ Pedestrian",elapsed:"Time",perH:"per hour",n15:"per 15 min (per lane)",
   wt:"Pedestrian waiting time",wtHelp:"Tap “Arrived” when a pedestrian reaches the curb and “Started” when they step off (first in, first out). Use “No wait” for those crossing at once. Mark red-light crossers separately.",arr:"Arrived",go:"Started",zero:"No wait",red:"Crossed on red",waiting:"Waiting now",median:"Median",viol:"Violators",hcmPred:"HCM prediction",diff:"Difference",sec:"s",kmh:"km/h",min:"min"},
- ru:{lenLbl:"Длина перехода",widLbl:"Ширина перехода",noWidth:"ширины перехода нет в OSM — отметьте 2 точки 📏",osm:"🗺 Заполнить с карты",osmHelp:"Предзаполняет индикаторы по данным OpenStreetMap в радиусе 40 м от GPS-точки. Заполняются только пустые; проверьте на месте.",osmWait:"Запрос к OpenStreetMap…",osmNone:"Данных OSM рядом с точкой нет",osmFail:"Нет связи с OSM (нужен интернет)",osmGot:"Заполнено из OSM",osmNeedGps:"Сначала получите GPS-координаты",ruler:"📏 Измерить на карте",rulerHelp:"Нажмите две точки на спутниковом снимке (например, края перехода).",toWidth:"В ширину",toLen:"В длину перехода",close:"Закрыть",sat:"Спутник",scheme:"Схема",maxspeed:"Знак скорости",checkNight:"проверьте освещение вечером",title:"Полевые измерители",intro:"Измеряйте нажатием кнопок: приложение само рассчитает результат и заполнит поля и индикаторы. Исходные данные сохраняются с объектом.",
+ ru:{saveM:"Сохранить",rulerHelp2:"Выберите режим (ширина или длина) и нажмите две точки на снимке. Точки можно перетаскивать. Ширина перехода — от края до края белых полос.",pickLoc:"Найдите перекрёсток, поместите в центр и нажмите «Местоположение здесь».",setLoc:"Местоположение здесь",clrLine:"Удалить линию",locSet:"Местоположение сохранено",lenLbl:"Длина перехода",widLbl:"Ширина перехода",noWidth:"ширины перехода нет в OSM — отметьте 2 точки 📏",osm:"🗺 Заполнить с карты",osmHelp:"Предзаполняет индикаторы по данным OpenStreetMap в радиусе 40 м от GPS-точки. Заполняются только пустые; проверьте на месте.",osmWait:"Запрос к OpenStreetMap…",osmNone:"Данных OSM рядом с точкой нет",osmFail:"Нет связи с OSM (нужен интернет)",osmGot:"Заполнено из OSM",osmNeedGps:"Сначала получите GPS-координаты",ruler:"📏 Измерить на карте",rulerHelp:"Нажмите две точки на спутниковом снимке (например, края перехода).",toWidth:"В ширину",toLen:"В длину перехода",close:"Закрыть",sat:"Спутник",scheme:"Схема",maxspeed:"Знак скорости",checkNight:"проверьте освещение вечером",title:"Полевые измерители",intro:"Измеряйте нажатием кнопок: приложение само рассчитает результат и заполнит поля и индикаторы. Исходные данные сохраняются с объектом.",
   sp:"Скорость (V85)",spHelp:"Введите расстояние между двумя метками на дороге. Нажмите, когда переднее колесо проезжает метку 1, и снова у метки 2. Измеряйте только свободно движущиеся автомобили.",dist:"Расстояние между метками (м)",
   sp1:"Прошёл метку 1",sp2:"Прошёл метку 2",spCancel:"Отмена",n:"Кол-во",mean:"Среднее",v85:"V85",need30:"Рекомендуется не менее 30 автомобилей",apply:"Применить",undo:"Удалить последнее",clear:"Очистить",applied:"Применено",
   sg:"Цикл светофора (C, g)",sgHelp:"Нажмите, когда загорается и гаснет пешеходный зелёный. Измерьте не менее 3 циклов.",gOn:"Зелёный включился",gOff:"Зелёный выключился",cyc:"Цикл C",grn:"Зелёный g",
@@ -1822,8 +1822,8 @@ function refreshAll(){autoScoreAll(); const hg=document.getElementById("hcm-grou
 function hav(a,b){const R=6371000,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon),h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function osmMap(els,pt){
   const tg=els.map(e=>e.tags||{}), out={sc:{},lanes:null,maxspeed:null,control:null,clen:null,width:null};
-  const cw=els.filter(e=>e.type==="way"&&e.tags&&e.tags.footway==="crossing"&&Array.isArray(e.geometry)&&e.geometry.length>1).map(e=>{let L=0;for(let i=1;i<e.geometry.length;i++)L+=hav(e.geometry[i-1],e.geometry[i]);const dm=pt?Math.min(...e.geometry.map(g=>hav(g,pt))):0;return {L,dm,w:parseFloat(String(e.tags.width||"").replace(",","."))}}).filter(x=>x.L>=3&&x.L<=60).sort((a,b)=>a.dm-b.dm);
-  if(cw.length){out.clen=+cw[0].L.toFixed(1); if(cw[0].w>0) out.width=cw[0].w}
+  const cw=els.filter(e=>e.type==="way"&&e.tags&&e.tags.footway==="crossing"&&Array.isArray(e.geometry)&&e.geometry.length>1).map(e=>{let L=0;for(let i=1;i<e.geometry.length;i++)L+=hav(e.geometry[i-1],e.geometry[i]);const dm=pt?Math.min(...e.geometry.map(g=>hav(g,pt))):0;return {L,dm,g0:e.geometry[0],g1:e.geometry[e.geometry.length-1],w:parseFloat(String(e.tags.width||"").replace(",","."))}}).filter(x=>x.L>=3&&x.L<=60).sort((a,b)=>a.dm-b.dm);
+  if(cw.length){out.clen=+cw[0].L.toFixed(1); out.geom=[[cw[0].g0.lat,cw[0].g0.lon],[cw[0].g1.lat,cw[0].g1.lon]]; if(cw[0].w>0) out.width=cw[0].w}
   if(out.width==null){const w=tg.filter(t=>t.highway==="crossing"||t.footway==="crossing").map(t=>parseFloat(String(t.width||"").replace(",","."))).filter(x=>x>0&&x<20); if(w.length) out.width=w[0]}
   const cr=tg.filter(t=>t.highway==="crossing"||t.footway==="crossing"||t.crossing);
   const roads=tg.filter(t=>/^(trunk|primary|secondary|tertiary|unclassified|residential|living_street)(_link)?$/.test(t.highway||""));
@@ -1860,6 +1860,7 @@ async function osmFill(){
   if(o.lanes&&!d.lanes){d.lanes=String(o.lanes); got.push(t("lanes")+": "+o.lanes)}
   if(o.clen&&!numv(d.clen)){d.clen=String(o.clen); got.push(ft("lenLbl")+": "+fmt(o.clen,1)+" m")}
   if(o.width&&!numv(d.width)){d.width=String(o.width); got.push(ft("widLbl")+": "+fmt(o.width,1)+" m")}
+  if(o.geom){d.geo=d.geo||{}; d.geo.osmCross=o.geom}
   autoScoreAll();
   Object.entries(o.sc).forEach(([c,v])=>{ if(d.scores[c]===undefined){d.scores[c]=v; d.osmSrc[c]=1; got.push(c+"="+v)} });
   const extra=o.maxspeed?` · ${ft("maxspeed")}: ${o.maxspeed} ${ft("kmh")}`:"";
@@ -1867,29 +1868,57 @@ async function osmFill(){
   autoScoreAll(); save(); render();
 }
 function ruler(){
-  const LF=window.L; if(!LF||!LF.map) return; const d=S.draft, la=numv(d.lat)??41.3111, lo=numv(d.lon)??69.2797;
+  const LF=window.L; if(!LF||!LF.map) return; const d=S.draft; d.geo=d.geo||{};
+  const la=numv(d.lat), lo=numv(d.lon), has=la!=null&&lo!=null;
   const ov=document.createElement("div"); ov.id="ft-ruler"; ov.style.cssText="position:fixed;inset:0;z-index:9999;background:var(--bg,#fff);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
-  ov.innerHTML=`<div style="padding:10px 12px;display:flex;gap:8px;align-items:center"><b style="flex:1">${ft("ruler")}</b><button class="btn sm" type="button" data-rl="close">${ft("close")}</button></div><p class="small muted" style="margin:0 12px 6px">${ft("rulerHelp")}</p><div id="ft-rmap" style="flex:1;min-height:200px"></div><div style="padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b id="ft-rd" style="font-size:20px;min-width:90px">— m</b><button class="btn sm" type="button" data-rl="w" disabled>${ft("toWidth")}</button><button class="btn sm" type="button" data-rl="l" disabled>${ft("toLen")}</button></div>`;
+  ov.innerHTML=`<div style="padding:8px 12px;display:flex;gap:8px;align-items:center"><b style="flex:1">${ft("ruler")}</b><button class="btn sm ghost" type="button" data-rl="close">${ft("close")}</button><button class="btn sm" type="button" data-rl="save" style="border-color:var(--primary);color:var(--primary)">${ft("saveM")}</button></div>
+   <div class="seg" role="group" style="margin:0 12px 6px"><button type="button" data-rm="width" aria-pressed="true">↔ ${ft("widLbl")}: <b id="rv-width">—</b></button><button type="button" data-rm="clen" aria-pressed="false">↕ ${ft("lenLbl")}: <b id="rv-clen">—</b></button></div>
+   <p class="small muted" id="ft-rhelp" style="margin:0 12px 6px">${has?ft("rulerHelp2"):ft("pickLoc")}</p>
+   <div id="ft-rmap" style="flex:1;min-height:200px;position:relative"></div>
+   <div style="padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" data-rl="here">📍 ${ft("setLoc")}</button><button class="btn sm ghost" type="button" data-rl="clr">${ft("clrLine")}</button></div>`;
   document.body.appendChild(ov);
-  const m=LF.map("ft-rmap",{zoomControl:true}).setView([la,lo],19);
-  const sat=LF.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:21,maxNativeZoom:19,attribution:"Imagery © Esri"}).addTo(m);
-  const osm=LF.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:21,maxNativeZoom:19,attribution:"© OpenStreetMap"});
+  const m=LF.map("ft-rmap",{zoomControl:true}).setView(has?[la,lo]:[41.3111,69.2797],has?20:12);
+  const sat=LF.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:22,maxNativeZoom:19,attribution:"Imagery © Esri"}).addTo(m);
+  const osm=LF.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:22,maxNativeZoom:19,attribution:"© OpenStreetMap"});
   LF.control.layers({[ft("sat")]:sat,[ft("scheme")]:osm}).addTo(m); LF.control.scale({metric:true,imperial:false}).addTo(m);
-  let pts=[], dist=null; const lay=LF.layerGroup().addTo(m);
-  m.on("click",e=>{ if(pts.length>=2){pts=[]; lay.clearLayers()} pts.push(e.latlng); LF.circleMarker(e.latlng,{radius:6,color:"#ffeb3b",weight:2,fillColor:"#ffeb3b",fillOpacity:1}).addTo(lay);
-    if(pts.length===2){LF.polyline(pts,{color:"#ffeb3b",weight:3}).addTo(lay); dist=m.distance(pts[0],pts[1]); ov.querySelector("#ft-rd").textContent=fmt(dist,1)+" m"; ov.querySelectorAll("[data-rl=w],[data-rl=l]").forEach(b=>b.disabled=false)} });
-  ov.addEventListener("click",e=>{const b=e.target.closest("[data-rl]"); if(!b) return; e.stopPropagation(); const k=b.dataset.rl;
-    if(k==="w"&&dist!=null) setField("width",+dist.toFixed(1));
-    if(k==="l"&&dist!=null) setField("clen",+dist.toFixed(1));
-    m.remove(); ov.remove(); if(k!=="close"){refreshAll(); toast(ft("applied")+": "+fmt(dist,1)+" m")} });
+  const cross=LF.divIcon({className:"",html:'<div style="width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid #fff;border-radius:50%;background:#e53935;box-shadow:0 0 0 1px #000"></div>'});
+  let locM=has?LF.marker([la,lo],{icon:cross,interactive:false}).addTo(m):null;
+  const col={width:"#ffeb3b",clen:"#00e5ff"}, L2={}, val={};
+  const icon=c=>LF.divIcon({className:"",html:`<div style="width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid ${c};border-radius:50%;background:rgba(0,0,0,.35)"></div>`});
+  let mode="width";
+  const init={width:d.geo.width, clen:d.geo.clen||d.geo.osmCross};
+  if(!init.width&&init.clen){ // zebra kengligi uchun boshlang'ich chiziq: o'tish o'rtasidan perpendikulyar, 4 m
+    const [a,b]=init.clen, mid=[(a[0]+b[0])/2,(a[1]+b[1])/2], k=Math.cos(mid[0]*Math.PI/180), dx=(b[1]-a[1])*k, dy=b[0]-a[0], n=Math.hypot(dx,dy)||1, px=-dy/n, py=dx/n, h=2/111320;
+    init.width=[[mid[0]+py*h,mid[1]+px*h/k],[mid[0]-py*h,mid[1]-px*h/k]];
+  }
+  function upd(k){const o=L2[k]; if(!o||o.mk.length<2){val[k]=null; ov.querySelector("#rv-"+k).textContent="—"; return}
+    const p=o.mk.map(x=>x.getLatLng()); o.line.setLatLngs(p); val[k]=m.distance(p[0],p[1]); ov.querySelector("#rv-"+k).textContent=fmt(val[k],1)+" m";
+    o.line.bindTooltip(fmt(val[k],1)+" m",{permanent:true,direction:k==="width"?"right":"top",offset:k==="width"?[14,0]:[0,-10]}).openTooltip()}
+  function addPt(k,ll){let o=L2[k]; if(!o){o=L2[k]={mk:[],line:LF.polyline([],{color:col[k],weight:4}).addTo(m)}}
+    if(o.mk.length>=2) return; const mk=LF.marker(ll,{icon:icon(col[k]),draggable:true}).addTo(m); mk.on("drag",()=>upd(k)); o.mk.push(mk); upd(k)}
+  function clr(k){const o=L2[k]; if(!o) return; o.mk.forEach(x=>m.removeLayer(x)); m.removeLayer(o.line); delete L2[k]; upd(k)}
+  ["width","clen"].forEach(k=>{if(init[k]) init[k].forEach(p=>addPt(k,LF.latLng(p[0],p[1])))});
+  if(!init.clen&&numv(d.clen)) ov.querySelector("#rv-clen").textContent=fmt(numv(d.clen),1)+" m*";
+  if(!init.width&&numv(d.width)) ov.querySelector("#rv-width").textContent=fmt(numv(d.width),1)+" m*";
+  m.on("click",e=>{addPt(mode,e.latlng)});
+  ov.addEventListener("click",e=>{
+    const sb=e.target.closest("[data-rm]"); if(sb){e.stopPropagation(); mode=sb.dataset.rm; ov.querySelectorAll("[data-rm]").forEach(x=>x.setAttribute("aria-pressed",String(x===sb))); return}
+    const b=e.target.closest("[data-rl]"); if(!b) return; e.stopPropagation(); const k=b.dataset.rl;
+    if(k==="clr"){clr(mode); return}
+    if(k==="here"){const c=m.getCenter(); d.lat=c.lat.toFixed(6); d.lon=c.lng.toFixed(6); if(locM) locM.setLatLng(c); else locM=LF.marker(c,{icon:cross,interactive:false}).addTo(m); ov.querySelector("#ft-rhelp").textContent=ft("rulerHelp2"); save(); toast(ft("locSet")); return}
+    if(k==="save"){const got=[];
+      ["width","clen"].forEach(q=>{const o=L2[q]; if(o&&o.mk.length===2&&val[q]!=null){d.geo[q]=o.mk.map(x=>{const p=x.getLatLng();return [+p.lat.toFixed(7),+p.lng.toFixed(7)]}); setField(q,+val[q].toFixed(1)); d.measSrc=d.measSrc||{}; d.measSrc[q]="map"; d.mapVal=d.mapVal||{}; d.mapVal[q]=+val[q].toFixed(2); got.push(fmt(val[q],1)+" m")} else if(!o) delete d.geo[q]});
+      m.remove(); ov.remove(); autoScoreAll(); save(); render(); if(got.length) toast(ft("applied")+": "+got.join(", ")); return}
+    m.remove(); ov.remove(); render();
+  });
 }
 window.__osmMap=osmMap;
 const _ra=renderAssess;
 renderAssess=function(app){_ra(app); const m=[...app.querySelectorAll(".group")].find(g=>g.querySelector("#f-speed")); if(!m) return;
   const g=document.createElement("div"); g.className="group"; g.innerHTML=`<div class="ghead"><h2>⏱ ${ft("title")}</h2></div><div id="ft-box" class="stack" style="gap:10px">${boxHTML()}</div>`; m.parentNode.insertBefore(g,m)};
-const st=document.createElement("style"); st.textContent=".ftd{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.ftd summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.ftd[open] summary{margin-bottom:8px}.ftd .btn{user-select:none;-webkit-user-select:none;touch-action:manipulation}"; document.head.appendChild(st);
+const st=document.createElement("style"); st.textContent=".ftd{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.ftd summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.ftd[open] summary{margin-bottom:8px}#ft-ruler .leaflet-control-layers-toggle{background-image:none!important;display:flex;align-items:center;justify-content:center;font-size:20px}#ft-ruler .leaflet-control-layers-toggle::after{content:'🛰'}.ftd .btn{user-select:none;-webkit-user-select:none;touch-action:manipulation}"; document.head.appendChild(st);
 document.addEventListener("toggle",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.fts; if(k) live.open[k]=e.target.open},true);
-document.addEventListener("input",e=>{if(e.target.id==="ft-dist"){F().dist=e.target.value; save()}});
+document.addEventListener("input",e=>{const id=e.target.id; if(id==="ft-dist"){F().dist=e.target.value; save()} if(id==="f-width"||id==="h-clen"){const d=S.draft; d.measSrc=d.measSrc||{}; d.measSrc[id==="f-width"?"width":"clen"]="tape"}});
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-ft]"); if(!b) return; e.preventDefault(); const f=F(), a=b.dataset.ft, T0=now();
   if(a==="sp"){ if(live.sp==null) live.sp=T0; else {const dt=T0-live.sp, D=numv(f.dist); live.sp=null; if(D&&dt>0.05){const v=D/dt*3.6; if(v<200) f.speeds.push(+v.toFixed(2))}} }
