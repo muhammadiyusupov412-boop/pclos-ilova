@@ -59,3 +59,10 @@ npx cap sync
 - GIS eksport: GeoJSON (QGIS/ArcGIS), KML (Google Earth, ranglari bilan), ZIP ichida QGIS uslubi (.qml) — GeoJSON va .qml bir papkada bo‘lsa QGIS ranglarni o‘zi qo‘llaydi
 - Excel shablondan import, Excel/CSV eksport, JSON zaxira
 - Til: o‘zbek, ingliz, rus; yorug‘/qorong‘i mavzu
+
+## Qoplama holatini SI bilan baholash (P14)
+- `www/ai/rdd_yolov8n.onnx` — YOLOv8n, RDD2022 da o‘qitilgan (manba: Hugging Face `dronefreak/rdd2022-yolov8n`, litsenziya AGPL-3.0; ma’lumotlar to‘plami RDD2022, CC BY-SA 4.0, Arya va boshq. 2022). Safetensors og‘irliklaridan ONNX ga o‘tkazilgan.
+- `www/ai/ort.*` — onnxruntime-web 1.20.1 (MIT). Model telefonda internetsiz ishlaydi.
+- Ball qoidasi: nuqson yo‘q → 1; faqat yoriq (D00, D10) → 0,5; to‘rsimon yoriq (D20) yoki chuqur (D40) → 0. Ishonch chegarasi 0,25.
+- SI faqat ilova ichida (APK yoki HTTPS veb-versiya) ishlaydi; `file://` orqali ochilgan bitta HTML faylda ishlamaydi.
+- AGPL-3.0 sababli ilova tarqatilsa, uning manba kodi ham ochiq bo‘lishi kerak.

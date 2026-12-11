@@ -1911,3 +1911,78 @@ document.addEventListener("click",e=>{
 if(S.tab==="assess") render();
 })();
 </script>
+<script>
+/* ===================== QOPLAMA HOLATI: SI BILAN VIZUAL BAHOLASH (P14) ===================== */
+(function(){
+const AT={
+ uz:{title:"🤖 Suratdan SI bilan baholash",help:"Piyoda o‘tish joyidagi qoplamani 1–1,5 m balandlikdan, yuqoridan qiya suratga oling (bir nechta surat mumkin). Model yoriq va chuqurlarni topadi va P14 ballini taklif qiladi; yakuniy ballni o‘zingiz tasdiqlaysiz.",
+  shot:"📷 Surat olish / tanlash",loading:"Model yuklanmoqda (birinchi marta 3–5 s)…",run:"Tahlil qilinmoqda…",fail:"Modelni ishga tushirib bo‘lmadi",none:"Nuqson topilmadi",sug:"Taklif etilgan ball",apply:"P14 ga qo‘llash",clear:"Tozalash",applied:"P14 qo‘llandi",photos:"Suratlar",
+  why1:"Nuqson topilmadi → ravon qoplama",why05:"Faqat yoriqlar → mayda nuqsonlar",why0:"Chuqur yoki to‘rsimon yoriq → me’yordan katta nuqson",note:"Model: YOLOv8n, RDD2022 (Yaponiya, Hindiston, Chexiya, Norvegiya, AQSh, Xitoy) ma’lumotlarida o‘qitilgan; aniqlik mAP50 = 58,8%. Chuqurlik suratdan o‘lchanmaydi — GOST chegaralarini ko‘z bilan tekshiring.",
+  D00:"Bo‘ylama yoriq",D10:"Ko‘ndalang yoriq",D20:"To‘rsimon yoriq",D40:"Chuqur (o‘nqir)"},
+ en:{title:"🤖 AI rating from photo",help:"Photograph the crossing surface from 1–1.5 m, angled downwards (several photos allowed). The model finds cracks and potholes and suggests a P14 score; you confirm the final score.",
+  shot:"📷 Take / choose photo",loading:"Loading model (first time 3–5 s)…",run:"Analysing…",fail:"Could not start the model",none:"No defects found",sug:"Suggested score",apply:"Apply to P14",clear:"Clear",applied:"P14 applied",photos:"Photos",
+  why1:"No defects → even surface",why05:"Cracks only → minor defects",why0:"Pothole or alligator crack → defects beyond limits",note:"Model: YOLOv8n trained on RDD2022 (Japan, India, Czechia, Norway, USA, China); mAP50 = 58.8%. Depth is not measured from photos — check GOST limits visually.",
+  D00:"Longitudinal crack",D10:"Transverse crack",D20:"Alligator crack",D40:"Pothole"},
+ ru:{title:"🤖 Оценка ИИ по фото",help:"Сфотографируйте покрытие перехода с высоты 1–1,5 м под углом вниз (можно несколько фото). Модель найдёт трещины и выбоины и предложит балл P14; итоговый балл подтверждаете вы.",
+  shot:"📷 Снять / выбрать фото",loading:"Загрузка модели (первый раз 3–5 с)…",run:"Анализ…",fail:"Не удалось запустить модель",none:"Дефектов не найдено",sug:"Предлагаемый балл",apply:"Применить к P14",clear:"Очистить",applied:"P14 применён",photos:"Фото",
+  why1:"Дефектов нет → ровное покрытие",why05:"Только трещины → мелкие дефекты",why0:"Выбоина или сетка трещин → дефекты сверх нормы",note:"Модель: YOLOv8n, обучена на RDD2022 (Япония, Индия, Чехия, Норвегия, США, Китай); mAP50 = 58,8%. Глубина по фото не измеряется — проверьте нормы ГОСТ визуально.",
+  D00:"Продольная трещина",D10:"Поперечная трещина",D20:"Сетка трещин",D40:"Выбоина"}};
+const at=k=>(AT[S.lang]||AT.uz)[k]??AT.uz[k];
+const CLS=["D00","D10","D20","D40"], COL=["#ffd600","#ff9100","#ff1744","#d500f9"], SZ=640, CONF=0.25, IOU=0.45;
+let sess=null, busy=false, status="", results=[]; // results: {url,dets,score}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s)})}
+async function getSess(){
+  if(sess) return sess;
+  if(!window.ort) await loadScript("ai/ort.wasm.min.js");
+  ort.env.wasm.wasmPaths=new URL("ai/",location.href).href; ort.env.wasm.numThreads=1;
+  sess=await ort.InferenceSession.create("ai/rdd_yolov8n.onnx",{executionProviders:["wasm"]}); return sess;
+}
+function iou(a,b){const x1=Math.max(a.x1,b.x1),y1=Math.max(a.y1,b.y1),x2=Math.min(a.x2,b.x2),y2=Math.min(a.y2,b.y2),i=Math.max(0,x2-x1)*Math.max(0,y2-y1); return i/((a.x2-a.x1)*(a.y2-a.y1)+(b.x2-b.x1)*(b.y2-b.y1)-i+1e-9)}
+async function detect(img){
+  const s=await getSess(), w=img.naturalWidth||img.width, h=img.naturalHeight||img.height, r=Math.min(SZ/w,SZ/h), nw=Math.round(w*r), nh=Math.round(h*r), px=(SZ-nw)/2, py=(SZ-nh)/2;
+  const c=document.createElement("canvas"); c.width=c.height=SZ; const g=c.getContext("2d"); g.fillStyle="rgb(114,114,114)"; g.fillRect(0,0,SZ,SZ); g.drawImage(img,px,py,nw,nh);
+  const D=g.getImageData(0,0,SZ,SZ).data, N=SZ*SZ, f=new Float32Array(3*N);
+  for(let i=0;i<N;i++){f[i]=D[i*4]/255; f[N+i]=D[i*4+1]/255; f[2*N+i]=D[i*4+2]/255}
+  const out=await s.run({[s.inputNames[0]]:new ort.Tensor("float32",f,[1,3,SZ,SZ])}), o=out[s.outputNames[0]].data, A=8400;
+  let bx=[]; for(let j=0;j<A;j++){let best=0,k=-1; for(let q=0;q<4;q++){const v=o[(4+q)*A+j]; if(v>best){best=v;k=q}} if(best<CONF) continue;
+    const cx=o[j],cy=o[A+j],bw=o[2*A+j],bh=o[3*A+j]; bx.push({k,conf:best,x1:(cx-bw/2-px)/r,y1:(cy-bh/2-py)/r,x2:(cx+bw/2-px)/r,y2:(cy+bh/2-py)/r})}
+  bx.sort((a,b)=>b.conf-a.conf); const keep=[]; bx.forEach(b=>{if(!keep.some(k=>k.k===b.k&&iou(k,b)>IOU)) keep.push(b)});
+  return keep.slice(0,100);
+}
+const scoreOf=dets=>{const ks=new Set(dets.map(d=>d.k)); return ks.has(3)||ks.has(2)?0:ks.size?0.5:1};
+function annotate(img,dets){const c=document.createElement("canvas"), w=img.naturalWidth, h=img.naturalHeight, sc=Math.min(1,1280/Math.max(w,h)); c.width=Math.round(w*sc); c.height=Math.round(h*sc);
+  const g=c.getContext("2d"); g.drawImage(img,0,0,c.width,c.height); const lw=Math.max(2,c.width/300); g.lineWidth=lw; g.font=`bold ${Math.max(12,c.width/45)}px sans-serif`;
+  dets.forEach(d=>{g.strokeStyle=g.fillStyle=COL[d.k]; g.strokeRect(d.x1*sc,d.y1*sc,(d.x2-d.x1)*sc,(d.y2-d.y1)*sc); const t=`${CLS[d.k]} ${Math.round(d.conf*100)}%`, tw=g.measureText(t).width; g.fillRect(d.x1*sc,Math.max(0,d.y1*sc-lw*9),tw+8,lw*9); g.fillStyle="#000"; g.fillText(t,d.x1*sc+4,Math.max(lw*7,d.y1*sc-lw*2))});
+  return c.toDataURL("image/jpeg",0.82)}
+function sumHTML(){
+  if(!results.length) return status?`<p class="small">${status}</p>`:"";
+  const all=results.flatMap(r=>r.dets), sc=Math.min(...results.map(r=>r.score)), cnt=CLS.map((c,i)=>[c,all.filter(d=>d.k===i).length]).filter(x=>x[1]);
+  return `${status?`<p class="small">${status}</p>`:""}<div class="row" style="gap:8px;flex-wrap:wrap">${results.map(r=>`<img src="${r.url}" alt="" style="width:100%;max-width:420px;border-radius:8px;border:1px solid var(--line)">`).join("")}</div>
+   <dl class="kv"><dt>${at("photos")}</dt><dd><b>${results.length}</b></dd>${cnt.length?cnt.map(([c,n])=>`<dt><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${COL[CLS.indexOf(c)]}"></span> ${c} · ${at(c)}</dt><dd><b>${n}</b></dd>`).join(""):`<dt>${at("none")}</dt><dd></dd>`}
+   <dt>${at("sug")}</dt><dd><b style="font-size:18px">P14 = ${fmt(sc,sc===0.5?1:0)}</b> <span class="small muted">(${at(sc===1?"why1":sc===0.5?"why05":"why0")})</span></dd></dl>
+   <div class="row"><button class="btn sm" type="button" data-ai="apply" style="border-color:var(--primary);color:var(--primary)">${at("apply")}</button><button class="btn sm ghost" type="button" data-ai="clear">${at("clear")}</button></div>`;
+}
+function boxHTML(){return `<details class="ftd" id="ai-p14" ${results.length||status?"open":""}><summary><b>${at("title")}</b>${S.draft.aiP14?` · P14 = ${fmt(S.draft.aiP14.score,S.draft.aiP14.score===0.5?1:0)}`:""}</summary>
+  <p class="small muted">${at("help")}</p><button class="btn" type="button" data-ai="shot" ${busy?"disabled":""}>${at("shot")}</button>
+  <div id="ai-out" class="stack" style="gap:8px;margin-top:8px">${sumHTML()}</div><p class="small muted" style="margin:6px 0 0">${at("note")}</p></details>`}
+function paint(){const o=document.getElementById("ai-box"); if(o) o.innerHTML=boxHTML()}
+const inp=document.createElement("input"); inp.type="file"; inp.accept="image/*"; inp.multiple=true; inp.setAttribute("capture","environment"); inp.hidden=true; document.body.appendChild(inp);
+inp.addEventListener("change",async()=>{const files=[...inp.files]; inp.value=""; if(!files.length) return; busy=true;
+  try{ status=sess?at("run"):at("loading"); paint(); await getSess(); status=at("run"); paint();
+    for(const f of files){const url=URL.createObjectURL(f); const img=new Image(); await new Promise((res,rej)=>{img.onload=res; img.onerror=rej; img.src=url});
+      const dets=await detect(img); results.push({url:annotate(img,dets),dets,score:scoreOf(dets)}); URL.revokeObjectURL(url)}
+    status=""; }catch(e){console.error(e); status=at("fail")+(e&&e.message?": "+e.message:"")}
+  busy=false; paint()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ai]"); if(!b) return; e.preventDefault(); const a=b.dataset.ai;
+  if(a==="shot"){inp.click(); return}
+  if(a==="clear"){results=[]; status=""; paint(); return}
+  if(a==="apply"&&results.length){const all=results.flatMap(r=>r.dets), sc=Math.min(...results.map(r=>r.score)); S.draft.scores.P14=sc;
+    S.draft.aiP14={score:sc,photos:results.length,counts:Object.fromEntries(CLS.map((c,i)=>[c,all.filter(d=>d.k===i).length])),model:"YOLOv8n-RDD2022",date:new Date().toISOString()};
+    updateLive(); save(); paint(); toast(at("applied")+": "+fmt(sc,sc===0.5?1:0))}
+},true);
+const _ra2=renderAssess;
+renderAssess=function(app){_ra2(app); const row=document.getElementById("row-P14"); if(!row) return; const d=document.createElement("div"); d.id="ai-box"; d.innerHTML=boxHTML(); row.appendChild(d)};
+window.__aiDetect=async src=>{const img=new Image(); await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=src}); const d=await detect(img); return {dets:d.map(x=>({c:CLS[x.k],conf:+x.conf.toFixed(2)})),score:scoreOf(d)}};
+if(S.tab==="assess") render();
+})();
+</script>
