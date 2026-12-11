@@ -811,9 +811,9 @@ const GROUPS_AH = [
   {id:"g3", codes:["P11","P12","P13","P14"], uz:"Yuzasi va ekspluatatsiya", en:"Surface and maintenance", ru:"Покрытие и эксплуатация",s:{uz:"Yuza",en:"Surface",ru:"Покрытие"}},
   {id:"g4", codes:["P15","P16","P17"], uz:"Inklyuzivlik va ko‘rinarlilik", en:"Inclusiveness and visibility", ru:"Инклюзивность и видимость",s:{uz:"Inklyuzivlik",en:"Inclusive",ru:"Инклюзив."}}];
 const IND_AH = [
- {c:"P01",ci:4.83,crf:46,src:"Nilsson power model (Elvik 2009): fatal ∝ (v₁/v₀)⁴, 70→60 km/h ⇒ 1−(60/70)⁴ ≈ 46%",num:"speed",n:{uz:"Tezlikni cheklash",en:"Speed limit",ru:"Ограничение скорости"},
-  o:[{v:1,uz:"≤60 km/soat",en:"≤60 km/h",ru:"≤60 км/ч"},{v:0,uz:">60 km/soat",en:">60 km/h",ru:">60 км/ч"}],
-  s:{uz:"Shaharlarda va viloyat, tuman markazlarida eng yuqori tezlik 60 km/soat (YHQ 78-band, VM 03.04.2023 yildagi 140-son qarori tahririda).",en:"Maximum speed in cities and regional/district centres is 60 km/h (Traffic Rules cl. 78 as amended by Cabinet Resolution No. 140 of 03.04.2023).",ru:"Максимальная скорость в городах и центрах областей и районов — 60 км/ч (ПДД п. 78 в ред. Постановления КМ № 140 от 03.04.2023)."},
+ {c:"P01",ci:4.83,crf:46,src:"Nilsson power model (Elvik 2009): fatal ∝ (v₁/v₀)⁴, 70→60 km/h ⇒ 1−(60/70)⁴ ≈ 46%",num:"speed",n:{uz:"Avtomobillar tezligi (V85)",en:"Vehicle speed (V85)",ru:"Скорость автомобилей (V85)"},
+  o:[{v:1,uz:"V85 ≤60 km/soat",en:"V85 ≤60 km/h",ru:"V85 ≤60 км/ч"},{v:0,uz:"V85 >60 km/soat",en:"V85 >60 km/h",ru:"V85 >60 км/ч"}],
+  s:{uz:"Shaharlarda va viloyat, tuman markazlarida eng yuqori tezlik 60 km/soat (YHQ 78-band, VM 03.04.2023 yildagi 140-son qarori tahririda). Baholash belgidagi chegara bo‘yicha emas, haqiqiy harakat tezligi bo‘yicha: chorrahaga yaqinlashayotgan erkin harakatdagi avtomobillarning 85% tezligi (V85, kamida 30 ta avtomobil).",en:"Maximum speed in cities and regional/district centres is 60 km/h (Traffic Rules cl. 78 as amended by Cabinet Resolution No. 140 of 03.04.2023). Scored on the measured operating speed, not the posted limit: 85th percentile speed (V85) of free-flowing vehicles approaching the crossing (at least 30 vehicles).",ru:"Максимальная скорость в городах и центрах областей и районов — 60 км/ч (ПДД п. 78 в ред. Постановления КМ № 140 от 03.04.2023). Оценивается по фактической скорости, а не по знаку: 85-процентная скорость (V85) свободно движущихся автомобилей на подходе к переходу (не менее 30 автомобилей)."},
   r:{uz:"Tezlik chegarasini 60 km/soatgacha tushirish, tezlikni pasaytiruvchi vositalar o‘rnatish",en:"Lower the limit to 60 km/h and add traffic calming",ru:"Снизить ограничение до 60 км/ч, установить средства успокоения"}},
  {c:"P02",ci:5.0,crf:48,src:"FHWA-SA-18-041 Toolbox: high-visibility crosswalk, CMF 0.52 (CMF ID 4658; Chen et al. 2012); IIHS 2026: up to 48%",n:{uz:"Piyodalar o‘tish joyi chizig‘i (1.14)",en:"Zebra crossing",ru:"Пешеходная «зебра»"},o:std3(),
   s:{uz:"O‘z DSt 3419:2022: 1.14.1 – qatnov qismi o‘qiga parallel bir xil rangdagi yaxlit chiziqlar; 1.14.2 – oq va sariq navbatlashgan chiziqlar (oralig‘i 0,10 m); 1.14.3 – kengligi 6 m dan ortiq o‘tish joyida yo‘nalish ko‘rsatkichlari bilan; 1.14.4 – ta’lim muassasalari oldida oq-qizil chiziqlar. GOST 23457-86, 3.2.17: svetoforsiz joyda 1.14.1/1.14.2, svetoforli joyda 1.14.3.",en:"O‘z DSt 3419:2022: 1.14.1 solid stripes of one colour parallel to the road axis; 1.14.2 alternating white/yellow stripes (0.10 m gap); 1.14.3 with direction arrows where wider than 6 m; 1.14.4 white/red near schools. GOST 23457-86 cl. 3.2.17: 1.14.1/1.14.2 unsignalized, 1.14.3 signalized.",ru:"O‘z DSt 3419:2022: 1.14.1 — сплошные линии одного цвета параллельно оси; 1.14.2 — чередующиеся белые и жёлтые линии (зазор 0,10 м); 1.14.3 — при ширине >6 м со стрелками направления; 1.14.4 — бело-красная у учебных заведений. ГОСТ 23457-86, п. 3.2.17: 1.14.1/1.14.2 на нерегулируемых, 1.14.3 на регулируемых."},
@@ -957,7 +957,7 @@ const UZ_SAMPLE=()=>({id:"uzs1",method:"uz",sample:true,name:"Amir Temur – Ali
 const T = {
  uz:{title:"Chorrahalarda piyodalar",subtitle:"Xizmat darajasini baholash",tAssess:"Baholash",tSites:"Obyektlar",tCharts:"Tahlil",tTable:"Jadval",tSettings:"Sozlama",tMap:"Xarita",mapLegend:"PCLOS darajalari",cutsTitle:"Toifa chegaralari (PCLOS%)",cutsNote:"A, B, C, D, E toifalarining quyi chegarasi. F – qolgan qism.",presetArticle:"Maqola (80/60/40/20)",presetCustom:"Xaritangiz (85/70/55/40/25)",mapTitle:"GIS xarita",mapNote:"Belgi rangi PCLOS toifasini bildiradi. Belgini bosing: nom, PCLOS% va toifa. Shartli belgilarni ochish/yopish uchun «PCLOS darajalari»ni bosing.",noCoords:"Koordinatasi yo‘q obyektlar (xaritada ko‘rinmaydi). Tahrirlash orqali GPS qo‘shing:",noneOnMap:"Hali koordinatali obyekt yo‘q. Yangi baholashda joylashuv avtomatik olinadi.",gisExport:"GIS’ga eksport",gisNote:"GeoJSON: QGIS, ArcGIS, geojson.io. KML: Google Earth (ranglari bilan). ZIP ichida GeoJSON, KML, CSV va QGIS uslub fayli (.qml) bor: QGIS’da qatlamga uslubni yuklasangiz, ranglar A–F bo‘yicha avtomatik chiqadi.",zipAll:"Hammasi (ZIP)",
   name:"Obyekt nomi",namePh:"Masalan: Amir Temur – Navoiy chorrahasi",type:"Chorraha shakli",region:"Viloyat",shape_x4:"To‘rt tarmoqli (X-simon)",shape_t3:"Uch tarmoqli (T yoki Y-simon)",shape_multi:"Ko‘p tarmoqli (5 va undan ko‘p)",shape_round:"Aylanma harakatli",control:"Boshqaruv turi",ctrl_sig:"Svetoforli (tartibga solinadigan)",ctrl_btn:"Chaqiruv tugmali piyoda svetofori",ctrl_uns:"Svetoforsiz (tartibga solinmaydigan)",ctrl_reg:"Regulyovchi (YPX xodimi) boshqaradi",typeShort_x4:"X-simon",typeShort_t3:"T-simon",typeShort_multi:"Ko‘p tarmoqli",typeShort_round:"Aylanma",typeShort_intersection:"Chorraha",typeShort_midblock:"Chorrahalar orasida",ctrlNeed:"Avval boshqaruv turini tanlang: svetoforli yoki svetoforsiz. Baholash usuli shunga qarab tanlanadi.",hcmTitle:"Harakat sharoiti (kutish vaqti, HCM)",hcmSigNote:"Svetoforli chorraha: piyodaning o‘rtacha kutish vaqti d = (C − g)² / 2C. Qo‘shimcha ma’lumot kiritilsa, HCM 2010 piyoda LOS balli ham hisoblanadi.",hcmUnsNote:"Svetoforsiz chorraha: piyoda transport oqimidagi yetarli oraliqni (kritik interval) kutadi, haydovchilarning yo‘l berishi hisobga olinadi (HCM 2010, 19-bob).",cycle:"Svetofor sikli C (s)",gwalk:"Piyodaga yashil g (s)",vturn:"O‘ngga/chapga buriluvchilar (avt/soat)",n15:"Asosiy yo‘l oqimi (avt/15 daq)",v85:"V85 tezlik (km/soat)",flow:"Kesib o‘tiladigan yo‘l oqimi (avt/soat, ikki yo‘nalish)",yieldp:"Yo‘l beruvchi haydovchilar (%)",clen:"O‘tish uzunligi (m)",clenPh:"tasmalar × 3,5",delay:"O‘rtacha kutish",losDelay:"Kutish bo‘yicha LOS",losScore:"HCM 2010 balli",tcrit:"Kritik interval",pdelayed:"Kutishga majbur piyodalar",infra:"Infratuzilma (PCLOS)",oper:"Harakat sharoiti (HCM)",na:"Talab qilinmaydi (hisobga olinmaydi)",naAuto:"Chorraha turi va harakat tasmalari soniga qarab ba’zi indikatorlar avtomatik «talab qilinmaydi» deb belgilandi; kerak bo‘lsa o‘zgartiring.",mapBy:"Rang bo‘yicha",hcmLegend:"svetoforli / svetoforsiz",sec:"s",date:"Sana",gps:"Joylashuv",getGps:"GPS olish",gpsFail:"Joylashuv olinmadi. Telefonda geolokatsiyani yoqing yoki koordinatani qo‘lda kiriting.",gpsWait:"Joylashuv aniqlanmoqda…",gpsOk:"Joylashuv avtomatik olindi",acc:"aniqlik",onMap:"Xaritada ko‘rish",
-  measure:"O‘lchovlar",speed:"Ruxsat etilgan tezlik (km/soat)",width:"Kenglik (m)",lanes:"Harakat tasmalari soni",measureNote:"Raqam kiritsangiz, tegishli indikator avtomatik baholanadi.",
+  measure:"O‘lchovlar",speed:"Haqiqiy tezlik V85 (km/soat)",width:"Kenglik (m)",lanes:"Harakat tasmalari soni",measureNote:"Raqam kiritsangiz, tegishli indikator avtomatik baholanadi.",
   choose:"Tanlang…",std:"Standart",calc:"Hisobla",answered:"baholandi",missing:"Baholanmagan indikatorlar 0 ball deb olinadi.",
   result:"Natija",sum:"Jami PCLOS (ΣCi·Pi)",ideal:"Ideal (ΣCi)",pct:"PCLOS%",desc:"Tavsif",need:"Zarur yaxshilash",recs:"Tavsiyalar",recsNote:"Ta’siri bo‘yicha saralangan: indikator 1 ballga yetkazilsa PCLOS% qancha oshadi.",noRecs:"Barcha indikatorlar standartga mos.",
   save:"Saqlash",update:"Yangilash",newA:"Yangi baholash",saved:"Saqlandi",updated:"Yangilandi",
@@ -983,7 +983,7 @@ const T = {
   about:"Ma’lumotlar faqat shu qurilmada saqlanadi.",groupsShort:["Geometriya","Nazorat","Yuza","Inklyuzivlik"]},
  en:{title:"Pedestrians at intersections",subtitle:"Level of Service assessment",tAssess:"Assess",tSites:"Sites",tCharts:"Analysis",tTable:"Table",tSettings:"Settings",tMap:"Map",mapLegend:"PCLOS grades",cutsTitle:"Grade limits (PCLOS%)",cutsNote:"Lower limit of grades A, B, C, D, E. F is the rest.",presetArticle:"Paper (80/60/40/20)",presetCustom:"Your map (85/70/55/40/25)",mapTitle:"GIS map",mapNote:"Point colour shows the PCLOS grade. Tap a point for name, PCLOS% and grade.",noCoords:"Sites without coordinates (not on the map). Add GPS via Edit:",noneOnMap:"No sites with coordinates yet. New assessments get the location automatically.",gisExport:"Export to GIS",gisNote:"GeoJSON: QGIS, ArcGIS, geojson.io. KML: Google Earth (with colours). The ZIP holds GeoJSON, KML, CSV and a QGIS style file (.qml): load the style on the layer in QGIS and points are coloured by grade A–F.",zipAll:"All (ZIP)",
   name:"Site name",namePh:"e.g. Main St & 5th Ave",type:"Intersection layout",region:"Region",shape_x4:"Four-leg (X)",shape_t3:"Three-leg (T or Y)",shape_multi:"Multi-leg (5+)",shape_round:"Roundabout",control:"Control type",ctrl_sig:"Signalized",ctrl_btn:"Pedestrian push-button signal",ctrl_uns:"Unsignalized (uncontrolled)",ctrl_reg:"Controlled by traffic officer",typeShort_x4:"Four-leg",typeShort_t3:"T-leg",typeShort_multi:"Multi-leg",typeShort_round:"Roundabout",typeShort_intersection:"Intersection",typeShort_midblock:"Midblock",ctrlNeed:"Choose the control type first: signalized or unsignalized. The method depends on it.",hcmTitle:"Operating conditions (delay, HCM)",hcmSigNote:"Signalized: mean pedestrian delay d = (C − g)² / 2C. With extra inputs the HCM 2010 pedestrian LOS score is also computed.",hcmUnsNote:"Unsignalized: the pedestrian waits for an adequate gap (critical headway); driver yielding is included (HCM 2010, Ch. 19).",cycle:"Cycle length C (s)",gwalk:"Pedestrian green g (s)",vturn:"Turning vehicles (veh/h)",n15:"Major street flow (veh/15 min)",v85:"85th pct speed (km/h)",flow:"Crossed road flow (veh/h, both directions)",yieldp:"Drivers yielding (%)",clen:"Crossing length (m)",clenPh:"lanes × 3.5",delay:"Mean delay",losDelay:"LOS by delay",losScore:"HCM 2010 score",tcrit:"Critical headway",pdelayed:"Pedestrians delayed",infra:"Infrastructure (PCLOS)",oper:"Operations (HCM)",na:"Not required (excluded)",naAuto:"Some indicators were set to “not required” from the control type and lane count; change if needed.",mapBy:"Colour by",hcmLegend:"signalized / unsignalized",sec:"s",date:"Date",gps:"Location",getGps:"Get GPS",gpsFail:"Could not get location. Turn on location services or enter coordinates manually.",gpsWait:"Getting location…",gpsOk:"Location filled automatically",acc:"accuracy",onMap:"View on map",
-  measure:"Measurements",speed:"Speed limit (km/h)",width:"Width (m)",lanes:"Number of lanes",measureNote:"Typing a number scores the matching indicator automatically.",
+  measure:"Measurements",speed:"Operating speed V85 (km/h)",width:"Width (m)",lanes:"Number of lanes",measureNote:"Typing a number scores the matching indicator automatically.",
   choose:"Choose…",std:"Standard",calc:"Calculate",answered:"scored",missing:"Unscored indicators count as 0.",
   result:"Result",sum:"Total PCLOS (ΣCi·Pi)",ideal:"Ideal (ΣCi)",pct:"PCLOS%",desc:"Description",need:"Improvement need",recs:"Recommendations",recsNote:"Sorted by impact: how much PCLOS% rises if the indicator reaches 1.",noRecs:"All indicators meet the standard.",
   save:"Save",update:"Update",newA:"New assessment",saved:"Saved",updated:"Updated",
@@ -1009,7 +1009,7 @@ const T = {
   about:"Data is stored only on this device.",groupsShort:["Geometry","Control","Surface","Inclusive"]},
  ru:{title:"Пешеходы на перекрёстках",subtitle:"Оценка уровня обслуживания",tAssess:"Оценка",tSites:"Объекты",tCharts:"Анализ",tTable:"Таблица",tSettings:"Настройки",tMap:"Карта",mapLegend:"Уровни PCLOS",cutsTitle:"Границы категорий (PCLOS%)",cutsNote:"Нижняя граница категорий A, B, C, D, E. F — остальное.",presetArticle:"Статья (80/60/40/20)",presetCustom:"Ваша карта (85/70/55/40/25)",mapTitle:"ГИС-карта",mapNote:"Цвет точки — категория PCLOS. Нажмите на точку: название, PCLOS% и категория.",noCoords:"Объекты без координат (не на карте). Добавьте GPS через «Изменить»:",noneOnMap:"Пока нет объектов с координатами. В новой оценке координаты берутся автоматически.",gisExport:"Экспорт в ГИС",gisNote:"GeoJSON: QGIS, ArcGIS, geojson.io. KML: Google Earth (с цветами). В ZIP — GeoJSON, KML, CSV и стиль QGIS (.qml): загрузите стиль в слой, и точки окрасятся по категориям A–F.",zipAll:"Всё (ZIP)",
   name:"Местоположение",namePh:"напр.: ул. Навои – пр. Амира Темура",type:"Тип перекрёстка",region:"Регион",shape_x4:"Четырёхсторонний (X)",shape_t3:"Трёхсторонний (T или Y)",shape_multi:"Многосторонний (5+)",shape_round:"Кольцевой",control:"Тип регулирования",ctrl_sig:"Регулируемый (светофор)",ctrl_btn:"Светофор с кнопкой вызова",ctrl_uns:"Нерегулируемый",ctrl_reg:"Регулировщик",typeShort_x4:"X-образный",typeShort_t3:"T-образный",typeShort_multi:"Многосторонний",typeShort_round:"Кольцевой",typeShort_intersection:"Перекрёсток",typeShort_midblock:"Перегон",ctrlNeed:"Сначала выберите тип регулирования: регулируемый или нерегулируемый. От него зависит метод.",hcmTitle:"Условия движения (задержка, HCM)",hcmSigNote:"Регулируемый: средняя задержка пешехода d = (C − g)² / 2C. При дополнительных данных считается балл LOS по HCM 2010.",hcmUnsNote:"Нерегулируемый: пешеход ждёт достаточный интервал (критический интервал), учитывается уступание водителей (HCM 2010, гл. 19).",cycle:"Цикл C (с)",gwalk:"Зелёный для пешеходов g (с)",vturn:"Поворачивающие (авт/ч)",n15:"Поток главной улицы (авт/15 мин)",v85:"Скорость V85 (км/ч)",flow:"Поток пересекаемой дороги (авт/ч, оба направления)",yieldp:"Уступающие водители (%)",clen:"Длина перехода (м)",clenPh:"полосы × 3,5",delay:"Средняя задержка",losDelay:"LOS по задержке",losScore:"Балл HCM 2010",tcrit:"Критический интервал",pdelayed:"Доля задержанных",infra:"Инфраструктура (PCLOS)",oper:"Условия движения (HCM)",na:"Не требуется (не учитывается)",naAuto:"Некоторые индикаторы отмечены «не требуется» по типу регулирования и числу полос; при необходимости измените.",mapBy:"Цвет по",hcmLegend:"регулируемый / нерегулируемый",sec:"с",date:"Дата",gps:"Координаты",getGps:"Получить GPS",gpsFail:"Не удалось получить координаты. Включите геолокацию или введите вручную.",gpsWait:"Определяем местоположение…",gpsOk:"Координаты получены автоматически",acc:"точность",onMap:"На карте",
-  measure:"Параметры",speed:"Скорость (км/ч)",width:"Ширина перехода (м)",lanes:"Число полос",measureNote:"При вводе числа индикатор оценивается автоматически.",
+  measure:"Параметры",speed:"Фактическая скорость V85 (км/ч)",width:"Ширина перехода (м)",lanes:"Число полос",measureNote:"При вводе числа индикатор оценивается автоматически.",
   choose:"Выберите…",std:"Норматив",calc:"Рассчитать",answered:"оценено",missing:"Неоценённые индикаторы считаются как 0.",
   result:"Результат",sum:"Итого PCLOS (ΣCi·Pi)",ideal:"Идеал (ΣCi)",pct:"PCLOS%",desc:"Описание",need:"Необходимость улучшений",recs:"Рекомендации",recsNote:"По убыванию эффекта: рост PCLOS% при доведении индикатора до 1.",noRecs:"Все индикаторы соответствуют нормативу.",
   save:"Сохранить",update:"Обновить",newA:"Новая оценка",saved:"Сохранено",updated:"Обновлено",
@@ -1216,7 +1216,7 @@ function hcm(d){
   if(isSig(d.control)){
     const C=numv(d.cycle), g=numv(d.gwalk); if(!C||g==null||g<0||g>C) return {sig:true,ok:false};
     const dp=Math.pow(C-g,2)/(2*C); const out={sig:true,ok:true,delay:dp,los:losBy(dp,LOS_SIG_DELAY)};
-    const vt=numv(d.vturn), n15=numv(d.n15), v85=numv(d.v85);
+    const vt=numv(d.vturn), n15=numv(d.n15), v85=numv(d.v85)??numv(d.speed);
     if(lanes&&vt!=null&&n15!=null&&v85!=null){
       const Fw=0.681*Math.pow(lanes,0.514), Fv=0.00569*(vt/4), Fs=0.00013*n15*(v85/1.609344), Fd=0.0401*Math.log(Math.max(dp,0.1));
       out.score=0.5997+Fw+Fv+Fs+Fd; out.losScore=losBy(out.score,LOS_SCORE);
@@ -1701,11 +1701,288 @@ document.addEventListener("input",e=>{
   if(el.id==="f-village"){S.draft.village=el.value;save();return}
   if(el.id==="f-lat"){S.draft.lat=el.value;gps.state="idle";save();return}
   if(el.id==="f-lon"){S.draft.lon=el.value;save();return}
-  if(el.id==="f-speed"||el.id==="f-width"||el.id==="f-lanes"){const k=el.id.slice(2); S.draft[k]=el.value; autoScore(k,el.value); if(k==="lanes"){autoWait();autoNA()} updateLive(); const o=document.getElementById("hcm-out"); if(o)o.innerHTML=hcmOutHTML(S.draft); return}
+  if(el.id==="f-speed"||el.id==="f-width"||el.id==="f-lanes"){const k=el.id.slice(2); S.draft[k]=el.value; if(k==="speed"){S.draft.v85=el.value; const hv=document.getElementById("h-v85"); if(hv) hv.value=el.value} autoScore(k,el.value); if(k==="lanes"){autoWait();autoNA()} updateLive(); const o=document.getElementById("hcm-out"); if(o)o.innerHTML=hcmOutHTML(S.draft); return}
   if(el.id==="f-peds"){S.draft.peds=el.value; if(S.draft.width!=="")autoScore("width",S.draft.width); autoNA(); const rw=document.getElementById("reqw"); if(rw) rw.innerHTML=reqWHTML(S.draft); const o=document.getElementById("hcm-out"); if(o)o.innerHTML=hcmOutHTML(S.draft); updateLive(); return}
-  if(el.dataset&&el.dataset.h){S.draft[el.dataset.h]=el.value; autoWait(); autoNA(); const o=document.getElementById("hcm-out"); if(o)o.innerHTML=hcmOutHTML(S.draft); updateLive(); return}
+  if(el.dataset&&el.dataset.h){S.draft[el.dataset.h]=el.value; if(el.dataset.h==="v85"){S.draft.speed=el.value; const fs=document.getElementById("f-speed"); if(fs) fs.value=el.value; autoScore("speed",el.value)} autoWait(); autoNA(); const o=document.getElementById("hcm-out"); if(o)o.innerHTML=hcmOutHTML(S.draft); updateLive(); return}
   if(el.dataset&&el.dataset.ci){const c=el.dataset.ci; const v=el.value.trim(); if(v==="") delete S.likert[c]; else S.likert[c]=v; document.getElementById("cia-"+c).textContent=fmt(ciOf(c)); document.getElementById("ci-sum").textContent=fmt(ideal()); save(); return}
 });
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(S.tab==="charts") render()});
 const _render=render; render=function(){_render.apply(this,arguments); hydratePhotos()}; applyTheme(); render();
+</script>
+<script>
+/* ===================== DALA O'LCHAGICHLARI (bosib o'lchash) ===================== */
+(function(){
+const FT={
+ uz:{saveM:"Saqlash",rulerHelp2:"Rejimni tanlang (kenglik yoki uzunlik) va suratda ikki nuqtani bosing. Nuqtalarni surib tahrirlang. Zebra kengligi — oq chiziqlarning bir chetidan ikkinchi chetigacha.",pickLoc:"Chorrahani toping (yaqinlashtiring), markazga keltirib «Joylashuvni shu yerga» ni bosing.",setLoc:"Joylashuvni shu yerga",clrLine:"Chiziqni o‘chirish",locSet:"Joylashuv saqlandi",lenLbl:"O‘tish uzunligi",widLbl:"Zebra kengligi",noWidth:"zebra kengligi OSM’da yo‘q — 📏 bilan 2 nuqtani bosing",osm:"🗺 Xaritadan to‘ldirish",osmHelp:"GPS nuqtasi atrofidagi (40 m) OpenStreetMap ma’lumotlaridan indikatorlarni dastlabki to‘ldiradi. Faqat bo‘sh indikatorlar to‘ldiriladi; joyida tekshiring.",osmWait:"OpenStreetMap so‘ralmoqda…",osmNone:"Bu nuqta atrofida OSM’da ma’lumot topilmadi",osmFail:"OSM’ga ulanib bo‘lmadi (internet kerak)",osmGot:"OSM’dan to‘ldirildi",osmNeedGps:"Avval GPS koordinatani oling",ruler:"📏 Xaritada o‘lchash",rulerHelp:"Sun’iy yo‘ldosh suratida ikki nuqtani bosing (masalan, zebraning ikki cheti).",toWidth:"Kenglikka qo‘yish",toLen:"O‘tish uzunligiga qo‘yish",close:"Yopish",sat:"Sun’iy yo‘ldosh",scheme:"Sxema",maxspeed:"Belgidagi tezlik",checkNight:"yoritishni kechqurun tekshiring",title:"Dala o‘lchagichlari",intro:"O‘lchovlarni tugmani bosib oling: ilova natijani o‘zi hisoblab, tegishli maydon va indikatorlarga qo‘yadi. Xom ma’lumot obyekt bilan saqlanadi.",
+  sp:"Tezlik (V85)",spHelp:"Yo‘lda ikki belgi (chiziq, ustun) orasidagi masofani kiriting. Avtomobilning old g‘ildiragi 1-belgidan o‘tganda bosing, 2-belgidan o‘tganda yana bosing. Faqat erkin harakatdagi (oldida mashina yo‘q) avtomobillarni o‘lchang.",dist:"Belgilar orasidagi masofa (m)",
+  sp1:"1-belgidan o‘tdi",sp2:"2-belgidan o‘tdi",spCancel:"Bekor",n:"Soni",mean:"O‘rtacha",v85:"V85",need30:"Kamida 30 ta avtomobil tavsiya etiladi",apply:"Qo‘llash",undo:"Oxirgisini o‘chirish",clear:"Tozalash",applied:"Qo‘llandi",
+  sg:"Svetofor sikli (C, g)",sgHelp:"Piyoda svetoforida yashil yonganda va o‘chganda (miltillash tugaganda) bosing. Kamida 3 sikl o‘lchang.",gOn:"Yashil yondi",gOff:"Yashil o‘chdi",cyc:"Sikl C",grn:"Yashil g",
+  ct:"Oqimni sanash",ctHelp:"Taymerni ishga tushiring va har bir avtomobil yoki piyoda o‘tganda tegishli tugmani bosing. Tavsiya: 15 daqiqa.",start:"Boshlash",stop:"To‘xtatish",veh:"+ Avtomobil",turn:"+ Burilgan avtomobil",ped:"+ Piyoda",elapsed:"Vaqt",perH:"soatiga",n15:"15 daqiqada (bir qatorga)",
+  wt:"Piyoda kutish vaqti",wtHelp:"Piyoda yo‘l chetiga kelganda «Keldi», o‘tishni boshlaganda «O‘ta boshladi»ni bosing (navbat tartibida). Yashilda kelib darhol o‘tganlar uchun «Darhol o‘tdi». Qizilda o‘tganlarni alohida belgilang.",arr:"Keldi",go:"O‘ta boshladi",zero:"Darhol o‘tdi",red:"Qizilda o‘tdi",waiting:"Kutayotganlar",median:"Mediana",viol:"Qoidabuzarlar",hcmPred:"HCM bashorati",diff:"Farq",sec:"s",kmh:"km/soat",min:"daq"},
+ en:{saveM:"Save",rulerHelp2:"Pick a mode (width or length) and tap two points on the image. Drag points to edit. Crosswalk width runs from one edge of the white stripes to the other.",pickLoc:"Find the intersection, centre it and tap “Set location here”.",setLoc:"Set location here",clrLine:"Clear line",locSet:"Location saved",lenLbl:"Crossing length",widLbl:"Crosswalk width",noWidth:"crosswalk width not in OSM — tap 2 points with 📏",osm:"🗺 Prefill from map",osmHelp:"Prefills indicators from OpenStreetMap data within 40 m of the GPS point. Only empty indicators are filled; verify on site.",osmWait:"Querying OpenStreetMap…",osmNone:"No OSM data found around this point",osmFail:"Could not reach OSM (internet needed)",osmGot:"Filled from OSM",osmNeedGps:"Get GPS coordinates first",ruler:"📏 Measure on map",rulerHelp:"Tap two points on the satellite image (e.g. both edges of the crosswalk).",toWidth:"Use as width",toLen:"Use as crossing length",close:"Close",sat:"Satellite",scheme:"Map",maxspeed:"Posted limit",checkNight:"check lighting at night",title:"Field measurement tools",intro:"Take measurements by tapping: the app computes the result and fills the matching fields and indicators. Raw data is saved with the site.",
+  sp:"Speed (V85)",spHelp:"Enter the distance between two road marks. Tap when a vehicle's front wheel passes mark 1, tap again at mark 2. Measure free-flowing vehicles only.",dist:"Distance between marks (m)",
+  sp1:"Passed mark 1",sp2:"Passed mark 2",spCancel:"Cancel",n:"Count",mean:"Mean",v85:"V85",need30:"At least 30 vehicles recommended",apply:"Apply",undo:"Undo last",clear:"Clear",applied:"Applied",
+  sg:"Signal timing (C, g)",sgHelp:"Tap when the pedestrian green starts and when it ends. Measure at least 3 cycles.",gOn:"Green on",gOff:"Green off",cyc:"Cycle C",grn:"Green g",
+  ct:"Flow counter",ctHelp:"Start the timer and tap for each vehicle or pedestrian. Recommended: 15 minutes.",start:"Start",stop:"Stop",veh:"+ Vehicle",turn:"+ Turning vehicle",ped:"+ Pedestrian",elapsed:"Time",perH:"per hour",n15:"per 15 min (per lane)",
+  wt:"Pedestrian waiting time",wtHelp:"Tap “Arrived” when a pedestrian reaches the curb and “Started” when they step off (first in, first out). Use “No wait” for those crossing at once. Mark red-light crossers separately.",arr:"Arrived",go:"Started",zero:"No wait",red:"Crossed on red",waiting:"Waiting now",median:"Median",viol:"Violators",hcmPred:"HCM prediction",diff:"Difference",sec:"s",kmh:"km/h",min:"min"},
+ ru:{saveM:"Сохранить",rulerHelp2:"Выберите режим (ширина или длина) и нажмите две точки на снимке. Точки можно перетаскивать. Ширина перехода — от края до края белых полос.",pickLoc:"Найдите перекрёсток, поместите в центр и нажмите «Местоположение здесь».",setLoc:"Местоположение здесь",clrLine:"Удалить линию",locSet:"Местоположение сохранено",lenLbl:"Длина перехода",widLbl:"Ширина перехода",noWidth:"ширины перехода нет в OSM — отметьте 2 точки 📏",osm:"🗺 Заполнить с карты",osmHelp:"Предзаполняет индикаторы по данным OpenStreetMap в радиусе 40 м от GPS-точки. Заполняются только пустые; проверьте на месте.",osmWait:"Запрос к OpenStreetMap…",osmNone:"Данных OSM рядом с точкой нет",osmFail:"Нет связи с OSM (нужен интернет)",osmGot:"Заполнено из OSM",osmNeedGps:"Сначала получите GPS-координаты",ruler:"📏 Измерить на карте",rulerHelp:"Нажмите две точки на спутниковом снимке (например, края перехода).",toWidth:"В ширину",toLen:"В длину перехода",close:"Закрыть",sat:"Спутник",scheme:"Схема",maxspeed:"Знак скорости",checkNight:"проверьте освещение вечером",title:"Полевые измерители",intro:"Измеряйте нажатием кнопок: приложение само рассчитает результат и заполнит поля и индикаторы. Исходные данные сохраняются с объектом.",
+  sp:"Скорость (V85)",spHelp:"Введите расстояние между двумя метками на дороге. Нажмите, когда переднее колесо проезжает метку 1, и снова у метки 2. Измеряйте только свободно движущиеся автомобили.",dist:"Расстояние между метками (м)",
+  sp1:"Прошёл метку 1",sp2:"Прошёл метку 2",spCancel:"Отмена",n:"Кол-во",mean:"Среднее",v85:"V85",need30:"Рекомендуется не менее 30 автомобилей",apply:"Применить",undo:"Удалить последнее",clear:"Очистить",applied:"Применено",
+  sg:"Цикл светофора (C, g)",sgHelp:"Нажмите, когда загорается и гаснет пешеходный зелёный. Измерьте не менее 3 циклов.",gOn:"Зелёный включился",gOff:"Зелёный выключился",cyc:"Цикл C",grn:"Зелёный g",
+  ct:"Подсчёт потока",ctHelp:"Запустите таймер и нажимайте на каждый автомобиль или пешехода. Рекомендуется 15 минут.",start:"Старт",stop:"Стоп",veh:"+ Автомобиль",turn:"+ Поворачивающий",ped:"+ Пешеход",elapsed:"Время",perH:"в час",n15:"за 15 мин (на полосу)",
+  wt:"Ожидание пешеходов",wtHelp:"Нажмите «Подошёл», когда пешеход подошёл к краю, и «Начал переход», когда он вышел на проезжую часть (по очереди). «Без ожидания» — для переходящих сразу. Переходящих на красный отмечайте отдельно.",arr:"Подошёл",go:"Начал переход",zero:"Без ожидания",red:"Перешёл на красный",waiting:"Ожидают",median:"Медиана",viol:"Нарушители",hcmPred:"Прогноз HCM",diff:"Разница",sec:"с",kmh:"км/ч",min:"мин"}};
+const ft=k=>(FT[S.lang]||FT.uz)[k]??FT.uz[k];
+const now=()=>Date.now()/1000;
+const live={sp:null,arrivals:[],tick:null,open:{},osm:null};
+const op=k=>live.open[k]?"open":"";
+function F(){const d=S.draft; d.field=d.field||{}; const f=d.field; f.dist=f.dist??20; f.speeds=f.speeds||[]; f.gon=f.gon||[]; f.goff=f.goff||[]; f.cnt=f.cnt||{veh:0,turn:0,ped:0,t0:null,secs:0}; f.waits=f.waits||[]; return f}
+function pct(a,p){if(!a.length)return null; const s=[...a].sort((x,y)=>x-y), i=(s.length-1)*p, lo=Math.floor(i), hi=Math.ceil(i); return s[lo]+(s[hi]-s[lo])*(i-lo)}
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function sig(f){const on=f.gon, off=f.goff, cs=[], gs=[];
+  for(let i=1;i<on.length;i++) cs.push(on[i]-on[i-1]);
+  on.forEach(t0=>{const e=off.find(x=>x>t0); if(e!=null&&(on.find(x=>x>t0)??Infinity)>e) gs.push(e-t0)});
+  return {C:mean(cs),g:mean(gs),nc:cs.length,ng:gs.length}}
+function cntSecs(c){return c.secs+(c.t0?now()-c.t0:0)}
+function cntRes(f){const c=f.cnt, s=cntSecs(c); if(s<10) return null; const k=3600/s, lanes=numv(S.draft.lanes)||1;
+  return {s,flow:c.veh*k,turn:c.turn*k,ped:c.ped*k,n15:c.veh*900/s/lanes}}
+const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function boxHTML(){
+  const f=F(), sp=f.speeds, v85=pct(sp,.85), sg=sig(f), cr=cntRes(f), c=f.cnt, w=f.waits.filter(x=>!x.red).map(x=>x.w), wv=f.waits.filter(x=>x.red).length;
+  const h=hcm(S.draft); const pred=h&&h.ok?h.delay:null, mw=mean(w);
+  const kv=(a)=>`<dl class="kv">${a.filter(Boolean).map(([k,v])=>`<dt>${k}</dt><dd><b>${v}</b></dd>`).join("")}</dl>`;
+  return `<p class="small muted" style="margin:0">${ft("intro")}</p>
+  <div class="row"><button class="btn" type="button" data-ft="osm">${ft("osm")}</button><button class="btn" type="button" data-ft="ruler">${ft("ruler")}</button></div>
+  ${live.osm?`<p class="note" style="margin:0">${live.osm}</p>`:`<p class="small muted" style="margin:0">${ft("osmHelp")}</p>`}
+  <details class="ftd" data-fts="sp" ${op("sp")}><summary><b>${ft("sp")}</b>${v85!=null?` · V85 = ${fmt(v85,1)} ${ft("kmh")}`:""}</summary>
+   <p class="small muted">${ft("spHelp")}</p>
+   <div class="field"><label class="small" for="ft-dist">${ft("dist")}</label><input type="number" inputmode="decimal" id="ft-dist" value="${esc(f.dist)}"></div>
+   <button class="btn primary" type="button" data-ft="sp" style="margin-top:8px;${live.sp!=null?"background:#c62828;border-color:#c62828":""}">${live.sp!=null?ft("sp2"):ft("sp1")}</button>
+   ${live.sp!=null?`<button class="btn sm ghost" type="button" data-ft="spx">${ft("spCancel")}</button>`:""}
+   ${kv([[ft("n"),sp.length],sp.length?[ft("mean"),fmt(mean(sp),1)+" "+ft("kmh")]:null,v85!=null?[ft("v85"),fmt(v85,1)+" "+ft("kmh")]:null])}
+   ${sp.length?`<div class="small muted">${sp.slice(-12).map(x=>fmt(x,0)).join(" · ")}</div>`:""}
+   ${sp.length&&sp.length<30?`<p class="note" style="margin:4px 0">${ft("need30")}</p>`:""}
+   <div class="row"><button class="btn sm" type="button" data-ft="spapply" ${v85==null?"disabled":""}>${ft("apply")}</button><button class="btn sm ghost" type="button" data-ft="spundo">${ft("undo")}</button><button class="btn sm ghost" type="button" data-ft="spclr">${ft("clear")}</button></div></details>
+  ${isSig(S.draft.control)?`<details class="ftd" data-fts="sg" ${op("sg")}><summary><b>${ft("sg")}</b>${sg.C?` · C = ${fmt(sg.C,0)} ${ft("sec")}`:""}${sg.g?` · g = ${fmt(sg.g,0)} ${ft("sec")}`:""}</summary>
+   <p class="small muted">${ft("sgHelp")}</p>
+   <div class="row"><button class="btn" type="button" data-ft="gon" style="border-color:#2e7d32;color:#2e7d32">${ft("gOn")}</button><button class="btn" type="button" data-ft="goff" style="border-color:#c62828;color:#c62828">${ft("gOff")}</button></div>
+   ${kv([[ft("cyc"),sg.C?fmt(sg.C,1)+" "+ft("sec")+` (n=${sg.nc})`:"—"],[ft("grn"),sg.g?fmt(sg.g,1)+" "+ft("sec")+` (n=${sg.ng})`:"—"]])}
+   <div class="row"><button class="btn sm" type="button" data-ft="sgapply" ${!sg.C||!sg.g?"disabled":""}>${ft("apply")}</button><button class="btn sm ghost" type="button" data-ft="sgclr">${ft("clear")}</button></div></details>`:""}
+  <details class="ftd" data-fts="ct" ${op("ct")}><summary><b>${ft("ct")}</b>${cr?` · ${fmt(cr.flow,0)} ${ft("perH")}`:""}</summary>
+   <p class="small muted">${ft("ctHelp")}</p>
+   <div class="row" style="align-items:center"><button class="btn" type="button" data-ft="ctgo">${c.t0?ft("stop"):ft("start")}</button><span>${ft("elapsed")}: <b id="ft-clock">${mmss(cntSecs(c))}</b></span></div>
+   <div class="grid3"><button class="btn" type="button" data-ft="veh" ${c.t0?"":"disabled"}>${ft("veh")}<br>${c.veh}</button><button class="btn" type="button" data-ft="turn" ${c.t0?"":"disabled"}>${ft("turn")}<br>${c.turn}</button><button class="btn" type="button" data-ft="ped" ${c.t0?"":"disabled"}>${ft("ped")}<br>${c.ped}</button></div>
+   ${cr?kv([[ft("veh").replace("+ ",""),fmt(cr.flow,0)+" / "+ft("perH")],["n15",fmt(cr.n15,0)+" "+ft("n15")],[ft("turn").replace("+ ",""),fmt(cr.turn,0)+" / "+ft("perH")],[ft("ped").replace("+ ",""),fmt(cr.ped,0)+" / "+ft("perH")]]):""}
+   <div class="row"><button class="btn sm" type="button" data-ft="ctapply" ${cr?"":"disabled"}>${ft("apply")}</button><button class="btn sm ghost" type="button" data-ft="ctclr">${ft("clear")}</button></div></details>
+  <details class="ftd" data-fts="wt" ${op("wt")}><summary><b>${ft("wt")}</b>${mw!=null?` · ${fmt(mw,1)} ${ft("sec")}`:""}</summary>
+   <p class="small muted">${ft("wtHelp")}</p>
+   <div class="grid2"><button class="btn" type="button" data-ft="arr">${ft("arr")}</button><button class="btn" type="button" data-ft="go" ${live.arrivals.length?"":"disabled"}>${ft("go")}</button></div>
+   <div class="grid2"><button class="btn sm" type="button" data-ft="zero">${ft("zero")}</button><button class="btn sm danger" type="button" data-ft="red" ${live.arrivals.length?"":"disabled"}>${ft("red")}</button></div>
+   ${kv([[ft("waiting"),live.arrivals.length],[ft("n"),w.length],mw!=null?[ft("mean"),fmt(mw,1)+" "+ft("sec")]:null,w.length?[ft("median"),fmt(pct(w,.5),1)+" "+ft("sec")]:null,[ft("viol"),wv+(f.waits.length?` (${fmt(wv/f.waits.length*100,0)}%)`:"")],pred!=null?[ft("hcmPred"),fmt(pred,1)+" "+ft("sec")]:null,pred!=null&&mw!=null?[ft("diff"),(mw-pred>=0?"+":"")+fmt(mw-pred,1)+" "+ft("sec")+(pred>0?` (${fmt((mw-pred)/pred*100,0)}%)`:"")]:null])}
+   <div class="row"><button class="btn sm ghost" type="button" data-ft="wtundo">${ft("undo")}</button><button class="btn sm ghost" type="button" data-ft="wtclr">${ft("clear")}</button></div></details>`;
+}
+function paint(){const b=document.getElementById("ft-box"); if(b) b.innerHTML=boxHTML()}
+function setField(k,v){S.draft[k]=String(v); const el=document.getElementById("f-"+k)||document.getElementById("h-"+k); if(el) el.value=String(v)}
+function refreshAll(){autoScoreAll(); const hg=document.getElementById("hcm-group"); if(hg) hg.innerHTML=hcmFormHTML(S.draft); const rw=document.getElementById("reqw"); if(rw) rw.innerHTML=reqWHTML(S.draft); updateLive(); paint()}
+function hav(a,b){const R=6371000,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lon-a.lon),h=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function osmMap(els,pt){
+  const tg=els.map(e=>e.tags||{}), out={sc:{},lanes:null,maxspeed:null,control:null,clen:null,width:null};
+  const cw=els.filter(e=>e.type==="way"&&e.tags&&e.tags.footway==="crossing"&&Array.isArray(e.geometry)&&e.geometry.length>1).map(e=>{let L=0;for(let i=1;i<e.geometry.length;i++)L+=hav(e.geometry[i-1],e.geometry[i]);const dm=pt?Math.min(...e.geometry.map(g=>hav(g,pt))):0;return {L,dm,g0:e.geometry[0],g1:e.geometry[e.geometry.length-1],w:parseFloat(String(e.tags.width||"").replace(",","."))}}).filter(x=>x.L>=3&&x.L<=60).sort((a,b)=>a.dm-b.dm);
+  if(cw.length){out.clen=+cw[0].L.toFixed(1); out.geom=[[cw[0].g0.lat,cw[0].g0.lon],[cw[0].g1.lat,cw[0].g1.lon]]; if(cw[0].w>0) out.width=cw[0].w}
+  if(out.width==null){const w=tg.filter(t=>t.highway==="crossing"||t.footway==="crossing").map(t=>parseFloat(String(t.width||"").replace(",","."))).filter(x=>x>0&&x<20); if(w.length) out.width=w[0]}
+  const cr=tg.filter(t=>t.highway==="crossing"||t.footway==="crossing"||t.crossing);
+  const roads=tg.filter(t=>/^(trunk|primary|secondary|tertiary|unclassified|residential|living_street)(_link)?$/.test(t.highway||""));
+  const any=(a,f)=>a.some(f);
+  const pedSig=any(cr,t=>t.crossing==="traffic_signals"||t["crossing:signals"]==="yes"), vehSig=any(tg,t=>t.highway==="traffic_signals");
+  const marked=t=>t.crossing==="zebra"||t.crossing==="marked"||t.crossing_ref==="zebra"||(t["crossing:markings"]&&t["crossing:markings"]!=="no");
+  if(cr.length){
+    if(any(cr,marked)) out.sc.P02=1; else if(any(cr,t=>t.crossing==="unmarked"||t["crossing:markings"]==="no")) out.sc.P02=0;
+    if(pedSig) out.sc.P10=1;
+    if(pedSig||vehSig) out.control="sig"; else if(any(cr,t=>/^(uncontrolled|zebra|marked|unmarked)$/.test(t.crossing||""))) out.control="uns";
+    if(any(cr,t=>t["crossing:island"]==="yes")) out.sc.P08=1; else if(any(cr,t=>t["crossing:island"]==="no")) out.sc.P08=0;
+  } else if(vehSig) out.control="sig";
+  if(any(tg,t=>t.traffic_calming==="island")) out.sc.P08=1;
+  const lamps=tg.filter(t=>t.highway==="street_lamp").length;
+  if(lamps||any(cr.concat(roads),t=>t.lit==="yes")) out.sc.P11=1; else if(any(cr.concat(roads),t=>t.lit==="no")) out.sc.P11=0;
+  if(any(tg,t=>t.kerb==="lowered"||t.kerb==="flush")) out.sc.P15=1; else if(any(tg,t=>t.kerb==="raised")) out.sc.P15=0;
+  if(any(tg,t=>t.tactile_paving==="yes")) out.sc.P16=1; else if(any(tg,t=>t.tactile_paving==="incorrect")) out.sc.P16=0.5; else if(any(tg,t=>t.tactile_paving==="no")) out.sc.P16=0;
+  const ln=roads.map(t=>parseInt(t.lanes)).filter(x=>x>0); if(ln.length) out.lanes=Math.max(...ln);
+  const ms=roads.map(t=>parseInt(t.maxspeed)).filter(x=>x>0); if(ms.length) out.maxspeed=Math.max(...ms);
+  return out;
+}
+async function osmFill(){
+  const d=S.draft, la=numv(d.lat), lo=numv(d.lon);
+  if(la==null||lo==null){toast(ft("osmNeedGps")); return}
+  live.osm=ft("osmWait"); paint();
+  const a=`(around:40,${la},${lo})`;
+  const q=`[out:json][timeout:20];(node${a}[highway~"^(crossing|traffic_signals|street_lamp)$"];node${a}[crossing];way${a}[footway=crossing];way${a}[highway~"^(trunk|primary|secondary|tertiary|unclassified|residential|living_street)(_link)?$"];node${a}[kerb];node${a}[tactile_paving];node${a}[traffic_calming=island];way${a}[traffic_calming=island];);out tags geom;`;
+  let j; try{const ctl=new AbortController(); setTimeout(()=>ctl.abort(),25000);
+    const r=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q),headers:{"Content-Type":"application/x-www-form-urlencoded"},signal:ctl.signal});
+    if(!r.ok) throw 0; j=await r.json()}catch(e){live.osm=ft("osmFail"); paint(); return}
+  if(S.draft!==d) return;
+  const o=osmMap(j.elements||[],{lat:la,lon:lo}), got=[]; d.osmSrc=d.osmSrc||{};
+  if(o.control&&!d.control){d.control=o.control; got.push(t("ctrl_"+o.control))}
+  if(o.lanes&&!d.lanes){d.lanes=String(o.lanes); got.push(t("lanes")+": "+o.lanes)}
+  if(o.clen&&!numv(d.clen)){d.clen=String(o.clen); got.push(ft("lenLbl")+": "+fmt(o.clen,1)+" m")}
+  if(o.width&&!numv(d.width)){d.width=String(o.width); got.push(ft("widLbl")+": "+fmt(o.width,1)+" m")}
+  if(o.geom){d.geo=d.geo||{}; d.geo.osmCross=o.geom}
+  autoScoreAll();
+  Object.entries(o.sc).forEach(([c,v])=>{ if(d.scores[c]===undefined){d.scores[c]=v; d.osmSrc[c]=1; got.push(c+"="+v)} });
+  const extra=o.maxspeed?` · ${ft("maxspeed")}: ${o.maxspeed} ${ft("kmh")}`:"";
+  live.osm=got.length?`${ft("osmGot")}: ${got.join(", ")}${extra}${!numv(d.width)?` · ${ft("noWidth")}`:""}${o.sc.P11===1&&got.some(x=>x.startsWith("P11"))?` · P11: ${ft("checkNight")}`:""}`:(ft("osmNone")+extra);
+  autoScoreAll(); save(); render();
+}
+function ruler(){
+  const LF=window.L; if(!LF||!LF.map) return; const d=S.draft; d.geo=d.geo||{};
+  const la=numv(d.lat), lo=numv(d.lon), has=la!=null&&lo!=null;
+  const ov=document.createElement("div"); ov.id="ft-ruler"; ov.style.cssText="position:fixed;inset:0;z-index:9999;background:var(--bg,#fff);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";
+  ov.innerHTML=`<div style="padding:8px 12px;display:flex;gap:8px;align-items:center"><b style="flex:1">${ft("ruler")}</b><button class="btn sm ghost" type="button" data-rl="close">${ft("close")}</button><button class="btn sm" type="button" data-rl="save" style="border-color:var(--primary);color:var(--primary)">${ft("saveM")}</button></div>
+   <div class="seg" role="group" style="margin:0 12px 6px"><button type="button" data-rm="width" aria-pressed="true">↔ ${ft("widLbl")}: <b id="rv-width">—</b></button><button type="button" data-rm="clen" aria-pressed="false">↕ ${ft("lenLbl")}: <b id="rv-clen">—</b></button></div>
+   <p class="small muted" id="ft-rhelp" style="margin:0 12px 6px">${has?ft("rulerHelp2"):ft("pickLoc")}</p>
+   <div id="ft-rmap" style="flex:1;min-height:200px;position:relative"></div>
+   <div style="padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" data-rl="here">📍 ${ft("setLoc")}</button><button class="btn sm ghost" type="button" data-rl="clr">${ft("clrLine")}</button></div>`;
+  document.body.appendChild(ov);
+  const m=LF.map("ft-rmap",{zoomControl:true}).setView(has?[la,lo]:[41.3111,69.2797],has?20:12);
+  const sat=LF.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:22,maxNativeZoom:19,attribution:"Imagery © Esri"}).addTo(m);
+  const osm=LF.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:22,maxNativeZoom:19,attribution:"© OpenStreetMap"});
+  LF.control.layers({[ft("sat")]:sat,[ft("scheme")]:osm}).addTo(m); LF.control.scale({metric:true,imperial:false}).addTo(m);
+  const cross=LF.divIcon({className:"",html:'<div style="width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid #fff;border-radius:50%;background:#e53935;box-shadow:0 0 0 1px #000"></div>'});
+  let locM=has?LF.marker([la,lo],{icon:cross,interactive:false}).addTo(m):null;
+  const col={width:"#ffeb3b",clen:"#00e5ff"}, L2={}, val={};
+  const icon=c=>LF.divIcon({className:"",html:`<div style="width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid ${c};border-radius:50%;background:rgba(0,0,0,.35)"></div>`});
+  let mode="width";
+  const init={width:d.geo.width, clen:d.geo.clen||d.geo.osmCross};
+  if(!init.width&&init.clen){ // zebra kengligi uchun boshlang'ich chiziq: o'tish o'rtasidan perpendikulyar, 4 m
+    const [a,b]=init.clen, mid=[(a[0]+b[0])/2,(a[1]+b[1])/2], k=Math.cos(mid[0]*Math.PI/180), dx=(b[1]-a[1])*k, dy=b[0]-a[0], n=Math.hypot(dx,dy)||1, px=-dy/n, py=dx/n, h=2/111320;
+    init.width=[[mid[0]+py*h,mid[1]+px*h/k],[mid[0]-py*h,mid[1]-px*h/k]];
+  }
+  function upd(k){const o=L2[k]; if(!o||o.mk.length<2){val[k]=null; ov.querySelector("#rv-"+k).textContent="—"; return}
+    const p=o.mk.map(x=>x.getLatLng()); o.line.setLatLngs(p); val[k]=m.distance(p[0],p[1]); ov.querySelector("#rv-"+k).textContent=fmt(val[k],1)+" m";
+    o.line.bindTooltip(fmt(val[k],1)+" m",{permanent:true,direction:k==="width"?"right":"top",offset:k==="width"?[14,0]:[0,-10]}).openTooltip()}
+  function addPt(k,ll){let o=L2[k]; if(!o){o=L2[k]={mk:[],line:LF.polyline([],{color:col[k],weight:4}).addTo(m)}}
+    if(o.mk.length>=2) return; const mk=LF.marker(ll,{icon:icon(col[k]),draggable:true}).addTo(m); mk.on("drag",()=>upd(k)); o.mk.push(mk); upd(k)}
+  function clr(k){const o=L2[k]; if(!o) return; o.mk.forEach(x=>m.removeLayer(x)); m.removeLayer(o.line); delete L2[k]; upd(k)}
+  ["width","clen"].forEach(k=>{if(init[k]) init[k].forEach(p=>addPt(k,LF.latLng(p[0],p[1])))});
+  if(!init.clen&&numv(d.clen)) ov.querySelector("#rv-clen").textContent=fmt(numv(d.clen),1)+" m*";
+  if(!init.width&&numv(d.width)) ov.querySelector("#rv-width").textContent=fmt(numv(d.width),1)+" m*";
+  m.on("click",e=>{addPt(mode,e.latlng)});
+  ov.addEventListener("click",e=>{
+    const sb=e.target.closest("[data-rm]"); if(sb){e.stopPropagation(); mode=sb.dataset.rm; ov.querySelectorAll("[data-rm]").forEach(x=>x.setAttribute("aria-pressed",String(x===sb))); return}
+    const b=e.target.closest("[data-rl]"); if(!b) return; e.stopPropagation(); const k=b.dataset.rl;
+    if(k==="clr"){clr(mode); return}
+    if(k==="here"){const c=m.getCenter(); d.lat=c.lat.toFixed(6); d.lon=c.lng.toFixed(6); if(locM) locM.setLatLng(c); else locM=LF.marker(c,{icon:cross,interactive:false}).addTo(m); ov.querySelector("#ft-rhelp").textContent=ft("rulerHelp2"); save(); toast(ft("locSet")); return}
+    if(k==="save"){const got=[];
+      ["width","clen"].forEach(q=>{const o=L2[q]; if(o&&o.mk.length===2&&val[q]!=null){d.geo[q]=o.mk.map(x=>{const p=x.getLatLng();return [+p.lat.toFixed(7),+p.lng.toFixed(7)]}); setField(q,+val[q].toFixed(1)); d.measSrc=d.measSrc||{}; d.measSrc[q]="map"; d.mapVal=d.mapVal||{}; d.mapVal[q]=+val[q].toFixed(2); got.push(fmt(val[q],1)+" m")} else if(!o) delete d.geo[q]});
+      m.remove(); ov.remove(); autoScoreAll(); save(); render(); if(got.length) toast(ft("applied")+": "+got.join(", ")); return}
+    m.remove(); ov.remove(); render();
+  });
+}
+window.__osmMap=osmMap;
+const _ra=renderAssess;
+renderAssess=function(app){_ra(app); const m=[...app.querySelectorAll(".group")].find(g=>g.querySelector("#f-speed")); if(!m) return;
+  const g=document.createElement("div"); g.className="group"; g.innerHTML=`<div class="ghead"><h2>⏱ ${ft("title")}</h2></div><div id="ft-box" class="stack" style="gap:10px">${boxHTML()}</div>`; m.parentNode.insertBefore(g,m)};
+const st=document.createElement("style"); st.textContent=".ftd{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.ftd summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.ftd[open] summary{margin-bottom:8px}#ft-ruler .leaflet-control-layers-toggle{background-image:none!important;display:flex;align-items:center;justify-content:center;font-size:20px}#ft-ruler .leaflet-control-layers-toggle::after{content:'🛰'}.ftd .btn{user-select:none;-webkit-user-select:none;touch-action:manipulation}"; document.head.appendChild(st);
+document.addEventListener("toggle",e=>{const k=e.target&&e.target.dataset&&e.target.dataset.fts; if(k) live.open[k]=e.target.open},true);
+document.addEventListener("input",e=>{const id=e.target.id; if(id==="ft-dist"){F().dist=e.target.value; save()} if(id==="f-width"||id==="h-clen"){const d=S.draft; d.measSrc=d.measSrc||{}; d.measSrc[id==="f-width"?"width":"clen"]="tape"}});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-ft]"); if(!b) return; e.preventDefault(); const f=F(), a=b.dataset.ft, T0=now();
+  if(a==="sp"){ if(live.sp==null) live.sp=T0; else {const dt=T0-live.sp, D=numv(f.dist); live.sp=null; if(D&&dt>0.05){const v=D/dt*3.6; if(v<200) f.speeds.push(+v.toFixed(2))}} }
+  else if(a==="spx") live.sp=null;
+  else if(a==="spundo") f.speeds.pop();
+  else if(a==="spclr") {f.speeds=[]; live.sp=null}
+  else if(a==="spapply"){const v=pct(f.speeds,.85); if(v!=null){const x=+v.toFixed(1); setField("speed",x); S.draft.v85=String(x); refreshAll(); toast(ft("applied")+": V85 = "+fmt(x,1)); return}}
+  else if(a==="gon") f.gon.push(T0);
+  else if(a==="goff") f.goff.push(T0);
+  else if(a==="sgclr"){f.gon=[];f.goff=[]}
+  else if(a==="sgapply"){const r=sig(f); if(r.C&&r.g){setField("cycle",Math.round(r.C)); setField("gwalk",Math.round(r.g)); refreshAll(); toast(ft("applied")); return}}
+  else if(a==="ctgo"){const c=f.cnt; if(c.t0){c.secs+=T0-c.t0; c.t0=null; clearInterval(live.tick)} else {c.t0=T0; live.tick=setInterval(()=>{const el=document.getElementById("ft-clock"); if(el) el.textContent=mmss(cntSecs(F().cnt))},1000)}}
+  else if(a==="veh"||a==="turn"||a==="ped"){if(f.cnt.t0) f.cnt[a]++}
+  else if(a==="ctclr"){clearInterval(live.tick); f.cnt={veh:0,turn:0,ped:0,t0:null,secs:0}}
+  else if(a==="ctapply"){const r=cntRes(f); if(r){ if(isSig(S.draft.control)){setField("n15",Math.round(r.n15)); setField("vturn",Math.round(r.turn))} else setField("flow",Math.round(r.flow)); setField("peds",Math.round(r.ped)); refreshAll(); toast(ft("applied")); return}}
+  else if(a==="osm"){osmFill(); return}
+  else if(a==="ruler"){ruler(); return}
+  else if(a==="arr") live.arrivals.push(T0);
+  else if(a==="go"){const t1=live.arrivals.shift(); if(t1!=null) f.waits.push({w:+(T0-t1).toFixed(1)})}
+  else if(a==="red"){const t1=live.arrivals.shift(); if(t1!=null) f.waits.push({w:+(T0-t1).toFixed(1),red:1})}
+  else if(a==="zero") f.waits.push({w:0});
+  else if(a==="wtundo") f.waits.pop();
+  else if(a==="wtclr"){f.waits=[]; live.arrivals=[]}
+  save(); paint();
+},true);
+if(S.tab==="assess") render();
+})();
+</script>
+<script>
+/* ===================== QOPLAMA HOLATI: SI BILAN VIZUAL BAHOLASH (P14) ===================== */
+(function(){
+const AT={
+ uz:{title:"🤖 Suratdan SI bilan baholash",help:"Piyoda o‘tish joyidagi qoplamani 1–1,5 m balandlikdan, yuqoridan qiya suratga oling (bir nechta surat mumkin). Model yoriq va chuqurlarni topadi va P14 ballini taklif qiladi; yakuniy ballni o‘zingiz tasdiqlaysiz.",
+  shot:"📷 Surat olish / tanlash",loading:"Model yuklanmoqda (birinchi marta 3–5 s)…",run:"Tahlil qilinmoqda…",fail:"Modelni ishga tushirib bo‘lmadi",none:"Nuqson topilmadi",sug:"Taklif etilgan ball",apply:"P14 ga qo‘llash",clear:"Tozalash",applied:"P14 qo‘llandi",photos:"Suratlar",
+  why1:"Nuqson topilmadi → ravon qoplama",why05:"Faqat yoriqlar → mayda nuqsonlar",why0:"Chuqur yoki to‘rsimon yoriq → me’yordan katta nuqson",note:"Model: YOLOv8n, RDD2022 (Yaponiya, Hindiston, Chexiya, Norvegiya, AQSh, Xitoy) ma’lumotlarida o‘qitilgan; aniqlik mAP50 = 58,8%. Chuqurlik suratdan o‘lchanmaydi — GOST chegaralarini ko‘z bilan tekshiring.",
+  D00:"Bo‘ylama yoriq",D10:"Ko‘ndalang yoriq",D20:"To‘rsimon yoriq",D40:"Chuqur (o‘nqir)"},
+ en:{title:"🤖 AI rating from photo",help:"Photograph the crossing surface from 1–1.5 m, angled downwards (several photos allowed). The model finds cracks and potholes and suggests a P14 score; you confirm the final score.",
+  shot:"📷 Take / choose photo",loading:"Loading model (first time 3–5 s)…",run:"Analysing…",fail:"Could not start the model",none:"No defects found",sug:"Suggested score",apply:"Apply to P14",clear:"Clear",applied:"P14 applied",photos:"Photos",
+  why1:"No defects → even surface",why05:"Cracks only → minor defects",why0:"Pothole or alligator crack → defects beyond limits",note:"Model: YOLOv8n trained on RDD2022 (Japan, India, Czechia, Norway, USA, China); mAP50 = 58.8%. Depth is not measured from photos — check GOST limits visually.",
+  D00:"Longitudinal crack",D10:"Transverse crack",D20:"Alligator crack",D40:"Pothole"},
+ ru:{title:"🤖 Оценка ИИ по фото",help:"Сфотографируйте покрытие перехода с высоты 1–1,5 м под углом вниз (можно несколько фото). Модель найдёт трещины и выбоины и предложит балл P14; итоговый балл подтверждаете вы.",
+  shot:"📷 Снять / выбрать фото",loading:"Загрузка модели (первый раз 3–5 с)…",run:"Анализ…",fail:"Не удалось запустить модель",none:"Дефектов не найдено",sug:"Предлагаемый балл",apply:"Применить к P14",clear:"Очистить",applied:"P14 применён",photos:"Фото",
+  why1:"Дефектов нет → ровное покрытие",why05:"Только трещины → мелкие дефекты",why0:"Выбоина или сетка трещин → дефекты сверх нормы",note:"Модель: YOLOv8n, обучена на RDD2022 (Япония, Индия, Чехия, Норвегия, США, Китай); mAP50 = 58,8%. Глубина по фото не измеряется — проверьте нормы ГОСТ визуально.",
+  D00:"Продольная трещина",D10:"Поперечная трещина",D20:"Сетка трещин",D40:"Выбоина"}};
+const at=k=>(AT[S.lang]||AT.uz)[k]??AT.uz[k];
+const CLS=["D00","D10","D20","D40"], COL=["#ffd600","#ff9100","#ff1744","#d500f9"], SZ=640, CONF=0.25, IOU=0.45;
+let sess=null, busy=false, status="", results=[]; // results: {url,dets,score}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s)})}
+async function getSess(){
+  if(sess) return sess;
+  if(!window.ort) await loadScript("ai/ort.wasm.min.js");
+  ort.env.wasm.wasmPaths=new URL("ai/",location.href).href; ort.env.wasm.numThreads=1;
+  sess=await ort.InferenceSession.create("ai/rdd_yolov8n.onnx",{executionProviders:["wasm"]}); return sess;
+}
+function iou(a,b){const x1=Math.max(a.x1,b.x1),y1=Math.max(a.y1,b.y1),x2=Math.min(a.x2,b.x2),y2=Math.min(a.y2,b.y2),i=Math.max(0,x2-x1)*Math.max(0,y2-y1); return i/((a.x2-a.x1)*(a.y2-a.y1)+(b.x2-b.x1)*(b.y2-b.y1)-i+1e-9)}
+async function detect(img){
+  const s=await getSess(), w=img.naturalWidth||img.width, h=img.naturalHeight||img.height, r=Math.min(SZ/w,SZ/h), nw=Math.round(w*r), nh=Math.round(h*r), px=(SZ-nw)/2, py=(SZ-nh)/2;
+  const c=document.createElement("canvas"); c.width=c.height=SZ; const g=c.getContext("2d"); g.fillStyle="rgb(114,114,114)"; g.fillRect(0,0,SZ,SZ); g.drawImage(img,px,py,nw,nh);
+  const D=g.getImageData(0,0,SZ,SZ).data, N=SZ*SZ, f=new Float32Array(3*N);
+  for(let i=0;i<N;i++){f[i]=D[i*4]/255; f[N+i]=D[i*4+1]/255; f[2*N+i]=D[i*4+2]/255}
+  const out=await s.run({[s.inputNames[0]]:new ort.Tensor("float32",f,[1,3,SZ,SZ])}), o=out[s.outputNames[0]].data, A=8400;
+  let bx=[]; for(let j=0;j<A;j++){let best=0,k=-1; for(let q=0;q<4;q++){const v=o[(4+q)*A+j]; if(v>best){best=v;k=q}} if(best<CONF) continue;
+    const cx=o[j],cy=o[A+j],bw=o[2*A+j],bh=o[3*A+j]; bx.push({k,conf:best,x1:(cx-bw/2-px)/r,y1:(cy-bh/2-py)/r,x2:(cx+bw/2-px)/r,y2:(cy+bh/2-py)/r})}
+  bx.sort((a,b)=>b.conf-a.conf); const keep=[]; bx.forEach(b=>{if(!keep.some(k=>k.k===b.k&&iou(k,b)>IOU)) keep.push(b)});
+  return keep.slice(0,100);
+}
+const scoreOf=dets=>{const ks=new Set(dets.map(d=>d.k)); return ks.has(3)||ks.has(2)?0:ks.size?0.5:1};
+function annotate(img,dets){const c=document.createElement("canvas"), w=img.naturalWidth, h=img.naturalHeight, sc=Math.min(1,1280/Math.max(w,h)); c.width=Math.round(w*sc); c.height=Math.round(h*sc);
+  const g=c.getContext("2d"); g.drawImage(img,0,0,c.width,c.height); const lw=Math.max(2,c.width/300); g.lineWidth=lw; g.font=`bold ${Math.max(12,c.width/45)}px sans-serif`;
+  dets.forEach(d=>{g.strokeStyle=g.fillStyle=COL[d.k]; g.strokeRect(d.x1*sc,d.y1*sc,(d.x2-d.x1)*sc,(d.y2-d.y1)*sc); const t=`${CLS[d.k]} ${Math.round(d.conf*100)}%`, tw=g.measureText(t).width; g.fillRect(d.x1*sc,Math.max(0,d.y1*sc-lw*9),tw+8,lw*9); g.fillStyle="#000"; g.fillText(t,d.x1*sc+4,Math.max(lw*7,d.y1*sc-lw*2))});
+  return c.toDataURL("image/jpeg",0.82)}
+function sumHTML(){
+  if(!results.length) return status?`<p class="small">${status}</p>`:"";
+  const all=results.flatMap(r=>r.dets), sc=Math.min(...results.map(r=>r.score)), cnt=CLS.map((c,i)=>[c,all.filter(d=>d.k===i).length]).filter(x=>x[1]);
+  return `${status?`<p class="small">${status}</p>`:""}<div class="row" style="gap:8px;flex-wrap:wrap">${results.map(r=>`<img src="${r.url}" alt="" style="width:100%;max-width:420px;border-radius:8px;border:1px solid var(--line)">`).join("")}</div>
+   <dl class="kv"><dt>${at("photos")}</dt><dd><b>${results.length}</b></dd>${cnt.length?cnt.map(([c,n])=>`<dt><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${COL[CLS.indexOf(c)]}"></span> ${c} · ${at(c)}</dt><dd><b>${n}</b></dd>`).join(""):`<dt>${at("none")}</dt><dd></dd>`}
+   <dt>${at("sug")}</dt><dd><b style="font-size:18px">P14 = ${fmt(sc,sc===0.5?1:0)}</b> <span class="small muted">(${at(sc===1?"why1":sc===0.5?"why05":"why0")})</span></dd></dl>
+   <div class="row"><button class="btn sm" type="button" data-ai="apply" style="border-color:var(--primary);color:var(--primary)">${at("apply")}</button><button class="btn sm ghost" type="button" data-ai="clear">${at("clear")}</button></div>`;
+}
+function boxHTML(){return `<details class="ftd" id="ai-p14" ${results.length||status?"open":""}><summary><b>${at("title")}</b>${S.draft.aiP14?` · P14 = ${fmt(S.draft.aiP14.score,S.draft.aiP14.score===0.5?1:0)}`:""}</summary>
+  <p class="small muted">${at("help")}</p><button class="btn" type="button" data-ai="shot" ${busy?"disabled":""}>${at("shot")}</button>
+  <div id="ai-out" class="stack" style="gap:8px;margin-top:8px">${sumHTML()}</div><p class="small muted" style="margin:6px 0 0">${at("note")}</p></details>`}
+function paint(){const o=document.getElementById("ai-box"); if(o) o.innerHTML=boxHTML()}
+const inp=document.createElement("input"); inp.type="file"; inp.accept="image/*"; inp.multiple=true; inp.setAttribute("capture","environment"); inp.hidden=true; document.body.appendChild(inp);
+inp.addEventListener("change",async()=>{const files=[...inp.files]; inp.value=""; if(!files.length) return; busy=true;
+  try{ status=sess?at("run"):at("loading"); paint(); await getSess(); status=at("run"); paint();
+    for(const f of files){const url=URL.createObjectURL(f); const img=new Image(); await new Promise((res,rej)=>{img.onload=res; img.onerror=rej; img.src=url});
+      const dets=await detect(img); results.push({url:annotate(img,dets),dets,score:scoreOf(dets)}); URL.revokeObjectURL(url)}
+    status=""; }catch(e){console.error(e); status=at("fail")+(e&&e.message?": "+e.message:"")}
+  busy=false; paint()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ai]"); if(!b) return; e.preventDefault(); const a=b.dataset.ai;
+  if(a==="shot"){inp.click(); return}
+  if(a==="clear"){results=[]; status=""; paint(); return}
+  if(a==="apply"&&results.length){const all=results.flatMap(r=>r.dets), sc=Math.min(...results.map(r=>r.score)); S.draft.scores.P14=sc;
+    S.draft.aiP14={score:sc,photos:results.length,counts:Object.fromEntries(CLS.map((c,i)=>[c,all.filter(d=>d.k===i).length])),model:"YOLOv8n-RDD2022",date:new Date().toISOString()};
+    updateLive(); save(); paint(); toast(at("applied")+": "+fmt(sc,sc===0.5?1:0))}
+},true);
+const _ra2=renderAssess;
+renderAssess=function(app){_ra2(app); const row=document.getElementById("row-P14"); if(!row) return; const d=document.createElement("div"); d.id="ai-box"; d.innerHTML=boxHTML(); row.appendChild(d)};
+window.__aiDetect=async src=>{const img=new Image(); await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src=src}); const d=await detect(img); return {dets:d.map(x=>({c:CLS[x.k],conf:+x.conf.toFixed(2)})),score:scoreOf(d)}};
+if(S.tab==="assess") render();
+})();
 </script>
