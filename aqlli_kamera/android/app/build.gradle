@@ -16,10 +16,21 @@ android {
         ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
     }
 
+    // Doimiy imzo kaliti: har bir yig'ishda bir xil, shuning uchun yangi APK eskisining ustiga o'rnatiladi.
+    // (Avval GitHub har safar yangi debug kalit yaratardi va Android yangilashni rad etardi.)
+    signingConfigs {
+        fixed {
+            storeFile file('chorraha.keystore')
+            storePassword 'chorraha123'
+            keyAlias 'chorraha'
+            keyPassword 'chorraha123'
+        }
+    }
     buildTypes {
+        debug { signingConfig signingConfigs.fixed }
         release {
             minifyEnabled false
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.fixed
         }
     }
     compileOptions {
