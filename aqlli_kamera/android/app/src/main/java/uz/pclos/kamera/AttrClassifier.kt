@@ -16,7 +16,17 @@ import kotlin.math.exp
  * 19 AgeLess18, 20 Age18-60, 21 AgeOver60, 22 Female. (Asl PA-100K tartibidan farq qiladi!)
  * Kirish: 1x3x256x192 RGB, ImageNet normallashtirish.
  */
-class AttrClassifier private constructor(private val session: OrtSession, val name: String, private val tta: Boolean) : AutoCloseable {
+class AttrClassifier private constructor(
+    private val session: OrtSession,
+    baseName: String,
+    private val tta: Boolean,
+    /** Alohida yosh modeli (bo'lsa yosh shundan olinadi). */
+    private val age: AgeClassifier?,
+    /** Kamera rejimida yosh modeli kamida shuncha ms oralatib ishlaydi (kadr tezligi tushmasin). */
+    private val ageMinIntervalMs: Long,
+) : AutoCloseable {
+    val name: String = if (age != null) "$baseName + ${AgeClassifier.NAME}" else "$baseName (yosh modeli yuklanmadi: ${AgeClassifier.lastError ?: "fayl yo'q"})"
+    private var lastAgeMs = 0L
     companion object {
         const val ASSET = "pa100k_attr.onnx"            // PP-Human PP-LCNet_x1_0 (tez)
         const val ASSET_ACCURATE = "attr_hgnet_tiny.onnx"  // PP-Human PP-HGNet_tiny (aniq, sekinroq)
@@ -29,17 +39,20 @@ class AttrClassifier private constructor(private val session: OrtSession, val na
         @Volatile var lastError: String? = null
 
         /** Model ilovaga qo'shilmagan yoki yuklanmasa null qaytaradi. */
-        fun createOrNull(ctx: Context, accurate: Boolean = false): AttrClassifier? =
-            (if (accurate) load(ctx, ASSET_ACCURATE, "PP-Human PP-HGNet_tiny atribut modeli (mA 95.2)", false) else null)
-                ?: load(ctx, ASSET, "PP-Human PP-LCNet_x1_0 atribut modeli (mA 94.5) + flip TTA", true)
+        fun createOrNull(ctx: Context, accurate: Boolean = false): AttrClassifier? {
+            val age = AgeClassifier.createOrNull(ctx)
+            val interval = if (accurate) 0L else 400L
+            return (if (accurate) load(ctx, ASSET_ACCURATE, "PP-Human PP-HGNet_tiny atribut modeli (mA 95.2)", false, age, interval) else null)
+                ?: load(ctx, ASSET, "PP-Human PP-LCNet_x1_0 atribut modeli (mA 94.5) + flip TTA", true, age, interval)
+        }
 
-        private fun load(ctx: Context, asset: String, name: String, tta: Boolean): AttrClassifier? = try {
+        private fun load(ctx: Context, asset: String, name: String, tta: Boolean, age: AgeClassifier?, interval: Long): AttrClassifier? = try {
             val bytes = ctx.assets.open(asset).use { it.readBytes() }
             val opts = OrtSession.SessionOptions().apply {
                 setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
                 setIntraOpNumThreads(if (tta) 2 else 4)
             }
-            AttrClassifier(OrtEnvironment.getEnvironment().createSession(bytes, opts), name, tta).also { lastError = null }
+            AttrClassifier(OrtEnvironment.getEnvironment().createSession(bytes, opts), name, tta, age, interval).also { lastError = null }
         } catch (t: Throwable) {
             lastError = "${t.javaClass.simpleName}: ${t.message}"
             null
@@ -89,8 +102,14 @@ class AttrClassifier private constructor(private val session: OrtSession, val na
         }
         val needSigmoid = outs.any { o -> o.any { it < 0f || it > 1f } }
         fun p(i: Int) = outs.map { o -> if (needSigmoid) 1f / (1f + exp(-o[i])) else o[i] }.average().toFloat()
-        return Attr(child = p(19), adult = p(20), elderly = p(21), female = p(22))
+        val now = System.currentTimeMillis()
+        val ap = if (age != null && now - lastAgeMs >= ageMinIntervalMs) {
+            lastAgeMs = now
+            age.classify(frame, box)
+        } else null
+        return if (ap != null) Attr(child = ap[0], adult = ap[1], elderly = ap[2], female = p(22), ageSrc = "clip")
+        else Attr(child = p(19), adult = p(20), elderly = p(21), female = p(22))
     }
 
-    override fun close() { session.close() }
+    override fun close() { session.close(); age?.close() }
 }

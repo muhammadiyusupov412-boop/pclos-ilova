@@ -1,7 +1,11 @@
 package uz.pclos.kamera.core
 
 /** Piyoda atributlari: yosh guruhi ehtimolliklari va ayol bo'lish ehtimoli. */
-data class Attr(val child: Float, val adult: Float, val elderly: Float, val female: Float)
+data class Attr(
+    val child: Float, val adult: Float, val elderly: Float, val female: Float,
+    /** Yosh ehtimollari qaysi modeldan: "pa100k" (atribut modeli) yoki "clip" (alohida yosh modeli). */
+    val ageSrc: String = "pa100k",
+)
 
 /** Kadrdan piyodaning kesmasini olib, atributlarini qaytaradigan manba (Android tomonda ONNX model). */
 fun interface AttrSource {
@@ -21,7 +25,9 @@ data class AttrVerdict(val age: String, val gender: String, val ageConf: Float, 
  *  - jins: eng yirik 2 kesimning "ayol" ehtimoli o'rtachasi, chegara 0.5;
  *    eng yirik kesim 60 px dan kichik bo'lsa - "noaniq" (u yerda model ~63 % aniq, ya'ni taxmin qiladi);
  *    95 ta haqiqiy trekda: aniqlik 86 % (ilovaning eski usuli 82 %).
- *  - yosh: model ehtimollari o'rtachasi (model yosh boshi zaif; bola bo'y geometriyasidan tuzatiladi).
+ *  - yosh: alohida yosh modeli (PE-Core-S, "clip") namunalari bo'lsa - faqat ularning o'rtachasi,
+ *    bo'lmasa atribut modelining yosh boshi (zaif). Bo'y geometriyasi ishonchli bo'lsa:
+ *    past bo'y -> bola, aniq katta bo'y -> "bola" bo'lishi mumkin emas.
  */
 object AttrDecide {
     const val GENDER_TOP_K = 2
@@ -30,11 +36,13 @@ object AttrDecide {
 
     class Sample(val a: Attr, val cropH: Float)
 
-    fun decide(samples: List<Sample>): AttrVerdict {
+    fun decide(samples: List<Sample>, noChild: Boolean = false): AttrVerdict {
         if (samples.isEmpty()) return AttrVerdict("noaniq", "noaniq", 0f, Float.NaN, "")
-        val c = samples.map { it.a.child }.average().toFloat()
-        val ad = samples.map { it.a.adult }.average().toFloat()
-        val e = samples.map { it.a.elderly }.average().toFloat()
+        val clip = samples.filter { it.a.ageSrc == "clip" }
+        val ageS = clip.ifEmpty { samples }
+        val c = if (noChild) 0f else ageS.map { it.a.child }.average().toFloat()
+        val ad = ageS.map { it.a.adult }.average().toFloat()
+        val e = ageS.map { it.a.elderly }.average().toFloat()
         val best = maxOf(c, ad, e)
         val age = when (best) { c -> "bola"; e -> "keksa"; else -> "kattalar" }
         val total = c + ad + e
@@ -45,7 +53,8 @@ object AttrDecide {
             f >= GENDER_THRESHOLD -> "ayol"
             else -> "erkak"
         }
-        return AttrVerdict(age, gender, if (total > 0) best / total else 0f, f, "model")
+        val src = (if (clip.isNotEmpty()) "yosh_modeli" else "atribut_modeli") + if (noChild) "+geometriya" else ""
+        return AttrVerdict(age, gender, if (total > 0) best / total else 0f, f, src)
     }
 }
 
@@ -91,11 +100,24 @@ class CountingEngine(
         return verdict(trackId).let { it.age to it.gender }
     }
 
-    /** Model qarori + bo'y geometriyasi (ishonchli bo'lsa va "bola" desa - bola). */
+    /**
+     * Model qarori + bo'y geometriyasi: ishonchli va past bo'y -> bola;
+     * ishonchli va aniq katta bo'y (nisbat >= ADULT_RATIO, ~1.62 m dan baland) -> bola emas.
+     */
     private fun verdict(trackId: Int): AttrVerdict {
-        val v = AttrDecide.decide(attrs[trackId].orEmpty())
+        val list = attrs[trackId].orEmpty()
+        val v = AttrDecide.decide(list)
         val st = stature.verdictFor(trackId)
-        return if (st.reliable && st.age == "bola" && v.age != "bola") v.copy(age = "bola", ageConf = 0.9f, ageSource = "geometriya") else v
+        return when {
+            st.reliable && st.age == "bola" && v.age != "bola" -> v.copy(age = "bola", ageConf = 0.9f, ageSource = "geometriya")
+            st.reliable && st.ratio >= ADULT_RATIO && v.age == "bola" -> AttrDecide.decide(list, noChild = true)
+            else -> v
+        }
+    }
+
+    companion object {
+        /** Bo'y nisbati shundan katta bo'lsa (o'rtacha kattaga nisbatan) bola deb hisoblanmaydi. */
+        const val ADULT_RATIO = 0.95
     }
 
     /**

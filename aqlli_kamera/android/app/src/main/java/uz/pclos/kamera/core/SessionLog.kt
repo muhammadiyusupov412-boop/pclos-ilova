@@ -17,7 +17,7 @@ data class CountEvent(
     val direction: String,
     /** Eng yirik kesimlardan olingan xom "ayol" ehtimoli (o'z chegarangizni qo'llash uchun). */
     val femaleProb: Float = Float.NaN,
-    /** Yosh qayerdan: "model" | "geometriya". */
+    /** Yosh qayerdan: "yosh_modeli" | "atribut_modeli" | "geometriya" (+geometriya = bo'y bola emasligini tasdiqladi). */
     val ageSource: String = "",
     /** Bo'y nisbati: kuzatilgan / kutilgan kattalar bo'yi (0.86 dan past - bola). */
     val statureRatio: Double = Double.NaN,

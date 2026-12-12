@@ -92,3 +92,13 @@ tahlil qilish va parametrlarni sinash uchun). Undagi o'lchab tasdiqlangan yaxshi
 versiyada ilovaga ko'chirildi: jins (eng yirik 2 kesim, 60 px pol), bo'y geometriyasidan bola,
 yer tekisligi (bo'y metrda, yurish tezligi m/s), 2x2 bo'lib aniqlash, Venger usuli + rang imzosi
 bilan kuzatish, belgilangan video. Modellar (`modellar/`) gitda saqlanmaydi — APK dan yoki CI dan oling.
+
+## Yosh modeli (0.8.0)
+
+PA-100K atribut modellarining yosh boshi deyarli tasodifiy ishlaydi (sinov rasmlarida bola AUC 0.54–0.78).
+Shuning uchun yosh alohida model bilan aniqlanadi: Meta PE-Core-S-16-384 tasvir kodlovchisi, "bola / katta / keksa"
+tavsiflari bilan zero-shot, int8 (`app/src/main/assets/age_pecore_s_int8.onnx`, ~33 MB).
+Sinov rasmlarida: bola AUC 0.85, keksa AUC 0.74, muvozanatli aniqlik ~71 %.
+Bo'y geometriyasi ishonchli bo'lsa: past bo'y → bola, baland bo'y (nisbat ≥ 0.95) → bola emas.
+Qayta eksport: `tools/yosh_modeli_eksport.py PE-Core-S-16-384 meta age.onnx`, so'ng per-channel int8 kvantlash;
+sinov: `tools/yosh_modeli_sinov.py chorraha-py age.onnx`.

@@ -307,3 +307,28 @@ class MetricsTest {
         assertEquals(10.0, percentile((1..10).map { it.toDouble() }, 100.0)!!, 1e-9)
     }
 }
+
+class AgeDecideTest {
+    private fun s(c: Float, a: Float, e: Float, src: String, h: Float = 100f) =
+        AttrDecide.Sample(Attr(c, a, e, 0.2f, src), h)
+
+    @Test fun ageModelSamplesWinOverAttributeHead() {
+        // atribut boshi "katta" deydi, yosh modeli "bola" - yosh modeli ustun
+        val v = AttrDecide.decide(listOf(s(0.1f, 0.8f, 0.1f, "pa100k"), s(0.6f, 0.3f, 0.1f, "clip"), s(0.1f, 0.85f, 0.05f, "pa100k")))
+        assertEquals("bola", v.age)
+        assertEquals("yosh_modeli", v.ageSource)
+        assertEquals("erkak", v.gender)
+    }
+
+    @Test fun tallStatureForbidsChild() {
+        val v = AttrDecide.decide(listOf(s(0.5f, 0.3f, 0.2f, "clip")), noChild = true)
+        assertEquals("kattalar", v.age)
+        assertEquals("yosh_modeli+geometriya", v.ageSource)
+    }
+
+    @Test fun fallsBackToAttributeHead() {
+        val v = AttrDecide.decide(listOf(s(0.1f, 0.2f, 0.7f, "pa100k")))
+        assertEquals("keksa", v.age)
+        assertEquals("atribut_modeli", v.ageSource)
+    }
+}
