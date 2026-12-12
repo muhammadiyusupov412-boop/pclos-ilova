@@ -1,0 +1,156 @@
+{
+  "frame_count": 240,
+  "fps": 12,
+  "w": 1280,
+  "h": 960,
+  "line_y_norm": 0.6,
+  "A": 0.42,
+  "B": 0.06,
+  "katta_m": 1.7,
+  "aktyorlar": [
+    {
+      "nom": "K01",
+      "boy_m": 1.7,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 1.0,
+      "kesish_kadri": 53,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 300
+    },
+    {
+      "nom": "K02",
+      "boy_m": 1.75,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 1.029,
+      "kesish_kadri": 72,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 308
+    },
+    {
+      "nom": "K03",
+      "boy_m": 1.65,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 0.971,
+      "kesish_kadri": 78,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 291
+    },
+    {
+      "nom": "B04",
+      "boy_m": 1.2,
+      "yosh": "bola",
+      "kutilgan_nisbat": 0.706,
+      "kesish_kadri": 97,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 211
+    },
+    {
+      "nom": "K05",
+      "boy_m": 1.8,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 1.059,
+      "kesish_kadri": 112,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 317
+    },
+    {
+      "nom": "K06",
+      "boy_m": 1.68,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 0.988,
+      "kesish_kadri": 122,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 296
+    },
+    {
+      "nom": "B07",
+      "boy_m": 1.3,
+      "yosh": "bola",
+      "kutilgan_nisbat": 0.765,
+      "kesish_kadri": 141,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 229
+    },
+    {
+      "nom": "K08",
+      "boy_m": 1.72,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 1.012,
+      "kesish_kadri": 151,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 303
+    },
+    {
+      "nom": "K09",
+      "boy_m": 1.66,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 0.976,
+      "kesish_kadri": 167,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 292
+    },
+    {
+      "nom": "K10",
+      "boy_m": 1.78,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 1.047,
+      "kesish_kadri": 177,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 314
+    },
+    {
+      "nom": "B11",
+      "boy_m": 1.45,
+      "yosh": "bola",
+      "kutilgan_nisbat": 0.853,
+      "kesish_kadri": 198,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 255
+    },
+    {
+      "nom": "K12",
+      "boy_m": 1.7,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 1.0,
+      "kesish_kadri": 207,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 300
+    },
+    {
+      "nom": "K13",
+      "boy_m": 1.73,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 1.018,
+      "kesish_kadri": 224,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 305
+    },
+    {
+      "nom": "O14",
+      "boy_m": 1.6,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 0.941,
+      "kesish_kadri": 235,
+      "kesadi": true,
+      "balandlik_chiziqda_px": 282
+    },
+    {
+      "nom": "K15",
+      "boy_m": 1.69,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 0.994,
+      "kesish_kadri": null,
+      "kesadi": false,
+      "balandlik_chiziqda_px": 298
+    },
+    {
+      "nom": "K16",
+      "boy_m": 1.76,
+      "yosh": "kattalar",
+      "kutilgan_nisbat": 1.035,
+      "kesish_kadri": null,
+      "kesadi": false,
+      "balandlik_chiziqda_px": 310
+    }
+  ]
+}
