@@ -27,6 +27,8 @@
                 <EditText android:id="@+id/spdist" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:hint="20" />
             </LinearLayout>
         </LinearLayout>
+        <TextView style="@style/Lab" android:text="@string/known_label" />
+        <EditText android:id="@+id/known" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="numberDecimal" android:hint="@string/known_hint" />
         <TextView style="@style/Lab" android:text="@string/weather_label" />
         <Spinner android:id="@+id/weather" android:layout_width="match_parent" android:layout_height="wrap_content" />
         <TextView style="@style/Lab" android:text="@string/light_label" />
@@ -46,6 +48,8 @@
         <Spinner android:id="@+id/conf" android:layout_width="match_parent" android:layout_height="wrap_content" />
         <CheckBox android:id="@+id/video" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="@string/video" android:paddingTop="8dp" />
+        <CheckBox android:id="@+id/tile" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/tile" />
 
         <Button android:id="@+id/btnGo" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="@string/go" android:layout_marginTop="12dp" />

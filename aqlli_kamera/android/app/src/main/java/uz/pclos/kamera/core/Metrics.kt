@@ -38,6 +38,12 @@ data class StudySetup(
     val petThresholdS: Float = 3f,
 )
 
+private const val MAX_GROUND_SAMPLES = 400_000
+private const val MIN_PATH_M = 1.0
+private const val MAX_WALK_MS = 4.0
+private const val STANDING_MS = 0.25
+private const val SLOW_WALKER_MS = 1.0
+
 fun percentile(xs: List<Double>, p: Double): Double? {
     if (xs.isEmpty()) return null
     val s = xs.sorted()
@@ -107,6 +113,7 @@ class StudyMetrics(
         val cw = setup.crosswalk?.takeIf { it.ready }
         for (t in tracks) {
             if (t.isRider) continue
+            recordPath(t, now)
             val p = Pt(t.foot.x / w, t.foot.y / h)
             if (t.isPerson) {
                 if (cw != null) updatePed(t.id, p, now, cw)
@@ -292,6 +299,143 @@ class StudyMetrics(
         }
     }
 
+    // ---------------- Yer tekisligi: bo'y (m), yurish tezligi (m/s), transport tezligi ----------------
+    // Piksel yo'llar saqlanadi; sessiya oxirida bo'y chizig'idan yer tekisligi quriladi va metrga o'tkaziladi.
+
+    private val gpaths = HashMap<Int, ArrayList<DoubleArray>>()  // [t_s, u_px, v_px, h_px]
+    private val gIsPerson = HashMap<Int, Boolean>()
+    private var gSamples = 0
+    private val countedPeds = LinkedHashMap<Int, Triple<Long, String, String>>()  // trek -> (vaqt, yosh, jins)
+    private val countedVehs = LinkedHashMap<Int, Pair<Long, Int>>()                // trek -> (vaqt, sinf)
+    var ground: GroundPlane? = null; private set
+    var groundNote = ""
+    val heightsM = ArrayList<Double>()
+    val freeSpeeds = ArrayList<Double>()
+    val groundVehKmh = ArrayList<Double>()
+    private var slowCount = 0
+    private var pedWithSpeed = 0
+    private val pathsM = ArrayList<Double>()
+    private val depthShares = ArrayList<Double>()
+
+    private fun recordPath(t: Track, now: Long) {
+        if (gSamples >= MAX_GROUND_SAMPLES) return
+        gpaths.getOrPut(t.id) { ArrayList() }.add(doubleArrayOf(now / 1000.0, t.foot.x.toDouble(), t.foot.y.toDouble(), t.box.h.toDouble()))
+        gIsPerson[t.id] = t.isPerson
+        gSamples++
+    }
+
+    fun onPedestrianCounted(id: Int, t: Long, age: String, gender: String) { countedPeds[id] = Triple(t, age, gender) }
+    fun onVehicleCounted(id: Int, t: Long, cls: Int) { countedVehs[id] = t to cls }
+
+    /** Yer bo'ylab qadamlar: [dt, masofa_m, |dX|, |dR|]. */
+    private fun stepsM(gp: GroundPlane, path: List<DoubleArray>): List<DoubleArray> {
+        val out = ArrayList<DoubleArray>()
+        var prev: DoubleArray? = null  // [t, X, R]
+        for (p in path) {
+            val cur = gp.groundXY(p[1], p[2])
+            if (cur == null) { prev = null; continue }
+            if (prev != null && p[0] > prev[0]) {
+                val dx = cur[0] - prev[1]; val dr = cur[1] - prev[2]
+                out.add(doubleArrayOf(p[0] - prev[0], kotlin.math.hypot(dx, dr), kotlin.math.abs(dx), kotlin.math.abs(dr)))
+            }
+            prev = doubleArrayOf(p[0], cur[0], cur[1])
+        }
+        return out
+    }
+
+    /**
+     * Bo'y chizig'idan yer tekisligini quradi va sanalgan piyodalar uchun bo'y (m) va erkin yurish tezligini (m/s),
+     * transport uchun tezlikni (km/soat) hisoblaydi; piyoda_yurish.csv va transport_tezlik_yer.csv ni yozadi.
+     * [known] - [x1, y1, x2, y2] (0..1) va metr. Qaytaradi: trek -> (bo'y m, tezlik m/s).
+     */
+    fun finalizeGround(sp: StaturePrior, w: Int, h: Int, known: FloatArray?): Map<Int, Pair<Double?, Double?>> {
+        val a = sp.a ?: return emptyMap(); val b = sp.b ?: return emptyMap()
+        var f: Double? = null
+        var source = ""
+        if (known != null && known.size >= 5 && known[4] > 0f) {
+            f = GroundPlane.focalFromKnownDistance(a, b, w, h, known[0].toDouble() * w, known[1].toDouble() * h,
+                known[2].toDouble() * w, known[3].toDouble() * h, known[4].toDouble())
+            source = if (f != null) "ma'lum masofadan" else ""
+            if (f == null) groundNote = "ma'lum masofadan fokus yechilmadi (nuqtalar bir xil chuqurlikdami?); "
+        }
+        if (f == null) {
+            val tr = gpaths.filter { gIsPerson[it.key] == true && it.value.size >= 12 }.values.map { p -> p.map { doubleArrayOf(it[0], it[1], it[2]) } }
+            GroundPlane.focalFromTracks(a, b, w, h, tr)?.let { f = it.first; source = "${it.third} piyodadan yechildi" }
+        }
+        val gp = GroundPlane.fromLine(a, b, w, h, fPx = f, fSource = if (f != null) source else "65° taxmini") ?: run {
+            groundNote += "bo'y chizig'i yaroqsiz"; return emptyMap()
+        }
+        ground = gp
+        groundNote += "kamera ${"%.1f".format(Locale.US, gp.camHeightM)} m, ko'rish burchagi ${"%.0f".format(Locale.US, gp.fovDeg)}°, fokus: ${gp.fSource}" +
+            (if (f == null) " (kameraga qarab yurishdagi tezlik xato bo'lishi mumkin)" else "")
+        val res = HashMap<Int, Pair<Double?, Double?>>()
+        val pf = File(dir, "piyoda_yurish.csv")
+        val sb = StringBuilder("﻿vaqt,trek_id,yosh_guruhi,jins,boy_m,yurish_tezligi_m_s,ortacha_tezlik_m_s,yol_m,chuqurlik_ulushi,sekin\n")
+        for ((id, info) in countedPeds) {
+            val path = gpaths[id] ?: continue
+            if (path.size < 3) continue
+            val hs = path.mapNotNull { gp.heightM(it[2] / h, it[3]) }
+            val hm = if (hs.isNotEmpty()) StaturePrior.median(hs) else null
+            hm?.let { heightsM += it }
+            val st = stepsM(gp, path)
+            val len = st.sumOf { it[1] }; val time = st.sumOf { it[0] }
+            val xs = st.sumOf { it[2] }; val rs = st.sumOf { it[3] }
+            var free: Double? = null; var avgS: Double? = null; var share: Double? = null
+            if (time > 0 && len >= MIN_PATH_M && len / time in 0.0..MAX_WALK_MS) {
+                avgS = len / time
+                share = if (xs + rs > 0) rs / (xs + rs) else 0.0
+                val moving = st.filter { it[0] > 0 && it[1] / it[0] >= STANDING_MS }.map { it[1] / it[0] }
+                if (moving.isNotEmpty()) free = StaturePrior.median(moving).takeIf { it < MAX_WALK_MS }
+                pathsM += len; depthShares += share
+            }
+            free?.let { freeSpeeds += it; pedWithSpeed++; if (it < SLOW_WALKER_MS) slowCount++ }
+            res[id] = hm to (free ?: avgS)
+            sb.append(listOf(tsFmt.format(Date(info.first)), id, info.second, info.third, hm?.let { "%.2f".format(Locale.US, it) } ?: "",
+                free?.let { "%.2f".format(Locale.US, it) } ?: "", avgS?.let { "%.2f".format(Locale.US, it) } ?: "",
+                if (avgS != null) "%.1f".format(Locale.US, len) else "", share?.let { "%.2f".format(Locale.US, it) } ?: "",
+                if (free != null && free < SLOW_WALKER_MS) "ha" else "").joinToString(",")).append('\n')
+        }
+        pf.writeText(sb.toString())
+        val vb = StringBuilder("﻿vaqt,trek_id,turi,tezlik_km_soat,yol_m\n")
+        for ((id, info) in countedVehs) {
+            val path = gpaths[id] ?: continue
+            val st = stepsM(gp, path)
+            val len = st.sumOf { it[1] }; val time = st.sumOf { it[0] }
+            if (time <= 0 || len < MIN_PATH_M) continue
+            val kmh = len / time * 3.6
+            if (kmh <= 1.0 || kmh >= 200.0) continue
+            groundVehKmh += kmh
+            vb.append(listOf(tsFmt.format(Date(info.first)), id, Coco.vehicleName(info.second), "%.1f".format(Locale.US, kmh), "%.1f".format(Locale.US, len)).joinToString(",")).append('\n')
+        }
+        File(dir, "transport_tezlik_yer.csv").writeText(vb.toString())
+        return res
+    }
+
+    private fun groundSummary(): List<Pair<String, String>> {
+        val out = ArrayList<Pair<String, String>>()
+        val gp = ground
+        if (gp != null) {
+            out += "kamera_balandligi_m" to "%.1f".format(Locale.US, gp.camHeightM)
+            out += "kamera_korish_burchagi_daraja" to "%.1f".format(Locale.US, gp.fovDeg)
+            out += "kamera_fokus_manbasi" to gp.fSource
+            out += "piyoda_boyi_ortacha_m" to avg(heightsM)
+            out += "piyoda_yurish_tezligi_ortacha_m_s (yer tekisligi)" to avg(freeSpeeds)
+            out += "piyoda_yurish_tezligi_15%_m_s (yer tekisligi, HCM)" to pct(freeSpeeds, 15.0)
+            if (pedWithSpeed > 0) out += "sekin_yuruvchilar_ulushi (<1.0 m/s)" to "%.0f%%".format(Locale.US, 100.0 * slowCount / pedWithSpeed)
+            val v15 = percentile(freeSpeeds, 15.0)
+            val w85 = percentile(pathsM, 85.0)
+            if (v15 != null && v15 > 0 && w85 != null) {
+                out += "otish_uzunligi_85%_m (yer tekisligi)" to "%.1f".format(Locale.US, w85)
+                out += "HCM_piyoda_fazasi_s (uzunlik/15%-tezlik)" to "%.1f".format(Locale.US, w85 / v15)
+            }
+            if (depthShares.isNotEmpty()) out += "chuqurlik_ulushi_ortacha (0 = kalibrlashsiz aniq)" to avg(depthShares)
+            out += "transport_tezligi_ortacha_km_soat (yer tekisligi)" to avg(groundVehKmh)
+            out += "transport_tezligi_85%_km_soat (yer tekisligi, v85)" to pct(groundVehKmh, 85.0)
+        }
+        if (groundNote.isNotBlank()) out += "yer_tekisligi" to groundNote
+        return out
+    }
+
     fun forget(id: Int) {
         peds[id]?.let { if (!it.done && it.crossEnter != null) finishCrossing(id, it) }
         peds.remove(id); vehInCross.remove(id); pedInCross.remove(id)
@@ -321,7 +465,7 @@ class StudyMetrics(
     }
 
     /** Xulosa uchun asosiy qiymatlar. */
-    fun summary(): List<Pair<String, String>> = listOf(
+    fun summary(): List<Pair<String, String>> = groundSummary() + listOf(
         "kuzatilgan_otishlar_soni" to crossTimes.size.toString(),
         "kutish_ortacha_s" to avg(waits),
         "kutish_85%_s" to pct(waits, 85.0),

@@ -144,7 +144,7 @@ class VideoActivity : AppCompatActivity() {
         val t0 = startCal.timeInMillis
         val stamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date(t0))
         val dir = File(getExternalFilesDir(null), "PCLOS_Kamera/${cfg.safeSite}_${stamp}_video")
-        val an = Analyzer(det, attr, cfg, setup, dir, "video fayl: $fileName", cfg.fps)
+        val an = Analyzer(det, attr, cfg, setup, dir, "video fayl: $fileName", cfg.fps, tile = true, annotate = true)
         executor.execute {
             val r = MediaMetadataRetriever()
             val wall0 = SystemClock.elapsedRealtime()

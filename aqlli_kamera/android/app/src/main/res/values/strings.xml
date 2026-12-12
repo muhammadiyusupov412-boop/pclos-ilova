@@ -47,4 +47,7 @@
     <string name="video_progress">Tahlil: %1$d%% · %2$sx tezlikda · qoldi ~%3$d daq %4$d s</string>
     <string name="video_done">Tayyor! Natija saqlandi: %1$s. Bosh sahifadagi «Kuzatuvlar» dan ulashing.</string>
     <string name="video_cancelled">To\'xtatildi. Shu joygacha bo\'lgan natija saqlandi: %1$s</string>
+    <string name="known_label">Yerdagi ma\'lum masofa, m (SOZLASH: 4-chiziq) - tezlikni aniqlashtiradi, ixtiyoriy</string>
+    <string name="known_hint">masalan zebra uzunligi 14</string>
+    <string name="tile">Kamerada ham 2×2 bo\'lib aniqlash (uzoqdagi odamlar; ~5 barobar sekin). Video faylda doim yoqiq.</string>
 </resources>

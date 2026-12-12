@@ -8,28 +8,44 @@ fun interface AttrSource {
     fun classify(trackId: Int, box: Box): Attr?
 }
 
+/** Kadrdagi kesmaning rang imzosi (qayta tanish uchun; Android tomonda Bitmap dan). */
+fun interface AppearanceSource {
+    fun signature(box: Box): FloatArray?
+}
+
+/** Bir trekning yakuniy yosh/jins qarori. */
+data class AttrVerdict(val age: String, val gender: String, val ageConf: Float, val femaleProb: Float, val ageSource: String)
+
 /**
- * Shu kamera ko'rinishida kattalarning odatdagi bo'yi (quti balandligi) oyoq nuqtasining
- * y koordinatasiga qarab qanday o'zgarishini o'rganadi (perspektiva). Odam shu joydagi
- * odatdagi bo'ydan ancha past bo'lsa - bola bo'lishi ehtimoli katta.
+ * Yosh/jins qarori (Python nusxasida o'lchab tanlangan, chorraha-py attr.py):
+ *  - jins: eng yirik 2 kesimning "ayol" ehtimoli o'rtachasi, chegara 0.5;
+ *    eng yirik kesim 60 px dan kichik bo'lsa - "noaniq" (u yerda model ~63 % aniq, ya'ni taxmin qiladi);
+ *    95 ta haqiqiy trekda: aniqlik 86 % (ilovaning eski usuli 82 %).
+ *  - yosh: model ehtimollari o'rtachasi (model yosh boshi zaif; bola bo'y geometriyasidan tuzatiladi).
  */
-class HeightReference(private val bins: Int = 16, private val keep: Int = 300, private val minCount: Int = 25) {
-    private val data = Array(bins) { ArrayList<Float>() }
-    private fun bin(y: Float) = (y * bins).toInt().coerceIn(0, bins - 1)
+object AttrDecide {
+    const val GENDER_TOP_K = 2
+    const val MIN_TRUST_HEIGHT_PX = 60f
+    const val GENDER_THRESHOLD = 0.5f
 
-    fun add(footY: Float, h: Float) {
-        val d = data[bin(footY)]
-        d.add(h); if (d.size > keep) d.removeAt(0)
-    }
+    class Sample(val a: Attr, val cropH: Float)
 
-    /** Shu y dagi odatdagi bo'y (median); ma'lumot yetarli bo'lmasa null. */
-    fun ref(footY: Float): Float? {
-        val b = bin(footY)
-        var pool = data[b].toList()
-        if (pool.size < minCount) pool = pool + data.getOrElse(b - 1) { arrayListOf() } + data.getOrElse(b + 1) { arrayListOf() }
-        if (pool.size < minCount) return null
-        val s = pool.sorted()
-        return s[s.size / 2]
+    fun decide(samples: List<Sample>): AttrVerdict {
+        if (samples.isEmpty()) return AttrVerdict("noaniq", "noaniq", 0f, Float.NaN, "")
+        val c = samples.map { it.a.child }.average().toFloat()
+        val ad = samples.map { it.a.adult }.average().toFloat()
+        val e = samples.map { it.a.elderly }.average().toFloat()
+        val best = maxOf(c, ad, e)
+        val age = when (best) { c -> "bola"; e -> "keksa"; else -> "kattalar" }
+        val total = c + ad + e
+        val top = samples.sortedByDescending { it.cropH }.take(GENDER_TOP_K)
+        val f = top.map { it.a.female }.average().toFloat()
+        val gender = when {
+            samples.maxOf { it.cropH } < MIN_TRUST_HEIGHT_PX -> "noaniq"
+            f >= GENDER_THRESHOLD -> "ayol"
+            else -> "erkak"
+        }
+        return AttrVerdict(age, gender, if (total > 0) best / total else 0f, f, "model")
     }
 }
 
@@ -40,19 +56,22 @@ class HeightReference(private val bins: Int = 16, private val keep: Int = 300, p
 class CountingEngine(
     lines: List<CountLine>,
     private val log: SessionLog,
-    private val attrSamples: Int = 8,
-    private val minCropHeightPx: Float = 36f,
+    private val attrSamples: Int = 5,
+    private val minCropHeightPx: Float = 40f,
     private val maxAttrPerFrame: Int = 3,
     maxAgeFrames: Int = 30,
     study: StudySetup? = null,
+    /** Yerdagi ma'lum masofa: [x1, y1, x2, y2] (0..1) va metr - tezlikni aniq hisoblash uchun. */
+    private val knownDistance: FloatArray? = null,
 ) {
     val tracker = Tracker(maxAgeFrames = maxAgeFrames)
     private val counters = lines.map { LineCounter(it) }
-    private class Sample(val a: Attr, val weight: Float)
-    private val attrs = HashMap<Int, MutableList<Sample>>()
-    val heights = HeightReference()
-    /** Trek bo'yining shu joydagi odatdagi bo'yga nisbati (bir necha kadrdagi eng kattasi). */
-    private val heightRatio = HashMap<Int, MutableList<Float>>()
+    private val attrs = HashMap<Int, MutableList<AttrDecide.Sample>>()
+    /** Bo'y geometriyasi (bola) va yer tekisligi uchun. */
+    val stature = StaturePrior()
+    private var lastFit = 0
+    private var frameW = 0
+    private var frameH = 0
     /** Piyoda hodisasi yakuniy yozilganda chaqiriladi: (trek id, yosh, jins). */
     var onPedestrianLogged: ((Int, String, String) -> Unit)? = null
     private val lastSampleFrame = HashMap<Int, Int>()
@@ -67,44 +86,16 @@ class CountingEngine(
 
     fun attrResult(trackId: Int): Pair<String, String>? {
         val list = attrs[trackId].orEmpty()
-        if (list.isEmpty() && ratioOf(trackId) == null) return null
-        return decide(trackId).let { it.first to it.second }
+        val st = stature.verdictFor(trackId)
+        if (list.isEmpty() && !(st.reliable && st.age == "bola")) return null
+        return verdict(trackId).let { it.age to it.gender }
     }
 
-    /** Bo'y nisbati: kamida 3 ta o'lchov bo'lsa, 80-foizli qiymati (to'silib qolgan kadrlar ta'sirini kamaytiradi). */
-    fun ratioOf(trackId: Int): Float? = heightRatio[trackId]?.takeIf { it.size >= 3 }?.sorted()?.let { it[(it.size * 0.8).toInt().coerceAtMost(it.size - 1)] }
-
-    /** (yosh guruhi, jins, ishonch) */
-    private fun decide(trackId: Int): Triple<String, String, Float> {
-        val list = attrs[trackId].orEmpty()
-        val ratio = ratioOf(trackId)
-        if (list.isEmpty()) {
-            // model ishlamagan (odam juda kichik), lekin bo'yi ancha past bo'lsa - bola
-            return if (ratio != null && ratio < CHILD_RATIO) Triple("bola", "noaniq", 0.5f) else Triple("noaniq", "noaniq", 0f)
-        }
-        val ws = list.sumOf { it.weight.toDouble() }.toFloat()
-        fun wavg(f: (Attr) -> Float) = list.sumOf { (f(it.a) * it.weight).toDouble() }.toFloat() / ws
-        val c = wavg { it.child }; val a = wavg { it.adult }; val e = wavg { it.elderly }; val f = wavg { it.female }
-        var (age, conf) = listOf("bola" to c, "kattalar" to a, "keksa" to e).maxByOrNull { it.second }!!
-        val sum = c + a + e
-        conf = if (sum > 0) conf / sum else 0f
-        if (ratio != null) {
-            if (ratio < CHILD_RATIO && age != "bola") { age = "bola"; conf = 0.6f }
-            else if (ratio > ADULT_RATIO && age == "bola" && c < 0.8f) { age = if (e > a) "keksa" else "kattalar"; conf = 0.6f }
-        }
-        val gender = when {
-            f >= 0.55f -> "ayol"
-            f <= 0.45f -> "erkak"
-            else -> "noaniq"
-        }
-        return Triple(age, gender, conf)
-    }
-
-    companion object {
-        /** Shu joydagi odatdagi bo'yning 72 % idan past - bola. */
-        const val CHILD_RATIO = 0.72f
-        /** 85 % dan baland - bola emas. */
-        const val ADULT_RATIO = 0.85f
+    /** Model qarori + bo'y geometriyasi (ishonchli bo'lsa va "bola" desa - bola). */
+    private fun verdict(trackId: Int): AttrVerdict {
+        val v = AttrDecide.decide(attrs[trackId].orEmpty())
+        val st = stature.verdictFor(trackId)
+        return if (st.reliable && st.age == "bola" && v.age != "bola") v.copy(age = "bola", ageConf = 0.9f, ageSource = "geometriya") else v
     }
 
     /**
@@ -112,26 +103,34 @@ class CountingEngine(
      * @param w,h kadr o'lchami (aylantirilgandan keyin)
      * @param attr atribut manbai (null bo'lsa yosh aniqlanmaydi)
      */
-    fun process(dets: List<Detection>, frame: Int, w: Int, h: Int, nowMs: Long, attr: AttrSource?) {
-        val dead = tracker.update(dets, frame)
+    fun process(dets: List<Detection>, frame: Int, w: Int, h: Int, nowMs: Long, attr: AttrSource?, app: AppearanceSource? = null) {
+        frameW = w; frameH = h
+        val dead = tracker.update(dets, frame, app?.let { a -> dets.map { a.signature(it.box) } })
         var attrBudget = maxAttrPerFrame
         for (t in tracker.tracks) {
             if (t.lastFrame != frame || !tracker.confirmed(t)) continue
-            // bo'y: perspektivani o'rganish va trek nisbatini yangilash (kadr chetiga tegmagan odamlar)
-            if (t.isPerson && !t.isRider && t.box.y1 > 2 && t.box.y2 < h - 2 && t.box.h >= 20f) {
-                val fy = t.box.y2 / h; val nh = t.box.h / h
-                heights.ref(fy)?.let { r -> heightRatio.getOrPut(t.id) { ArrayList() }.apply { add(nh / r); if (size > 60) removeAt(0) } }
-                if ((frame + t.id) % 5 == 0) heights.add(fy, nh)
+            // bo'y kuzatuvi (geometriya): kadr chetiga tegib turgan quti kesilgan bo'lishi mumkin
+            if (t.isPerson && !t.isRider) {
+                val bx = t.box
+                val clipped = bx.x1 <= 1f || bx.y1 <= 1f || bx.x2 >= w - 1f || bx.y2 >= h - 1f
+                stature.observe(t.id, bx.y2 / h, bx.h / h, clipped)
             }
-            // atribut namunasi
+            // atribut namunasi: 5 ta to'lgach ham kattaroq kesma uchrasa eng kichigi almashtiriladi
+            // (odam kameraga yaqinlashsa namunalar yaxshilanadi; o'lchangan: 84 % -> 89 %)
             if (attr != null && t.isPerson && !t.isRider && attrBudget > 0) {
                 val list = attrs.getOrPut(t.id) { ArrayList() }
                 val since = frame - (lastSampleFrame[t.id] ?: -100)
-                if (list.size < attrSamples && since >= 2) {
+                val room = list.size < attrSamples
+                val better = !room && list.isNotEmpty() && t.box.h > list.minOf { it.cropH }
+                if ((room || better) && since >= 3) {
                     lastSampleFrame[t.id] = frame
                     if (t.box.h < minCropHeightPx) attrSmall++
                     else {
-                        attr.classify(t.id, t.box)?.let { list.add(Sample(it, minOf(t.box.h, 240f) / 120f)); attrRuns++ }
+                        attr.classify(t.id, t.box)?.let { a ->
+                            attrRuns++
+                            val s = AttrDecide.Sample(a, t.box.h)
+                            if (room) list.add(s) else list[list.indices.minByOrNull { list[it].cropH }!!] = s
+                        }
                         attrBudget--
                     }
                 }
@@ -146,9 +145,12 @@ class CountingEngine(
                     pending.add(ev to t.id)
                 } else {
                     log.add(CountEvent(nowMs, t.id, "transport", Coco.vehicleName(t.cls), "", 1f, cr.line, cr.direction))
+                    metrics?.onVehicleCounted(t.id, nowMs, t.cls)
                 }
             }
         }
+        // bo'y chizig'ini vaqti-vaqti bilan qayta moslash (jonli qarorlar uchun; yakuniysi flush da)
+        if (frame - lastFit >= 300) { lastFit = frame; stature.fit() }
         metrics?.update(tracker.tracks.filter { it.lastFrame == frame && tracker.confirmed(it) }, w, h, nowMs)
         val deadIds = dead.map { it.id }.toSet()
         finalize(deadIds, force = false, withAttr = attr != null)
@@ -162,18 +164,47 @@ class CountingEngine(
             // trek tugaguncha kutiladi: ko'proq namuna va bo'y o'lchovi to'planadi
             val done = force || id in deadIds
             if (!done) continue
-            val (age, gender, conf) = decide(id)
-            log.add(ev.copy(category = age, gender = gender, confidence = conf))
-            onPedestrianLogged?.invoke(id, age, gender)
+            val v = verdict(id)
+            val st = stature.verdictFor(id)
+            log.add(ev.copy(category = v.age, gender = v.gender, confidence = v.ageConf, femaleProb = v.femaleProb,
+                ageSource = v.ageSource, statureRatio = if (st.reliable) st.ratio else Double.NaN))
+            metrics?.onPedestrianCounted(id, ev.timeMs, v.age, v.gender)
+            onPedestrianLogged?.invoke(id, v.age, v.gender)
             it.remove()
         }
-        for (id in deadIds) { attrs.remove(id); heightRatio.remove(id) }
+        for (id in deadIds) attrs.remove(id)
     }
 
     /** Kuzatuv to'xtatilganda: kutilayotgan barcha piyoda hodisalarini yozish. */
     fun flush() {
         metrics?.flush()
         finalize(emptySet(), force = true, withAttr = true)
+        applyStatureAndGround()
         log.writeIntervals()
+    }
+
+    /**
+     * Sessiya oxirida: bo'y chizig'ini barcha piyodalar bo'yicha qayta moslab, yoshni qayta ko'rib chiqadi
+     * (faqat "bola" tomonga) va yer tekisligidan bo'y (m) va yurish tezligini (m/s) hodisalarga yozadi.
+     */
+    private fun applyStatureAndGround() {
+        val ok = stature.fit()
+        val ground = if (ok && frameW > 0) metrics?.finalizeGround(stature, frameW, frameH, knownDistance) else {
+            metrics?.groundNote = if (stature.suspect) stature.suspectReason else "bo'y chizig'i moslanmadi (treklar=${stature.nTracks})"
+            null
+        }
+        log.revise { e ->
+            if (e.obj != "piyoda") return@revise e
+            var out = e
+            if (ok) {
+                val st = stature.verdictFor(e.trackId)
+                if (st.reliable) {
+                    out = out.copy(statureRatio = st.ratio)
+                    if (st.age == "bola" && out.category != "bola") out = out.copy(category = "bola", ageSource = "geometriya")
+                }
+            }
+            ground?.get(e.trackId)?.let { (hm, sp) -> out = out.copy(heightM = hm, speedMs = sp) }
+            out
+        }
     }
 }

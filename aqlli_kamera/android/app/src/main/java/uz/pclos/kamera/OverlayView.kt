@@ -41,7 +41,7 @@ class OverlayView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? =
     private val zoneStroke = Paint().apply { style = Paint.Style.STROKE; strokeWidth = 4f; isAntiAlias = true }
     private val dot = Paint().apply { color = Color.WHITE; isAntiAlias = true }
     private val panel = Paint().apply { color = Color.argb(150, 0, 0, 0) }
-    private val lineColors = intArrayOf(Color.rgb(255, 230, 0), Color.rgb(0, 200, 255), Color.rgb(255, 80, 200))
+    private val lineColors = intArrayOf(Color.rgb(255, 230, 0), Color.rgb(0, 200, 255), Color.rgb(255, 80, 200), Color.rgb(160, 255, 160))
 
     private fun scale() = minOf(width.toFloat() / frameW, height.toFloat() / frameH)
     private fun offX() = (width - frameW * scale()) / 2

@@ -20,6 +20,10 @@ data class RunConfig(
     val crosswalkLenM: Float?,
     val speedDistM: Float?,
     val meta: LinkedHashMap<String, String>,
+    /** 4-chiziq (yerdagi ma'lum masofa) uzunligi, m. */
+    val knownDistM: Float? = null,
+    /** Kadrni 2x2 bo'lib aniqlash. */
+    val tile: Boolean = false,
 ) {
     companion object {
         const val MODE_BOTH = 0
@@ -35,6 +39,8 @@ data class RunConfig(
             recordVideo = i.getBooleanExtra("video", false),
             crosswalkLenM = i.getFloatExtra("cwlen", 0f).takeIf { it > 0f },
             speedDistM = i.getFloatExtra("spdist", 0f).takeIf { it > 0f },
+            knownDistM = i.getFloatExtra("known", 0f).takeIf { it > 0f },
+            tile = i.getBooleanExtra("tile", false),
             meta = LinkedHashMap<String, String>().apply {
                 val keys = i.getStringArrayExtra("metaKeys") ?: emptyArray()
                 val vals = i.getStringArrayExtra("metaVals") ?: emptyArray()
@@ -47,6 +53,7 @@ data class RunConfig(
         i.putExtra("site", site); i.putExtra("interval", intervalMin); i.putExtra("fps", fps)
         i.putExtra("conf", conf); i.putExtra("mode", mode); i.putExtra("video", recordVideo)
         i.putExtra("cwlen", crosswalkLenM ?: 0f); i.putExtra("spdist", speedDistM ?: 0f)
+        i.putExtra("known", knownDistM ?: 0f); i.putExtra("tile", tile)
         i.putExtra("metaKeys", meta.keys.toTypedArray()); i.putExtra("metaVals", meta.values.toTypedArray())
     }
 
@@ -59,10 +66,12 @@ class SiteSetup(private val ctx: Context, private val site: String, private val 
     val pedLine = CountLine("1-chiziq (piyoda)", Pt(0.1f, 0.6f), Pt(0.9f, 0.6f), CountLine.Target.PEDESTRIAN)
     val vehLine = CountLine("2-chiziq (transport)", Pt(0.45f, 0.1f), Pt(0.45f, 0.9f), CountLine.Target.VEHICLE)
     val speedLine = CountLine("3-chiziq (tezlik)", Pt(0f, 0f), Pt(0f, 0f), CountLine.Target.VEHICLE)
+    /** 4-chiziq: yerdagi ma'lum masofa (sanash uchun emas, faqat o'lchov). */
+    val knownLine = CountLine("4-chiziq (ma'lum masofa)", Pt(0f, 0f), Pt(0f, 0f), CountLine.Target.PEDESTRIAN)
     val crosswalk = Zone("O'tish joyi", emptyList(), Zone.Kind.CROSSWALK)
     val wait1 = Zone("Kutish 1", emptyList(), Zone.Kind.WAIT)
     val wait2 = Zone("Kutish 2", emptyList(), Zone.Kind.WAIT)
-    private val allLines = listOf(pedLine, vehLine, speedLine)
+    private val allLines = listOf(pedLine, vehLine, speedLine, knownLine)
     private val allZones = listOf(crosswalk, wait1, wait2)
 
     private val prefs = ctx.getSharedPreferences("setup_$site", Context.MODE_PRIVATE)
@@ -75,9 +84,17 @@ class SiteSetup(private val ctx: Context, private val site: String, private val 
     fun visibleLines(): List<CountLine> = buildList {
         if (mode != RunConfig.MODE_VEH) add(pedLine)
         if (mode != RunConfig.MODE_PED) { add(vehLine); if (speedLineSet()) add(speedLine) }
+        if (knownLine.a != knownLine.b) add(knownLine)
     }
 
-    fun countLines(): List<CountLine> = visibleLines().filter { it !== speedLine }
+    fun countLines(): List<CountLine> = visibleLines().filter { it !== speedLine && it !== knownLine }
+
+    /** [x1, y1, x2, y2, metr] - 4-chiziq chizilgan va uzunligi kiritilgan bo'lsa. */
+    fun knownDistance(cfg: RunConfig): FloatArray? {
+        val m = cfg.knownDistM ?: return null
+        if (knownLine.a == knownLine.b) return null
+        return floatArrayOf(knownLine.a.x, knownLine.a.y, knownLine.b.x, knownLine.b.y, m)
+    }
 
     fun visibleZones(): List<Zone> = when (mode) {
         RunConfig.MODE_VEH -> emptyList()
@@ -132,13 +149,18 @@ class SiteSetup(private val ctx: Context, private val site: String, private val 
                 overlay.lines = visibleLines(); overlay.startLine(speedLine)
             }
         }
+        items += "4-chiziq: yerdagi ma'lum masofa (kameradan uzoqlashadigan yo'nalishda)" to {
+            if (knownLine.a == knownLine.b) { knownLine.a = Pt(0.5f, 0.55f); knownLine.b = Pt(0.5f, 0.85f) }
+            overlay.lines = visibleLines(); overlay.startLine(knownLine)
+        }
         if (mode != RunConfig.MODE_VEH) {
             items += "O'tish joyi zonasi (4 burchak)" to { overlay.zones = allZones; overlay.startZone(crosswalk) }
             items += "Kutish joyi 1 (4 burchak)" to { overlay.zones = allZones; overlay.startZone(wait1) }
             items += "Kutish joyi 2 (4 burchak)" to { overlay.zones = allZones; overlay.startZone(wait2) }
         }
-        items += "Zonalar va 3-chiziqni o'chirish" to {
+        items += "Zonalar, 3- va 4-chiziqni o'chirish" to {
             allZones.forEach { it.pts = emptyList() }; speedLine.a = Pt(0f, 0f); speedLine.b = Pt(0f, 0f)
+            knownLine.a = Pt(0f, 0f); knownLine.b = Pt(0f, 0f)
             save(); onChange()
         }
         items.forEachIndexed { i, (t, _) -> m.menu.add(0, i, i, t) }

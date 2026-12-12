@@ -3,6 +3,7 @@ package uz.pclos.kamera
 import android.graphics.Bitmap
 import android.os.Build
 import uz.pclos.kamera.core.AttrSource
+import uz.pclos.kamera.core.AppearanceSource
 import uz.pclos.kamera.core.Coco
 import uz.pclos.kamera.core.CountingEngine
 import uz.pclos.kamera.core.SessionLog
@@ -21,10 +22,30 @@ class Analyzer(
     val dir: File,
     private val source: String,
     private val processFps: Int,
+    /** Kadrni 2x2 bo'lib aniqlash (uzoqdagi odamlar). */
+    private val tile: Boolean = cfg.tile,
+    /** Belgilangan videoni yozish (video fayl tahlilida). */
+    private val annotate: Boolean = false,
 ) {
     val log = SessionLog(dir, cfg.intervalMin)
     val engine = CountingEngine(setup.countLines().map { it.copy() }, log,
-        maxAgeFrames = maxOf(10, processFps * 3), study = setup.study(cfg))
+        maxAgeFrames = maxOf(10, processFps * 3), study = setup.study(cfg), knownDistance = setup.knownDistance(cfg))
+    private var video: AnnotatedVideo? = null
+    private var videoFailed: String? = null
+    private val sigPx = IntArray(uz.pclos.kamera.core.Appearance.GW * uz.pclos.kamera.core.Appearance.GH)
+
+    /** Rang imzosi: kesma 6x9 ga kichraytiriladi (qayta tanish uchun). */
+    private fun signature(bmp: Bitmap, box: uz.pclos.kamera.core.Box): FloatArray? {
+        val x1 = box.x1.toInt().coerceIn(0, bmp.width - 1); val y1 = box.y1.toInt().coerceIn(0, bmp.height - 1)
+        val x2 = box.x2.toInt().coerceIn(x1 + 1, bmp.width); val y2 = box.y2.toInt().coerceIn(y1 + 1, bmp.height)
+        if (x2 - x1 < 4 || y2 - y1 < 6) return null
+        val sub = Bitmap.createBitmap(bmp, x1, y1, x2 - x1, y2 - y1)
+        val sm = Bitmap.createScaledBitmap(sub, uz.pclos.kamera.core.Appearance.GW, uz.pclos.kamera.core.Appearance.GH, true)
+        sm.getPixels(sigPx, 0, sm.width, 0, 0, sm.width, sm.height)
+        if (sm !== sub) sm.recycle()
+        if (sub !== bmp) sub.recycle()
+        return uz.pclos.kamera.core.Appearance.fromPixels(sigPx)
+    }
     private var frame = 0
     /** Har bir piyodaning eng yirik ko'ringan kesmasi (tekshirish uchun saqlanadi). */
     private val bestCrop = HashMap<Int, Pair<Float, Bitmap>>()
@@ -70,16 +91,16 @@ class Analyzer(
         lastMs = nowMs
         frame++
         if (bg == null) captureBackground(bmp)
-        val dets = filterDets(detector.detect(bmp))
+        val dets = filterDets(if (tile) detector.detectTiled(bmp, 2) else detector.detect(bmp))
         val a = if (cfg.mode == RunConfig.MODE_VEH) null else attr
         engine.process(dets, frame, bmp.width, bmp.height, nowMs, a?.let { c -> AttrSource { id, box ->
             c.classify(bmp, box).also { if (it != null) runCatching { keepCrop(id, bmp, box) } }
-        } })
+        } }, AppearanceSource { box -> signature(bmp, box) })
         if (bestCrop.isNotEmpty()) {
             val alive = engine.tracker.tracks.mapTo(HashSet()) { it.id }
             bestCrop.keys.filter { it !in alive }.forEach { bestCrop.remove(it)?.second?.recycle() }
         }
-        return engine.tracker.tracks.filter { it.lastFrame == frame && engine.tracker.confirmed(it) }
+        val items = engine.tracker.tracks.filter { it.lastFrame == frame && engine.tracker.confirmed(it) }
             .filter { cfg.mode != RunConfig.MODE_PED || it.isPerson }
             .map { t ->
                 val label = if (t.isPerson) {
@@ -88,6 +109,23 @@ class Analyzer(
                 } else "#${t.id} ${Coco.vehicleName(t.cls)}"
                 OverlayView.Item(t.box, label, t.isPerson)
             }
+        if (annotate && videoFailed == null) runCatching {
+            val v = video ?: AnnotatedVideo(File(dir, "belgilangan.mp4"), bmp.width, bmp.height, processFps).also { video = it }
+            v.write(bmp, items, setup.visibleLines(), headerLines(), (nowMs - startMs) * 1000)
+        }.onFailure { videoFailed = it.message ?: it.javaClass.simpleName; runCatching { video?.close() }; video = null }
+        return items
+    }
+
+    private fun headerLines(): List<String> {
+        val t = log.totals
+        val out = ArrayList<String>()
+        out += ts.format(Date(lastMs))
+        if (cfg.mode != RunConfig.MODE_VEH) {
+            val ped = SessionLog.AGE_GROUPS.map { t["piyoda:$it"] ?: 0 }
+            out += "Piyoda ${ped.sum()}: bola ${ped[0]}, kattalar ${ped[1]}, keksa ${ped[2]} | erkak ${t["jins:erkak"] ?: 0}, ayol ${t["jins:ayol"] ?: 0}"
+        }
+        if (cfg.mode != RunConfig.MODE_PED) out += "Transport ${SessionLog.VEHICLES.sumOf { t["transport:$it"] ?: 0 }}"
+        return out
     }
 
     fun stats(): List<String> {
@@ -99,6 +137,7 @@ class Analyzer(
             out += "  erkak ${t["jins:erkak"] ?: 0}, ayol ${t["jins:ayol"] ?: 0}, jinsi ? ${t["jins:noaniq"] ?: 0}"
             out += if (attr == null) "Yosh/jins modeli YUKLANMADI: ${AttrClassifier.lastError ?: "fayl yo'q"}"
             else "  yosh/jins tahlili: ${engine.attrRuns} marta, juda kichik odam: ${engine.attrSmall}"
+            out += if (engine.stature.ready) "  bo'y chizig'i tayyor (bola geometriyadan)" else "  bo'y chizig'i o'rganilmoqda: ${engine.stature.nTracks}/12 piyoda"
         }
         if (cfg.mode != RunConfig.MODE_PED) {
             val veh = SessionLog.VEHICLES.associateWith { t["transport:$it"] ?: 0 }
@@ -159,7 +198,11 @@ class Analyzer(
         cfg.speedDistM?.let { add("tezlik_chiziqlari_masofasi_m" to it.toString()) }
         cfg.meta.forEach { (k, v) -> if (v.isNotBlank()) add(k to v) }
         add("yosh_jins_modeli" to (attr?.name ?: "yo'q"))
-        add("aniqlash_modeli" to "YOLO11n (COCO), 416 px")
+        add("aniqlash_modeli" to "YOLO11n (COCO), 416 px" + if (tile) ", 2x2 bo'laklab" else "")
+        add("kuzatuvchi" to "Venger usuli + rang imzosi (qayta tanish)")
+        add("yosh_bo'y_geometriyasi" to "bola: bo'y nisbati <= ${engine.stature.childRatio} (~1.46 m)")
+        setup.knownDistance(cfg)?.let { add("ma'lum_masofa_m" to it[4].toString()) }
+        if (annotate) add("belgilangan_video" to (videoFailed?.let { "yozilmadi: $it" } ?: "belgilangan.mp4"))
         add("qurilma" to "${Build.MANUFACTURER} ${Build.MODEL}")
     }
 
@@ -171,6 +214,7 @@ class Analyzer(
 
     /** Kuzatuv tugaganda: barcha fayllarni yozadi. */
     fun finish() {
+        runCatching { video?.close() }; video = null
         engine.flush()
         bestCrop.values.forEach { it.second.recycle() }; bestCrop.clear()
         val end = lastMs

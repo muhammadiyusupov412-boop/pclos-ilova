@@ -32,6 +32,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var site: EditText
     private lateinit var interval: EditText
     private lateinit var video: CheckBox
+    private lateinit var tile: CheckBox
+    private lateinit var known: EditText
     private lateinit var fps: Spinner
     private lateinit var conf: Spinner
     private lateinit var mode: Spinner
@@ -64,6 +66,8 @@ class MainActivity : AppCompatActivity() {
         site = findViewById(R.id.site)
         interval = findViewById(R.id.interval)
         video = findViewById(R.id.video)
+        tile = findViewById(R.id.tile)
+        known = findViewById(R.id.known)
         fps = spinner(R.id.fps, listOf("5 kadr/s (tejamkor)", "10 kadr/s (tavsiya)", "15 kadr/s (aniq)"))
         conf = spinner(R.id.conf, listOf("0.25 (ko'proq topadi)", "0.35 (tavsiya)", "0.45 (kamroq xato)"))
         mode = spinner(R.id.mode, listOf("Piyoda va transport (birga)", "Faqat piyodalar", "Faqat transport"))
@@ -85,6 +89,7 @@ class MainActivity : AppCompatActivity() {
         lanes.setText(p.getString("lanes", ""))
         cwLen.setText(p.getString("cwlen", ""))
         spDist.setText(p.getString("spdist", ""))
+        known.setText(p.getString("known", ""))
         findViewById<Button>(R.id.btnGo).setOnClickListener { pendingVideo = false; go() }
         findViewById<Button>(R.id.btnVideo).setOnClickListener { pendingVideo = true; go() }
         gps.setOnCheckedChangeListener { _, on -> if (on) requestLocation() else { location = null; gpsText.text = "" } }
@@ -118,6 +123,8 @@ class MainActivity : AppCompatActivity() {
             crosswalkLenM = num(cwLen),
             speedDistM = num(spDist),
             meta = meta,
+            knownDistM = num(known),
+            tile = tile.isChecked,
         )
     }
 
@@ -129,7 +136,7 @@ class MainActivity : AppCompatActivity() {
         getPreferences(MODE_PRIVATE).edit().putString("site", site.text.toString())
             .putInt("mode", mode.selectedItemPosition).putInt("control", control.selectedItemPosition)
             .putString("lanes", lanes.text.toString()).putString("cwlen", cwLen.text.toString())
-            .putString("spdist", spDist.text.toString()).apply()
+            .putString("spdist", spDist.text.toString()).putString("known", known.text.toString()).apply()
         val target = if (pendingVideo) VideoActivity::class.java else CountActivity::class.java
         startActivity(Intent(this, target).also { config().put(it) })
     }
@@ -193,8 +200,8 @@ class MainActivity : AppCompatActivity() {
     private fun zip(d: File): File {
         val out = File(cacheDir, "${d.name}.zip")
         ZipOutputStream(out.outputStream()).use { z ->
-            d.listFiles()?.filter { it.isFile }?.forEach { f ->
-                z.putNextEntry(ZipEntry(f.name)); f.inputStream().use { it.copyTo(z) }; z.closeEntry()
+            d.walkTopDown().filter { it.isFile }.forEach { f ->
+                z.putNextEntry(ZipEntry(f.relativeTo(d).path)); f.inputStream().use { it.copyTo(z) }; z.closeEntry()
             }
         }
         return out

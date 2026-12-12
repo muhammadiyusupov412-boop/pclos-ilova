@@ -99,28 +99,127 @@ class CoreTest {
 }
 
 class HeightTest {
+    /** Perspektivali sahna: 1.70 m odamning normallangan balandligi h = K*(y - Y0). */
+    private val K = 0.9; private val Y0 = 0.1
+
     @Test
-    fun shortPersonIsChild() {
+    fun statureFindsChild() {
+        val sp = StaturePrior()
+        val heights = (0 until 20).map { 1.70 + 0.07 * kotlin.math.sin(it * 1.7) } + listOf(1.20)
+        for ((id, H) in heights.withIndex()) {
+            for (k in 0 until 30) {
+                val y = 0.4 + 0.5 * k / 29.0
+                sp.observe(id, y.toFloat(), (K * (y - Y0) * H / 1.70).toFloat(), false)
+            }
+        }
+        assertTrue("fit ${sp.fitQuality} ${sp.suspectReason}", sp.fit())
+        assertEquals("trek-ichi", sp.fitMethod)
+        assertEquals("bola", sp.verdictFor(20).age)
+        for (id in 0 until 20) assertEquals("id $id", "kattalar", sp.verdictFor(id).age)
+        assertTrue("ratio ${sp.verdictFor(20).ratio}", sp.verdictFor(20).ratio in 0.66..0.75)
+    }
+
+    @Test
+    fun groundPlaneMetric() {
+        val W = 1280; val Hh = 960; val f = 1000.0; val hc = 6.0; val v0 = 100.0
+        val a = 1.70 / hc; val b = -a * v0 / Hh
+        fun px(X: Double, R: Double) = doubleArrayOf(W / 2.0 + X * f / R, v0 + f * hc / R)
+        val gp = GroundPlane.fromLine(a, b, W, Hh, fPx = f)!!
+        assertEquals(6.0, gp.camHeightM, 1e-6)
+        val p1 = px(-2.0, 15.0); val p2 = px(3.0, 25.0)
+        val (d, _) = gp.distanceM(p1[0], p1[1], p2[0], p2[1])!!
+        assertEquals(kotlin.math.hypot(5.0, 10.0), d, 1e-6)
+        val fk = GroundPlane.focalFromKnownDistance(a, b, W, Hh, p1[0], p1[1], p2[0], p2[1], kotlin.math.hypot(5.0, 10.0))!!
+        assertEquals(f, fk, 1.0)
+        // 1.20 m odamning bo'yi
+        val p = px(0.0, 12.0)
+        assertEquals(1.20, gp.heightM(p[1] / Hh, 1.20 * f / 12.0)!!, 1e-6)
+        // piyodalar to'plamidan fokus: har xil yo'nalishda 1.3 m/s yurganlar
+        val tracks = (0 until 16).map { k ->
+            val ang = Math.PI * k / 16
+            val vx = 1.3 * kotlin.math.cos(ang); val vr = 1.3 * kotlin.math.sin(ang)
+            (0 until 60).map { i -> val t = i * 0.1; val q = px(-3.0 + vx * t, 14.0 + vr * t); doubleArrayOf(t, q[0], q[1]) }
+        }
+        val r = GroundPlane.focalFromTracks(a, b, W, Hh, tracks)!!
+        assertEquals("f ${r.first}", f, r.first, 30.0)
+    }
+}
+
+class EngineGeometryTest {
+    @Test
+    fun childFromGeometryAndSpeed() {
         val dir = java.nio.file.Files.createTempDirectory("pclos").toFile()
         val log = SessionLog(dir, 15)
-        val line = CountLine("p", Pt(0.6f, 0.5f), Pt(1f, 0.5f), CountLine.Target.PEDESTRIAN)
-        val eng = CountingEngine(listOf(line), log)
-        val logged = HashMap<Int, String>()
-        eng.onPedestrianLogged = { id, age, _ -> logged[id] = age }
-        val W = 1000; val H = 1000; val t0 = 1_700_000_000_000L
-        for (f in 0 until 120) {
-            val dets = ArrayList<Detection>()
-            // 5 ta katta odam turibdi (bo'yi 100 px, oyog'i y=0.5 atrofida)
-            for (k in 0 until 5) { val x = 60f + k * 100; val fy = 480f + k * 10; dets += Detection(Box(x, fy - 100, x + 40, fy), Coco.PERSON, 0.9f) }
-            if (f >= 40) {  // bola (60 px) chiziqni kesib o'tadi
-                val fy = 460f + (f - 40) * 1f
-                dets += Detection(Box(700f, fy - 60, 725f, fy), Coco.PERSON, 0.9f)
+        val W = 1280; val Hh = 960; val f = 1000.0; val hc = 6.0; val v0 = 100.0
+        fun px(X: Double, R: Double) = doubleArrayOf(W / 2.0 + X * f / R, v0 + f * hc / R)
+        // sanash chizig'i: gorizontal (y = 0.5)
+        val line = CountLine("p", Pt(0f, 0.5f), Pt(1f, 0.5f), CountLine.Target.PEDESTRIAN)
+        val eng = CountingEngine(listOf(line), log, study = StudySetup())
+        val people = (0 until 16).map { k -> if (k == 7) 1.20 else 1.70 + 0.05 * kotlin.math.sin(k * 2.1) }
+        var frame = 0; val t0 = 1_700_000_000_000L
+        for ((k, H) in people.withIndex()) {
+            // har kim kameraga qarab 1.4 m/s yuradi, yon tomonda biroz siljiydi (har xil yo'nalish)
+            val ang = Math.PI * (0.25 + 0.5 * k / 15.0)
+            for (i in 0 until 80) {
+                val t = i * 0.1
+                val X = -2.0 + 1.4 * kotlin.math.cos(ang) * t; val R = 22.0 - 1.4 * kotlin.math.sin(ang) * t
+                val q = px(X, R); val hpx = H * f / R; val wpx = hpx * 0.35
+                val box = Box((q[0] - wpx / 2).toFloat(), (q[1] - hpx).toFloat(), (q[0] + wpx / 2).toFloat(), q[1].toFloat())
+                eng.process(listOf(Detection(box, Coco.PERSON, 0.9f)), frame, W, Hh, t0 + frame * 100L, null)
+                frame++
             }
-            eng.process(dets, f, W, H, t0 + f * 100L, null)
+            frame += 60  // trek tugashi uchun bo'sh kadrlar
+            repeat(60) { eng.process(emptyList(), frame - 60 + it, W, Hh, t0 + (frame - 60 + it) * 100L, null) }
         }
         eng.flush()
-        assertEquals(1, log.totals["piyoda:bola"])
-        assertTrue("ratio", logged.values.single() == "bola")
+        val ev = log.eventsSnapshot().filter { it.obj == "piyoda" }
+        assertEquals(16, ev.size)
+        assertEquals("bolalar: ${ev.map { it.category to it.statureRatio }}", 1, ev.count { it.category == "bola" })
+        assertEquals("geometriya", ev.first { it.category == "bola" }.ageSource)
+        val hs = ev.mapNotNull { it.heightM }
+        assertTrue("bo'ylar $hs", hs.size >= 14)
+        val child = ev.first { it.category == "bola" }.heightM!!
+        assertEquals(1.20, child, 0.08)
+        val sp = ev.mapNotNull { it.speedMs }
+        assertTrue("tezliklar $sp", sp.size >= 12 && kotlin.math.abs(StaturePrior.median(sp) - 1.4) < 0.15)
+        assertTrue(java.io.File(dir, "piyoda_yurish.csv").readLines().size >= 15)
+        assertTrue(java.io.File(dir, "hodisalar.csv").readText().contains("geometriya"))
+    }
+}
+
+class TrackerTest {
+    @Test
+    fun hungarianOptimal() {
+        val c = arrayOf(doubleArrayOf(4.0, 1.0, 3.0), doubleArrayOf(2.0, 0.0, 5.0), doubleArrayOf(3.0, 2.0, 2.0))
+        assertEquals(listOf(1, 0, 2), Hungarian.solve(c).toList())
+        val r = arrayOf(doubleArrayOf(1.0, 0.1), doubleArrayOf(0.2, 1.0), doubleArrayOf(0.0, 0.0))
+        val s = Hungarian.solve(r)
+        assertEquals(3, s.size); assertEquals(2, s.count { it >= 0 })
+    }
+
+    @Test
+    fun appearanceKeepsIdentityAfterCrossing() {
+        // ikki odam bir-birini kesib o'tadi; rang imzosi ularni almashtirmaydi
+        val red = Appearance.fromPixels(IntArray(54) { 0xFFCC2222.toInt() })
+        val blue = Appearance.fromPixels(IntArray(54) { 0xFF2233CC.toInt() })
+        val tr = Tracker()
+        var idA = -1; var idB = -1
+        for (f in 0 until 40) {
+            val xa = 100f + f * 10; val xb = 500f - f * 10
+            val dets = listOf(Detection(Box(xa, 100f, xa + 40, 200f), Coco.PERSON, 0.9f), Detection(Box(xb, 100f, xb + 40, 200f), Coco.PERSON, 0.9f))
+            tr.update(dets, f, listOf(red, blue))
+            if (f == 5) { idA = tr.tracks.minByOrNull { it.box.x1 }!!.id; idB = tr.tracks.maxByOrNull { it.box.x1 }!!.id }
+        }
+        val a = tr.tracks.first { it.id == idA }; val b = tr.tracks.first { it.id == idB }
+        assertTrue("A o'ngga ketdi", a.box.x1 > b.box.x1)
+    }
+
+    @Test
+    fun genderUsesLargestCrops() {
+        val s = listOf(AttrDecide.Sample(Attr(0f, 1f, 0f, 0.45f), 50f), AttrDecide.Sample(Attr(0f, 1f, 0f, 0.48f), 55f),
+            AttrDecide.Sample(Attr(0f, 1f, 0f, 0.9f), 150f), AttrDecide.Sample(Attr(0f, 1f, 0f, 0.8f), 120f))
+        assertEquals("ayol", AttrDecide.decide(s).gender)
+        assertEquals("noaniq", AttrDecide.decide(s.take(2)).gender)  // eng yirigi 60 px dan kichik
     }
 }
 

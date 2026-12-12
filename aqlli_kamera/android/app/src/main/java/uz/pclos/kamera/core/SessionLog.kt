@@ -15,6 +15,16 @@ data class CountEvent(
     val confidence: Float,
     val line: String,
     val direction: String,
+    /** Eng yirik kesimlardan olingan xom "ayol" ehtimoli (o'z chegarangizni qo'llash uchun). */
+    val femaleProb: Float = Float.NaN,
+    /** Yosh qayerdan: "model" | "geometriya". */
+    val ageSource: String = "",
+    /** Bo'y nisbati: kuzatilgan / kutilgan kattalar bo'yi (0.86 dan past - bola). */
+    val statureRatio: Double = Double.NaN,
+    /** Bo'y, metr (yer tekisligidan, sessiya oxirida). */
+    val heightM: Double? = null,
+    /** Yurish tezligi, m/s (yer tekisligidan, sessiya oxirida). */
+    val speedMs: Double? = null,
 )
 
 /**
@@ -36,6 +46,7 @@ class SessionLog(
             "avtobus" to 2.5f, "yuk" to 2.0f,
         )
         private const val BOM = "﻿"
+        private const val HEADER = "vaqt,trek_id,obyekt,toifa,jins,ishonch,chiziq,yonalish,jins_ehtimol,yosh_manba,boy_nisbat,boy_m,tezlik_m_s\n"
     }
 
     private val tsFmt = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
@@ -51,7 +62,7 @@ class SessionLog(
     init {
         dir.mkdirs()
         if (!eventsFile.exists()) {
-            eventsFile.writeText(BOM + "vaqt,trek_id,obyekt,toifa,jins,ishonch,chiziq,yonalish\n")
+            eventsFile.writeText(BOM + HEADER)
         }
     }
 
@@ -62,12 +73,25 @@ class SessionLog(
         return ((t + off) / ms) * ms - off
     }
 
+    /** Barcha hodisalar (sessiya oxirida qayta ko'rib chiqish uchun). */
+    private val events = ArrayList<CountEvent>()
+
+    private fun row(e: CountEvent): String = listOf(
+        tsFmt.format(Date(e.timeMs)), e.trackId, e.obj, e.category, e.gender,
+        "%.2f".format(Locale.US, e.confidence), e.line, e.direction,
+        if (e.femaleProb.isNaN()) "" else "%.3f".format(Locale.US, e.femaleProb), e.ageSource,
+        if (e.statureRatio.isNaN()) "" else "%.3f".format(Locale.US, e.statureRatio),
+        e.heightM?.let { "%.2f".format(Locale.US, it) } ?: "", e.speedMs?.let { "%.2f".format(Locale.US, it) } ?: "",
+    ).joinToString(",") + "\n"
+
     @Synchronized
     fun add(e: CountEvent) {
-        eventsFile.appendText(listOf(
-            tsFmt.format(Date(e.timeMs)), e.trackId, e.obj, e.category, e.gender,
-            "%.2f".format(Locale.US, e.confidence), e.line, e.direction,
-        ).joinToString(",") + "\n")
+        events.add(e)
+        eventsFile.appendText(row(e))
+        tally(e)
+    }
+
+    private fun tally(e: CountEvent) {
         val key = intervalStart(e.timeMs) to e.line
         val m = buckets.getOrPut(key) { HashMap() }
         val k = "${e.obj}:${e.category}"
@@ -81,6 +105,20 @@ class SessionLog(
         totals[k] = (totals[k] ?: 0) + 1
         if (e.obj == "piyoda" && e.gender.isNotEmpty()) totals["jins:${e.gender}"] = (totals["jins:${e.gender}"] ?: 0) + 1
     }
+
+    /** Hodisalarni qayta ko'rib chiqadi (masalan sessiya oxirida bo'y bo'yicha yosh), jamlanmalar va hodisalar.csv qayta yoziladi. */
+    @Synchronized
+    fun revise(f: (CountEvent) -> CountEvent) {
+        for (i in events.indices) events[i] = f(events[i])
+        buckets.clear(); totals.clear(); ageGender.clear()
+        events.forEach { tally(it) }
+        val sb = StringBuilder(BOM).append(HEADER)
+        events.forEach { sb.append(row(it)) }
+        eventsFile.writeText(sb.toString())
+    }
+
+    @Synchronized
+    fun eventsSnapshot(): List<CountEvent> = events.toList()
 
     /** Barcha chiziqlar bo'yicha bitta intervaldagi eng katta son (masalan HCM n15). */
     @Synchronized
