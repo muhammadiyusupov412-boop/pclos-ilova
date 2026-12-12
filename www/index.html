@@ -2023,4 +2023,128 @@ window.__aiDetect=async src=>{const img=new Image(); await new Promise((r,j)=>{i
 if(S.tab==="assess") render();
 })();
 </script>
+<script>
+/* ===================== TAKRORIY KUZATUV: chorraha kodi, o'tish tomoni, kuzatuv kuni ===================== */
+(function(){
+const OT={
+ uz:{h:"Kuzatuv",xcode:"Chorraha kodi",xcodePh:"masalan: AT-01",leg:"O‘tish tomoni",obs:"Kuzatuv kuni",tf:"Vaqt (dan)",tt:"Vaqt (gacha)",
+  legs:{"":"—",N:"Shimoliy",S:"Janubiy",E:"Sharqiy",W:"G‘arbiy",NE:"Shimoli-sharqiy",NW:"Shimoli-g‘arbiy",SE:"Janubi-sharqiy",SW:"Janubi-g‘arbiy",M:"Chorrahalar orasida"},
+  note:"Bitta o‘tishni bir necha kun o‘lchasangiz, chorraha kodi va tomon bir xil, kuzatuv kuni esa 1, 2, 3… bo‘ladi. Tahlil va Excel’da o‘rtacha o‘zi hisoblanadi.",
+  next:"+ Keyingi kun",nextT:"Shu o‘tishning keyingi kuzatuvi: o‘zgarmas ma’lumotlar va indikatorlar nusxalanadi, oqim va kutish vaqti bo‘sh qoladi",
+  nextDone:"Keyingi kuzatuv ochildi: faqat oqim, kutish vaqti va kerak bo‘lsa V85 ni o‘lchang",
+  aggH:"Takroriy kuzatuvlar: o‘tishlar bo‘yicha o‘rtacha",aggNote:"Bir xil chorraha kodi va o‘tish tomoniga ega obyektlar bitta o‘tish hisoblanadi. ± — standart og‘ish.",
+  aggEmpty:"Hali takroriy kuzatuv yo‘q. Obyektlar bo‘limida «+ Keyingi kun» tugmasi bilan qo‘shing.",
+  cX:"Chorraha",cL:"O‘tish",cN:"Kuzatuvlar",cP:"PCLOS%",cD:"Kutish, s",cLos:"LOS",cV:"Avt/soat",cPed:"Piyoda/soat",cDays:"Kunlar",sheet:"Otishlar_ortacha",time:"Vaqt",xH:"Chorrahaning umumiy darajasi",xNote:"Bir xil chorraha kodidagi o‘tishlarning piyoda oqimi bo‘yicha tortilgan o‘rtachasi (oqim kiritilmagan bo‘lsa, oddiy o‘rtacha). Biror o‘tishda hal qiluvchi talab bajarilmasa, chorraha toifasi D dan yuqori bo‘lmaydi. Eng zaif o‘tish alohida ko‘rsatiladi.",cLegs:"O‘tishlar",cG:"Toifa",cW:"Eng zaif o‘tish",wNo:"oqim yo‘q, oddiy o‘rtacha",xsheet:"Chorraha_umumiy"},
+ en:{h:"Observation",xcode:"Intersection code",xcodePh:"e.g. AT-01",leg:"Crossing leg",obs:"Observation day",tf:"Time (from)",tt:"Time (to)",
+  legs:{"":"—",N:"North",S:"South",E:"East",W:"West",NE:"North-east",NW:"North-west",SE:"South-east",SW:"South-west",M:"Midblock"},
+  note:"When the same crossing is observed on several days, keep the intersection code and leg the same and number the days 1, 2, 3… Analysis and Excel average them.",
+  next:"+ Next day",nextT:"Next observation of this crossing: static data and indicators are copied, flows and waiting times are left empty",
+  nextDone:"Next observation opened: measure flows, waiting time and, if needed, V85",
+  aggH:"Repeated observations: averages per crossing",aggNote:"Sites with the same intersection code and leg are one crossing. ± is the standard deviation.",
+  aggEmpty:"No repeated observations yet. Add them with “+ Next day” on the Sites tab.",
+  cX:"Intersection",cL:"Leg",cN:"Observations",cP:"PCLOS%",cD:"Delay, s",cLos:"LOS",cV:"Veh/h",cPed:"Ped/h",cDays:"Days",sheet:"Crossing_means",time:"Time",xH:"Overall intersection level",xNote:"Pedestrian-volume-weighted mean of the crossings with the same intersection code (simple mean if volumes are missing). If any crossing fails a critical requirement, the intersection grade is capped at D. The weakest crossing is shown separately.",cLegs:"Crossings",cG:"Grade",cW:"Weakest crossing",wNo:"no volumes, simple mean",xsheet:"Intersection_overall"},
+ ru:{h:"Наблюдение",xcode:"Код перекрёстка",xcodePh:"напр.: AT-01",leg:"Сторона перехода",obs:"День наблюдения",tf:"Время (с)",tt:"Время (до)",
+  legs:{"":"—",N:"Северный",S:"Южный",E:"Восточный",W:"Западный",NE:"Северо-восточный",NW:"Северо-западный",SE:"Юго-восточный",SW:"Юго-западный",M:"Между перекрёстками"},
+  note:"Если один переход наблюдается несколько дней, код перекрёстка и сторона одинаковые, а день — 1, 2, 3… Анализ и Excel усредняют их.",
+  next:"+ Следующий день",nextT:"Следующее наблюдение этого перехода: постоянные данные и индикаторы копируются, потоки и ожидание пустые",
+  nextDone:"Открыто следующее наблюдение: измерьте потоки, ожидание и при необходимости V85",
+  aggH:"Повторные наблюдения: средние по переходам",aggNote:"Объекты с одинаковым кодом перекрёстка и стороной — один переход. ± — стандартное отклонение.",
+  aggEmpty:"Повторных наблюдений пока нет. Добавьте их кнопкой «+ Следующий день» во вкладке Объекты.",
+  cX:"Перекрёсток",cL:"Переход",cN:"Наблюдений",cP:"PCLOS%",cD:"Ожидание, с",cLos:"LOS",cV:"Авт/ч",cPed:"Пеш/ч",cDays:"Дни",sheet:"Perekhody_srednie",time:"Время",xH:"Общий уровень перекрёстка",xNote:"Среднее по переходам с одинаковым кодом, взвешенное по пешеходному потоку (при отсутствии потоков — простое среднее). Если на каком-либо переходе не выполнено критическое требование, категория перекрёстка не выше D. Самый слабый переход показан отдельно.",cLegs:"Переходов",cG:"Категория",cW:"Самый слабый переход",wNo:"нет потоков, простое среднее",xsheet:"Perekrestok_obshchiy"}};
+const ot=k=>(OT[S.lang]||OT.uz)[k]??OT.uz[k];
+const legTxt=k=>k?((ot("legs")[k])||k):"";
+const xkey=s=>{const x=(s.xcode||"").trim(); return x&&s.leg?x.toUpperCase()+"|"+s.leg:null};
+const timeTxt=s=>s.tfrom?(s.tfrom+(s.tto?"–"+s.tto:"")):"";
+const obsTag=s=>[s.xcode,legTxt(s.leg),s.obs?("K"+s.obs):"",timeTxt(s)].filter(Boolean).join(" · ");
+const st=document.createElement("style");
+st.textContent=`.obs-tag{display:inline-block;font-size:12px;color:var(--primary);margin-top:2px}.obs-next{margin-top:6px}#obs-box .note{margin:6px 0 0}.agg td,.agg th{white-space:nowrap}`;
+document.head.appendChild(st);
+
+/* 1) Baholash formasiga maydonlar */
+const _raO=renderAssess;
+renderAssess=function(app){_raO(app); const date=document.getElementById("f-date"); if(!date) return; const host=date.closest(".field"); const d=S.draft;
+  const codes=[...new Set(S.sites.map(s=>(s.xcode||"").trim()).filter(Boolean))];
+  const box=document.createElement("div"); box.id="obs-box";
+  box.innerHTML=`<div class="grid2">
+   <div class="field"><label for="o-xcode">${ot("xcode")}</label><input type="text" id="o-xcode" list="dl-xcode" value="${esc(d.xcode||"")}" placeholder="${esc(ot("xcodePh"))}" autocomplete="off"><datalist id="dl-xcode">${codes.map(c=>`<option value="${esc(c)}">`).join("")}</datalist></div>
+   <div class="field"><label for="o-leg">${ot("leg")}</label><select id="o-leg">${Object.keys(ot("legs")).map(k=>`<option value="${k}" ${(d.leg||"")===k?"selected":""}>${ot("legs")[k]}</option>`).join("")}</select></div></div>
+  <div class="grid3">
+   <div class="field"><label for="o-obs">${ot("obs")}</label><input type="number" inputmode="numeric" min="1" step="1" id="o-obs" value="${esc(d.obs||"")}" placeholder="1"></div>
+   <div class="field"><label for="o-tfrom">${ot("tf")}</label><input type="time" id="o-tfrom" value="${esc(d.tfrom||"")}"></div>
+   <div class="field"><label for="o-tto">${ot("tt")}</label><input type="time" id="o-tto" value="${esc(d.tto||"")}"></div></div>
+  <p class="note small">${ot("note")}</p>`;
+  host.insertAdjacentElement("afterend",box);
+};
+const MAP={"o-xcode":"xcode","o-leg":"leg","o-obs":"obs","o-tfrom":"tfrom","o-tto":"tto"};
+const onIn=e=>{const k=MAP[e.target.id]; if(!k) return; let v=e.target.value; if(k==="obs") v=v?String(Math.max(1,parseInt(v)||1)):""; S.draft[k]=v; save()};
+document.addEventListener("input",onIn); document.addEventListener("change",onIn);
+
+/* 2) Keyingi kun: o'zgarmaslar nusxalanadi */
+const DYN=["n15","vturn","flow","yieldp","peds"];
+function nextObs(id){const s=S.sites.find(x=>x.id===id); if(!s) return; const d=JSON.parse(JSON.stringify(s));
+  delete d.id; delete d.sample; delete d.photos; delete d.aiP14; DYN.forEach(k=>{d[k]=""});
+  if(d.field){const f=d.field; d.field={dist:f.dist}}
+  d.date=new Date().toISOString().slice(0,10); d.tfrom=""; d.tto="";
+  const k=xkey(s); const same=k?S.sites.filter(x=>xkey(x)===k):[s];
+  d.obs=String(Math.max(0,...same.map(x=>parseInt(x.obs)||1))+1); if(!s.obs){s.obs="1"}
+  d.prevObs=s.id; setMethod(methodOf(s)); S.draft=d; S.showResult=false; S.tab="assess"; save(); render(); window.scrollTo(0,0); toast(ot("nextDone"))}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nextobs]"); if(!b) return; e.preventDefault(); e.stopPropagation(); nextObs(b.dataset.nextobs)},true);
+
+/* 3) Obyektlar ro'yxati */
+const _rsO=renderSites;
+renderSites=function(app){_rsO(app); app.querySelectorAll(".meta[data-open]").forEach(m=>{const s=S.sites.find(x=>x.id===m.dataset.open); if(!s) return;
+  const tag=obsTag(s); if(tag){const t=document.createElement("div"); t.className="obs-tag"; t.textContent=tag; m.appendChild(t)}
+  if(!xkey(s)) return; const b=document.createElement("button"); b.className="btn sm ghost obs-next"; b.type="button"; b.dataset.nextobs=s.id; b.title=ot("nextT"); b.textContent=ot("next"); m.appendChild(b)})};
+
+/* 4) Jadval, CSV, Excel, GIS: yangi ustunlar */
+const _trO=tableRows;
+tableRows=function(){const r=_trO(); const list=MS(); const head=r.head.slice(); head.splice(1,0,ot("xcode"),ot("leg"),ot("obs"),ot("time"));
+  const rows=r.rows.map((row,i)=>{const s=list[i]||{}; const x=row.slice(); x.splice(1,0,s.xcode||"",legTxt(s.leg),s.obs?+s.obs:"",timeTxt(s)); return x}); return {head,rows}};
+if(typeof renderTable==="function"){const _rtO=renderTable; renderTable=function(app){const tr=tableRows; tableRows=_trO; try{_rtO(app)}finally{tableRows=tr}}}
+const _fpO=featProps;
+featProps=function(s){const p=_fpO(s); p.xcode=s.xcode||""; p.leg=s.leg||""; p.leg_name=legTxt(s.leg); p.obs_day=s.obs?+s.obs:null; p.time=timeTxt(s); return p};
+
+/* 5) O'rtacha: bir o'tishning kunlari */
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const sd=a=>a.length<2?0:Math.sqrt(a.reduce((x,y)=>x+(y-mean(a))**2,0)/(a.length-1));
+function groups(){const g={}; MS().forEach(s=>{const k=xkey(s); if(!k) return; (g[k]=g[k]||[]).push(s)}); return Object.values(g).sort((a,b)=>xkey(a[0]).localeCompare(xkey(b[0])))}
+function aggRow(arr){const p=arr.map(s=>compute(s).pct); const hs=arr.map(s=>{try{return hcm(s)}catch(e){return null}}).filter(h=>h&&h.ok); const dl=hs.map(h=>h.delay);
+  const veh=arr.map(s=>{const n=parseFloat(s.n15), l=parseFloat(s.lanes)||1, f=parseFloat(s.flow); return isFinite(f)&&f>0?f:(isFinite(n)?n*4*l:NaN)}).filter(isFinite);
+  const ped=arr.map(s=>parseFloat(s.peds)).filter(isFinite);
+  const md=dl.length?mean(dl):null; const los=losOf(md,arr[0].control==="uns");
+  return {x:arr[0].xcode, l:legTxt(arr[0].leg), n:arr.length, days:arr.map(s=>s.obs?("K"+s.obs):"").filter(Boolean).join(", "),
+   p:mean(p), psd:sd(p), d:md, dsd:dl.length?sd(dl):null, los, v:veh.length?mean(veh):null, vsd:veh.length?sd(veh):null, ped:ped.length?mean(ped):null}}
+
+function losOf(md,uns){return md==null?"":uns?(md<=5?"A":md<=10?"B":md<=20?"C":md<=30?"D":md<=45?"E":"F"):(md<=10?"A":md<=20?"B":md<=30?"C":md<=40?"D":md<=60?"E":"F")}
+function xGroups(){const by={}; groups().forEach(a=>{const x=(a[0].xcode||"").trim().toUpperCase(); (by[x]=by[x]||[]).push(a)}); return Object.values(by)}
+function xRow(legs){const L=legs.map(a=>({r:aggRow(a),crit:a.some(s=>(compute(s).crit||[]).length),uns:a[0].control==="uns"}));
+  const hasW=L.every(o=>o.r.ped!=null&&o.r.ped>0); const w=o=>hasW?o.r.ped:1; const W=L.reduce((x,o)=>x+w(o),0);
+  const pct=L.reduce((x,o)=>x+w(o)*o.r.p,0)/W; let grade=gradeOf(pct,S.method); const crit=L.some(o=>o.crit); if(crit&&"ABC".includes(grade)) grade="D";
+  const D=L.filter(o=>o.r.d!=null); const dW=D.reduce((x,o)=>x+w(o),0); const md=D.length?D.reduce((x,o)=>x+w(o)*o.r.d,0)/dW:null;
+  const worst=L.slice().sort((a,b)=>a.r.p-b.r.p)[0]; let wg=gradeOf(worst.r.p,S.method); if(worst.crit&&"ABC".includes(wg)) wg="D";
+  return {x:legs[0][0].xcode,n:L.length,pct,grade,crit,md,los:losOf(md,L.every(o=>o.uns)),hasW,worst:worst.r.l+" ("+fmt(worst.r.p,1)+"%, "+wg+")"}}
+function xHTML(){const X=xGroups(); if(!X.length) return "";
+  return `<div class="section"><h2>${ot("xH")}</h2><p class="small muted">${ot("xNote")}</p><div class="scroll"><table class="agg"><thead><tr><th class="l">${ot("cX")}</th><th>${ot("cP")}</th><th>${ot("cG")}</th><th class="l">${ot("cW")}</th><th>${ot("cD")}</th><th>${ot("cLos")}</th><th>${ot("cLegs")}</th></tr></thead><tbody>
+  ${X.map(l=>{const r=xRow(l); return `<tr><td class="l">${esc(r.x)}</td><td>${fmt(r.pct,1)}${r.hasW?"":"*"}</td><td><span class="badge b${r.grade}" style="width:26px;height:26px;font-size:13px">${r.grade}</span></td><td class="l">${esc(r.worst)}</td><td>${r.md==null?"":fmt(r.md,1)}</td><td>${r.los}</td><td>${r.n}</td></tr>`}).join("")}
+  </tbody></table></div>${X.some(l=>!xRow(l).hasW)?`<p class="small muted">* ${ot("wNo")}</p>`:""}</div>`}
+const pm=(m,s,dg)=>m==null?"":(fmt(m,dg)+(s?" ± "+fmt(s,dg):""));
+function aggHTML(){const G=groups(); if(!G.length) return `<div class="section"><h2>${ot("aggH")}</h2><p class="muted small">${ot("aggEmpty")}</p></div>`;
+  return `<div class="section"><h2>${ot("aggH")}</h2><p class="small muted">${ot("aggNote")}</p><div class="scroll"><table class="agg"><thead><tr><th class="l">${ot("cX")}</th><th class="l">${ot("cL")}</th><th>${ot("cN")}</th><th>${ot("cP")}</th><th>${ot("cD")}</th><th>${ot("cLos")}</th><th>${ot("cV")}</th><th>${ot("cPed")}</th></tr></thead><tbody>
+  ${G.map(a=>{const r=aggRow(a); return `<tr><td class="l">${esc(r.x)}</td><td class="l">${esc(r.l)}</td><td>${r.n}</td><td>${pm(r.p,r.psd,1)}</td><td>${pm(r.d,r.dsd,1)}</td><td>${r.los}</td><td>${pm(r.v,r.vsd,0)}</td><td>${r.ped==null?"":fmt(r.ped,0)}</td></tr>`}).join("")}
+  </tbody></table></div></div>`}
+const _rcO=renderCharts;
+renderCharts=function(app){_rcO(app); const sec=document.createElement("div"); sec.innerHTML="<div>"+xHTML()+aggHTML()+"</div>"; const h=app.querySelector(".section"); if(h) h.insertAdjacentElement("beforebegin",sec.firstElementChild); else app.appendChild(sec.firstElementChild)};
+const _exO=exportXlsx;
+exportXlsx=function(){if(window.XLSX&&!XLSX.__obs){const w=XLSX.write; XLSX.write=function(wb,o){const G=groups(); if(G.length&&!wb.Sheets[ot("sheet")]){
+   const rows=[[ot("cX"),ot("cL"),ot("cN"),ot("cDays"),"PCLOS% (o‘rt.)","PCLOS% SD",ot("cD")+" (o‘rt.)",ot("cD")+" SD",ot("cLos"),ot("cV")+" (o‘rt.)",ot("cV")+" SD",ot("cPed")+" (o‘rt.)"]];
+   G.forEach(a=>{const r=aggRow(a); const n=v=>v==null?"":+v.toFixed(2); rows.push([r.x,r.l,r.n,r.days,n(r.p),n(r.psd),n(r.d),n(r.dsd),r.los,n(r.v),n(r.vsd),n(r.ped)])});
+   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),ot("sheet"));
+   const X=xGroups(); const xr=[[ot("cX"),ot("cLegs"),"PCLOS%",ot("cG"),ot("cD"),ot("cLos"),ot("cW"),"Tortilgan / weighted"]];
+   X.forEach(l=>{const r=xRow(l); xr.push([r.x,r.n,+r.pct.toFixed(2),r.grade,r.md==null?"":+r.md.toFixed(1),r.los,r.worst,r.hasW?"piyoda oqimi":"oddiy o‘rtacha"])});
+   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(xr),ot("xsheet"))} return w.call(XLSX,wb,o)}; XLSX.__obs=1}
+  return _exO()};
+window.__obsAgg=()=>({legs:groups().map(aggRow),x:xGroups().map(xRow)});
+if(S.tab==="assess"||S.tab==="sites"||S.tab==="charts") render();
+})();
+</script>
 </body></html>
