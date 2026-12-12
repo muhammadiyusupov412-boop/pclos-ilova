@@ -84,3 +84,11 @@ Bu yerda yosh guruhi CLIP (zero-shot) yoki kattaroq YOLO modeli (`yolo11s.pt`, `
 ## Keltirish koeffitsientlari
 Standart: yengil 1.0, mototsikl 0.5, velosiped 0.3, avtobus 2.5, yuk 2.0. O'zbekiston me'yoriga (ShNQ) qarab tekshiring
 va kerak bo'lsa `SessionLog.DEFAULT_PCU` (ilova) yoki `pcu:` (Python sozlamasi) ni o'zgartiring.
+
+## Python nusxa (chorraha-py)
+
+`chorraha-py/` — ilova mantiqining Python nusxasi va o'lchov asboblari (kompyuterda videoni tez
+tahlil qilish va parametrlarni sinash uchun). Undagi o'lchab tasdiqlangan yaxshilanishlar 0.7.0
+versiyada ilovaga ko'chirildi: jins (eng yirik 2 kesim, 60 px pol), bo'y geometriyasidan bola,
+yer tekisligi (bo'y metrda, yurish tezligi m/s), 2x2 bo'lib aniqlash, Venger usuli + rang imzosi
+bilan kuzatish, belgilangan video. Modellar (`modellar/`) gitda saqlanmaydi — APK dan yoki CI dan oling.
