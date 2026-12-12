@@ -16,7 +16,8 @@ import kotlin.math.exp
  *
  * Sinov rasmlarida (19 bola, 48 katta, 11 keksa kesmasi) o'lchangan:
  *   bola-boshqalar AUC 0.85 (eski atribut modeli 0.54-0.78), keksa-boshqalar AUC 0.74.
- * BIAS - shu rasmlarda muvozanatli aniqlik bo'yicha tanlangan siljish (kichik to'plam, taxminiy).
+ * BIAS: chorrahada kattalar ko'pchilik (~80 %), shuning uchun bolaga siljish kichik (+0.25):
+ *   sinovda bola 58 %, katta 71 %, keksa 73 % to'g'ri (+0.75 da bola 79 %, lekin katta 62 %).
  * Eksport: aqlli_kamera/tools/yosh_modeli_eksport.py
  */
 class AgeClassifier private constructor(private val session: OrtSession) : AutoCloseable {
@@ -24,7 +25,7 @@ class AgeClassifier private constructor(private val session: OrtSession) : AutoC
         const val ASSET = "age_pecore_s_int8.onnx"
         const val NAME = "PE-Core-S yosh modeli (zero-shot)"
         private const val S = 384
-        private val BIAS = floatArrayOf(0.75f, 0f, -0.75f)
+        private val BIAS = floatArrayOf(0.25f, 0f, -0.75f)
 
         @Volatile var lastError: String? = null
 
