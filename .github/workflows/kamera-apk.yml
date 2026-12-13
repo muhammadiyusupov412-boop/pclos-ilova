@@ -90,7 +90,7 @@ jobs:
             adb shell am instrument -w -r uz.pclos.chorraha.test/androidx.test.runner.AndroidJUnitRunner | tee instr.txt
             adb logcat -d -s DeviceTest:I | tail -20
             adb logcat -d | grep -E "FATAL|AndroidRuntime|OrtException" | head -40 || true
-            adb shell "run-as uz.pclos.chorraha sh -c 'cd files && tar cf - shots'" > shots.tar || true
+            adb exec-out run-as uz.pclos.chorraha tar cf - -C files shots > shots.tar || true
             grep -q "OK (" instr.txt
       - uses: actions/upload-artifact@v4
         if: always()
