@@ -47,3 +47,18 @@ d.line([150, 272, 660, 262], fill="#ffeb3b", width=6); d.text((20, 240), "1-chiz
 d.line([690, 130, 700, 395], fill="#29b6f6", width=6); d.text((600, 30), "2-chiziq\n(transport)", font=f(20, True), fill="#29b6f6")
 im.save(f"{out}/chiziqlar.png")
 print("ok")
+
+# 3) Kamera oynasi namunasi (kuzatuv yaxshi ketayotgan holat)
+im = Image.open(f"{out}/chiziqlar.png").convert("RGB").resize((960, 656))
+d = ImageDraw.Draw(im, "RGBA")
+for (x, y, w, h, t) in [(330, 300, 70, 170, "#3 kattalar ayol"), (470, 360, 55, 120, "#4 bola erkak"), (600, 190, 60, 150, "#5 keksa erkak")]:
+    d.rectangle([x, y, x + w, y + h], outline="#00e676", width=3); d.text((x, y - 22), t, font=f(18, True), fill="white", stroke_width=2, stroke_fill="black")
+d.rectangle([0, 0, 470, 190], fill=(0, 0, 0, 170))
+ls = ["● YOZILMOQDA  8.4 kadr/s  batareya 78%  31°C", "Davomiyligi: 00:12:30", "Piyoda: 46 (bola 5, kattalar 36, keksa 5, ? 0)",
+      "  erkak 25, ayol 20, jinsi ? 1", "  bo'y chizig'i: tayyor (14 piyoda)", "Transport: 212", "  yengil 188, avtobus 9, yuk 6, moto 5, velo 4"]
+for i, l in enumerate(ls): d.text((10, 6 + i * 26), l, font=f(18, i == 0), fill="#ff5252" if i == 0 else "white")
+for i, t in enumerate(["SOZLASH ▾", "TO'XTATISH", "EKRANNI XIRALASHTIRISH"]):
+    d.rectangle([690, 200 + i * 60, 955, 245 + i * 60], fill=(90, 90, 90, 220)); d.text((700, 211 + i * 60), t, font=f(16, True), fill="white")
+d.text((820, 620), "namuna", font=f(20, True), fill="white", stroke_width=2, stroke_fill="black")
+im.save(f"{out}/kamera_namuna.png")
+print("ok2")

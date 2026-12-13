@@ -44,6 +44,8 @@ def slide(sc, caption, img_path, idx, total):
         top, bottom = 100, H - 150
         bullets = sc.get("bullets", [])
         img = Image.open(img_path).convert("RGB") if img_path and os.path.exists(img_path) else None
+        if img is not None and sc.get("crop") and img.height > img.width:
+            y0, y1 = sc["crop"]; img = img.crop((0, int(img.height * y0), img.width, int(img.height * y1)))
         if img is not None:
             area_w = 700 if bullets else W - 80
             p = fit(img, area_w, bottom - top)

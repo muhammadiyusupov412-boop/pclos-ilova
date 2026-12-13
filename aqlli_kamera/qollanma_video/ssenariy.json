@@ -52,6 +52,10 @@
    "Chorraha nomi",
    "Nimani sanaymiz",
    "Jamlash oralig'i: 15 daqiqa"
+  ],
+  "crop": [
+   0,
+   0.6
   ]
  },
  {
@@ -65,14 +69,17 @@
    "Ob-havo, yoritilganlik",
    "O'tish uzunligi, m (ruletka)",
    "«2×2» — kamerada o'chiq"
+  ],
+  "crop": [
+   0,
+   0.62
   ]
  },
  {
   "id": "s07",
   "title": "4. Kamera oynasi",
   "text": "Kamerani ochish tugmasini bosing. Model yuklanishini bir necha soniya kuting. So'ng Sozlash menyusini oching. Bu yerda chiziqlar va zonalar chiziladi.",
-  "img": "shots/10_kamera.png",
-  "img2": "shots/11_sozlash_menyu.png"
+  "img": "shots/11_sozlash_menyu.png"
  },
  {
   "id": "s08",
@@ -90,8 +97,7 @@
   "id": "s09",
   "title": "5. Kuzatuvni boshlash",
   "text": "Boshlash tugmasini bosing. Yuqorida yozilmoqda yozuvi va soat chiqadi. Har bir odam yashil quti bilan belgilanadi, ustida yosh guruhi va jinsi yoziladi. Kadr tezligi kamida uch kadr bo'lishini tekshiring. Odam birinchi chiziqni kesib o'tgandagina sanaladi.",
-  "img": "shots/12_kamera_yozilmoqda.png",
-  "img2": "rasmlar/holat_qatori.png",
+  "img": "rasmlar/kamera_namuna.png",
   "bullets": [
    "«YOZILMOQDA» va soat",
    "Kadr tezligi ≥ 3 kadr/s",
@@ -133,6 +139,10 @@
    "hodisalar.csv — har bir piyoda",
    "konfliktlar.csv, konflikt_nuqtalari.png",
    "piyodalar/ — rasmlar"
+  ],
+  "crop": [
+   0.4,
+   1.0
   ]
  },
  {
