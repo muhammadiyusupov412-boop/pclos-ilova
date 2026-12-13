@@ -51,15 +51,6 @@ jobs:
         with:
           name: Chorraha-Kozi-apk
           path: Chorraha-Kozi.apk
-      # Telefondan oson yuklab olish: Releases > "kamera-latest"
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: kamera-latest
-          name: Chorraha Ko‘zi (oxirgi versiya)
-          prerelease: true
-          make_latest: false
-          target_commitish: ${{ github.sha }}
-          files: Chorraha-Kozi.apk
 
   # Tekshiruv: imzo va manifest, so'ng Android emulyatorida toza o'rnatish, ishga tushirish va ustidan yangilash.
   install-test:
@@ -89,14 +80,24 @@ jobs:
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -memory 4096
           script: |
             adb install Chorraha-Kozi.apk
-            adb shell dumpsys package uz.pclos.kamera | grep -E "versionCode|versionName|signatures" | head -5
+            adb shell dumpsys package uz.pclos.chorraha | grep -E "versionCode|versionName|signatures" | head -5
             adb install -r Chorraha-Kozi.apk
-            adb shell monkey -p uz.pclos.kamera -c android.intent.category.LAUNCHER 1
+            adb shell monkey -p uz.pclos.chorraha -c android.intent.category.LAUNCHER 1
             sleep 15
-            adb shell pidof uz.pclos.kamera
+            adb shell pidof uz.pclos.chorraha
             adb install -r -g Chorraha-Kozi-test.apk
             adb logcat -c
-            adb shell am instrument -w -r uz.pclos.kamera.test/androidx.test.runner.AndroidJUnitRunner | tee instr.txt
+            adb shell am instrument -w -r uz.pclos.chorraha.test/androidx.test.runner.AndroidJUnitRunner | tee instr.txt
             adb logcat -d -s DeviceTest:I | tail -20
             adb logcat -d | grep -E "FATAL|AndroidRuntime|OrtException" | head -40 || true
             grep -q "OK (" instr.txt
+      # Faqat emulyator testlari o'tgandan keyin chiqariladi
+      # Telefondan oson yuklab olish: Releases > "kamera-latest"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: kamera-latest
+          name: Chorraha Ko‘zi (oxirgi versiya)
+          prerelease: true
+          make_latest: false
+          target_commitish: ${{ github.sha }}
+          files: Chorraha-Kozi.apk
