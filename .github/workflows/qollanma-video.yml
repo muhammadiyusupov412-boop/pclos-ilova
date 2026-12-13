@@ -1,0 +1,53 @@
+name: Chorraha Ko‘zi video qo‘llanma
+on:
+  push:
+    paths:
+      - "aqlli_kamera/qollanma_video/**"
+      - ".github/workflows/qollanma-video.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Oxirgi emulyator ekran rasmlari qaysi ishda
+        id: run
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: echo "id=$(gh api 'repos/${{ github.repository }}/actions/workflows/kamera-apk.yml/runs?status=success&per_page=1' --jq '.workflow_runs[0].id')" >> $GITHUB_OUTPUT
+      - uses: actions/download-artifact@v4
+        with:
+          name: ekran-rasmlari
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+      - name: Ekran rasmlarini ochish
+        run: |
+          tar xf shots.tar -C aqlli_kamera/qollanma_video/
+          ls -la aqlli_kamera/qollanma_video/shots
+          cp shots.tar build_shots.tar
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Kerakli dasturlar
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-dejavu-core
+          pip install -q edge-tts pillow
+      - name: Videoni yig'ish (o'zbekcha ovoz)
+        run: python aqlli_kamera/qollanma_video/make_video.py build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-qollanma
+          path: |
+            build/Chorraha_Kozi_qollanma.mp4
+            build/Chorraha_Kozi_qollanma.srt
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: qollanma-video
+          name: Chorraha Ko‘zi video qo‘llanma
+          prerelease: true
+          make_latest: false
+          target_commitish: ${{ github.sha }}
+          files: |
+            build_shots.tar
+            build/Chorraha_Kozi_qollanma.mp4
+            build/Chorraha_Kozi_qollanma.srt

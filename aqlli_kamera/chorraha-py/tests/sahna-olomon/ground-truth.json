@@ -1,0 +1,69 @@
+{
+  "frame_count": 200,
+  "fps": 10,
+  "w": 1280,
+  "h": 960,
+  "line_y_norm": 0.6,
+  "actors": [
+    {
+      "name": "P0",
+      "height_px": 265,
+      "cross_frame": 94,
+      "crosses": true
+    },
+    {
+      "name": "P1",
+      "height_px": 275,
+      "cross_frame": 96,
+      "crosses": true
+    },
+    {
+      "name": "P2",
+      "height_px": 292,
+      "cross_frame": 97,
+      "crosses": true
+    },
+    {
+      "name": "P3",
+      "height_px": 158,
+      "cross_frame": 110,
+      "crosses": true
+    },
+    {
+      "name": "P4",
+      "height_px": 296,
+      "cross_frame": 102,
+      "crosses": true
+    },
+    {
+      "name": "Q0",
+      "height_px": 237,
+      "cross_frame": 104,
+      "crosses": true
+    },
+    {
+      "name": "Q1",
+      "height_px": 251,
+      "cross_frame": 107,
+      "crosses": true
+    },
+    {
+      "name": "Q2",
+      "height_px": 182,
+      "cross_frame": 104,
+      "crosses": true
+    },
+    {
+      "name": "Q3",
+      "height_px": 255,
+      "cross_frame": 111,
+      "crosses": true
+    },
+    {
+      "name": "Q4",
+      "height_px": 261,
+      "cross_frame": 114,
+      "crosses": true
+    }
+  ]
+}

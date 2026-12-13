@@ -1,0 +1,51 @@
+{
+  "frame_count": 240,
+  "fps": 10,
+  "w": 1280,
+  "h": 960,
+  "line_y_norm": 0.6,
+  "actors": [
+    {
+      "name": "A_katta",
+      "height_px": 511,
+      "cross_frame": 76,
+      "crosses": true
+    },
+    {
+      "name": "B_orta",
+      "height_px": 261,
+      "cross_frame": 101,
+      "crosses": true
+    },
+    {
+      "name": "C_kichik",
+      "height_px": 146,
+      "cross_frame": 114,
+      "crosses": true
+    },
+    {
+      "name": "D_juda_kichik",
+      "height_px": 60,
+      "cross_frame": 127,
+      "crosses": true
+    },
+    {
+      "name": "E_juft1",
+      "height_px": 316,
+      "cross_frame": 114,
+      "crosses": true
+    },
+    {
+      "name": "F_juft2",
+      "height_px": 285,
+      "cross_frame": 118,
+      "crosses": true
+    },
+    {
+      "name": "G_yonlama",
+      "height_px": 219,
+      "cross_frame": null,
+      "crosses": false
+    }
+  ]
+}
