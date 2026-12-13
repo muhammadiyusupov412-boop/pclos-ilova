@@ -41,7 +41,7 @@ class AttrClassifier private constructor(
         /** Model ilovaga qo'shilmagan yoki yuklanmasa null qaytaradi. */
         fun createOrNull(ctx: Context, accurate: Boolean = false): AttrClassifier? {
             val age = AgeClassifier.createOrNull(ctx)
-            val interval = if (accurate) 0L else 400L
+            val interval = if (accurate) 0L else 1500L  // kamera: kadr tezligi tushmasin
             return (if (accurate) load(ctx, ASSET_ACCURATE, "PP-Human PP-HGNet_tiny atribut modeli (mA 95.2)", false, age, interval) else null)
                 ?: load(ctx, ASSET, "PP-Human PP-LCNet_x1_0 atribut modeli (mA 94.5) + flip TTA", true, age, interval)
         }
