@@ -1,0 +1,169 @@
+[
+ {
+  "id": "s01",
+  "title": "Chorraha Ko'zi",
+  "sub": "Foydalanish bo'yicha video qo'llanma",
+  "text": "Assalomu alaykum. Bu video Chorraha Ko'zi ilovasidan to'g'ri foydalanishni boshidan oxirigacha ko'rsatadi. Videoni oxirigacha ko'rsangiz, ilovani mustaqil ishlata olasiz.",
+  "img": "rasmlar/ikonka.png"
+ },
+ {
+  "id": "s02",
+  "title": "Ilova nima qiladi",
+  "text": "Ilova telefon kamerasi yoki tayyor video orqali chorrahadagi piyoda va transportni internetsiz sanaydi. Piyodalarni yosh guruhi va jinsi bo'yicha ajratadi. Kutish vaqti, o'tish vaqti, yurish tezligi va piyoda bilan transport o'rtasidagi konfliktlarni hisoblaydi.",
+  "img": "rasmlar/ikonka.png",
+  "bullets": [
+   "Piyoda: bola / kattalar / keksa, erkak / ayol",
+   "Transport: yengil, avtobus, yuk, moto, velo",
+   "Kutish va o'tish vaqti, yurish tezligi",
+   "Konfliktlar (PET) va xarita",
+   "n15, PHF — internetsiz"
+  ]
+ },
+ {
+  "id": "s03",
+  "title": "1. O'rnatish",
+  "text": "Ilovani telefonda Chrome orqali, GitHub'dagi havoladan yuklab oling. Faylni bosing, noma'lum manbalardan o'rnatishga ruxsat bering va O'rnatish tugmasini bosing. Birinchi ochilishda kamera va joylashuvga ruxsat bering.",
+  "bullets": [
+   "Chrome orqali GitHub havolasidan yuklang (131 MB)",
+   "Noma'lum manbaga ruxsat bering",
+   "«O'rnatish» ni bosing",
+   "Kamera va joylashuvga ruxsat bering"
+  ]
+ },
+ {
+  "id": "s04",
+  "title": "2. Telefonni joylashtirish",
+  "text": "Natija aniqligining yarmi telefon qayerga qo'yilganiga bog'liq. Telefonni uch-olti metr balandlikka, yotiq holatda, o'tish joyiga o'ttiz-qirq besh daraja burchak ostida qarating. Zebra va ikkala kutish joyi kadrga to'liq sig'sin. Telefonni shtativga mahkamlang va kuzatuv davomida umuman qimirlatmang.",
+  "img": "rasmlar/joylashtirish.png",
+  "bullets": [
+   "Balandlik 3–6 m",
+   "Burchak 30–45° pastga",
+   "Masofa 10–30 m",
+   "Zebra va kutish joylari kadrda",
+   "Shtativ, qimirlamasin"
+  ]
+ },
+ {
+  "id": "s05",
+  "title": "3. Bosh sahifa",
+  "text": "Bosh sahifada avval chorraha nomini yozing. Keyin nimani sanashni tanlang: piyoda va transport, faqat piyoda yoki faqat transport. Jamlash oralig'ini o'n besh daqiqa qoldiring.",
+  "img": "shots/01_bosh.png",
+  "bullets": [
+   "Chorraha nomi",
+   "Nimani sanaymiz",
+   "Jamlash oralig'i: 15 daqiqa"
+  ]
+ },
+ {
+  "id": "s06",
+  "title": "Chorraha ma'lumotlari",
+  "text": "Pastroqda chorraha ma'lumotlarini to'ldiring: boshqaruv turi, tasmalar soni, ob-havo va yoritilganlik. O'tish uzunligini ruletka bilan o'lchab metrda yozing, bu piyoda tezligi uchun kerak. Texnik sozlamalarni o'zgartirmang, kamerada ikki-ikki bo'lib aniqlash belgisini o'chiq qoldiring.",
+  "img": "shots/02_bosh_pastga1.png",
+  "img2": "shots/03_bosh_pastga2.png",
+  "bullets": [
+   "Boshqaruv turi, tasmalar",
+   "Ob-havo, yoritilganlik",
+   "O'tish uzunligi, m (ruletka)",
+   "«2×2» — kamerada o'chiq"
+  ]
+ },
+ {
+  "id": "s07",
+  "title": "4. Kamera oynasi",
+  "text": "Kamerani ochish tugmasini bosing. Model yuklanishini bir necha soniya kuting. So'ng Sozlash menyusini oching. Bu yerda chiziqlar va zonalar chiziladi.",
+  "img": "shots/10_kamera.png",
+  "img2": "shots/11_sozlash_menyu.png"
+ },
+ {
+  "id": "s08",
+  "title": "Chiziqlar va zonalar",
+  "text": "Birinchi chiziq piyodalarni sanaydi: uni piyodalar yo'lini ko'ndalang kesib chizing. Ikkinchi chiziq transportni sanaydi: uni yo'lning butun eni bo'ylab chizing. O'tish joyi zonasi uchun zebraning to'rt burchagini bosing. Kutish joyi zonalari zebraning ikki uchidagi trotuarga chiziladi. Ular kutish vaqti, o'tish vaqti va konfliktlarni beradi.",
+  "img": "rasmlar/chiziqlar.png",
+  "bullets": [
+   "1-chiziq: piyoda yo'lini ko'ndalang",
+   "2-chiziq: yo'l eni bo'ylab",
+   "O'tish joyi: zebra, 4 burchak",
+   "Kutish joylari: ikki uchidagi trotuar"
+  ]
+ },
+ {
+  "id": "s09",
+  "title": "5. Kuzatuvni boshlash",
+  "text": "Boshlash tugmasini bosing. Yuqorida yozilmoqda yozuvi va soat chiqadi. Har bir odam yashil quti bilan belgilanadi, ustida yosh guruhi va jinsi yoziladi. Kadr tezligi kamida uch kadr bo'lishini tekshiring. Odam birinchi chiziqni kesib o'tgandagina sanaladi.",
+  "img": "shots/12_kamera_yozilmoqda.png",
+  "img2": "rasmlar/holat_qatori.png",
+  "bullets": [
+   "«YOZILMOQDA» va soat",
+   "Kadr tezligi ≥ 3 kadr/s",
+   "Quti ustida: yosh va jins",
+   "Sanaladi: 1-chiziqni kesib o'tganda"
+  ]
+ },
+ {
+  "id": "s10",
+  "title": "Kuzatuv davomida",
+  "text": "Ekranni xiralashtirish tugmasini bosing, telefon kamroq qiziydi. Telefonni power bankka ulang. Kamida o'n besh daqiqa, odatda cho'qqi soatida bir soat o'lchang. Tugagach To'xtatish tugmasini bosing, natija avtomatik saqlanadi.",
+  "bullets": [
+   "«Ekranni xiralashtirish»",
+   "Power bank ulang",
+   "Kamida 15 daqiqa, cho'qqi soatida 1 soat",
+   "«To'xtatish» — natija saqlanadi"
+  ]
+ },
+ {
+  "id": "s11",
+  "title": "6. Video faylni tahlil qilish",
+  "text": "Video rejim aniqroq ishlaydi. Bosh sahifada video faylni tahlil qilish tugmasini bosing va videoni tanlang. Video vaqti tugmasi bilan video yozilgan sana va soatni kiriting. Sozlash menyusidan chiziq va zonalarni chizing va Tahlilni boshlash tugmasini bosing. Tahlil vaqtida telefonni zaryadga ulang.",
+  "img": "shots/21_video_oyna.png",
+  "bullets": [
+   "«VIDEO FAYLNI TAHLIL QILISH»",
+   "«VIDEO VAQTI»: sana va soat",
+   "«SOZLASH»: chiziq va zonalar",
+   "«TAHLILNI BOSHLASH»"
+  ]
+ },
+ {
+  "id": "s12",
+  "title": "7. Natijalarni olish",
+  "text": "Bosh sahifaning pastida Kuzatuvlar ro'yxati bor. Kerakli kuzatuvni Ulashish tugmasi bilan Telegramga yoki Yuklamalarga yuboring. Papkada xulosa, o'n besh daqiqalik oraliqlar, har bir hodisa, konfliktlar va har bir piyodaning rasmi saqlanadi. CSV fayllar Excelda ochiladi.",
+  "img": "shots/30_kuzatuvlar.png",
+  "bullets": [
+   "xulosa.csv — umumiy natija",
+   "intervallar.csv — har 15 daqiqa",
+   "hodisalar.csv — har bir piyoda",
+   "konfliktlar.csv, konflikt_nuqtalari.png",
+   "piyodalar/ — rasmlar"
+  ]
+ },
+ {
+  "id": "s13",
+  "title": "8. Qachon natija xato bo'ladi",
+  "text": "Telefon qimirlasa, kechasi yoki yomg'irda, juda gavjum paytda, odam ekranda juda kichik ko'rinsa va kadr tezligi uchdan past bo'lsa, natija xato bo'lishi mumkin. Bunday vaqtni tahlildan chiqaring yoki sharoitni yaxshilang. O'smirlar ko'pincha kattalar deb yoziladi, buni ham hisobga oling.",
+  "bullets": [
+   "Telefon qimirlasa",
+   "Kechasi, yomg'ir, tuman",
+   "Juda gavjum (20+ odam)",
+   "Odam juda kichik (< 60 px)",
+   "Kadr tezligi < 3",
+   "O'smirlar → ko'pincha «kattalar»"
+  ]
+ },
+ {
+  "id": "s14",
+  "title": "9. Aniqlikni tekshirish",
+  "text": "Dissertatsiya uchun bitta o'n besh daqiqalik videoni o'zingiz qo'lda sanang va ilova natijasi bilan solishtiring. Sanoq, yosh va jins bo'yicha to'g'ri topilganlar foizini jadval qilib yozing. Bu usulingiz ishonchli ekanining asosiy dalili bo'ladi.",
+  "bullets": [
+   "15 daqiqalik videoni qo'lda sanang",
+   "Ilova natijasi bilan solishtiring",
+   "Sanoq, yosh, jins aniqligi — %",
+   "Dissertatsiyada jadval qiling"
+  ]
+ },
+ {
+  "id": "s15",
+  "title": "Tayyor!",
+  "sub": "Batafsil: «Chorraha Ko'zi: texnik qo'llanma»",
+  "text": "Hammasi shu. Batafsil ma'lumot texnik qo'llanmada. Omad tilaymiz!",
+  "img": "rasmlar/ikonka.png"
+ }
+]
