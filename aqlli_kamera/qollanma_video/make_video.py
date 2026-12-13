@@ -5,7 +5,7 @@ import asyncio, json, os, re, subprocess, sys, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "build")
+OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "build"))
 VOICE = os.environ.get("OVOZ", "uz-UZ-MadinaNeural")
 RATE = os.environ.get("TEZLIK", "-5%")
 W, H = 1280, 720
